@@ -42,6 +42,10 @@ Para obtener el cociente de emisividades de un canal, multiplica el factor combi
 
 A 0,4 fm⁻³, el cambio de masas deja ambos canales en el 64 % del valor BCP. Con la composición completa, quedan en el 56 % (electrónico) y el 51 % (muónico). El cambio en $\alpha_n$ compensa alrededor de un 1 %.
 
+## Interacción nuclear
+
+La [nota sobre la amplitud de Urca modificada](interaccion-mu.md) distingue la dispersión de dos nucleones, la propagación virtual y la corriente débil. Incluye una propuesta para variar estos ingredientes de forma controlada.
+
 ## Reproducción
 
 El cálculo lee los [CSV de equilibrio beta](../eos/data) del repositorio. La receta reproduce la implementación FM79 de `urca-dd2-research` (revisión `282ccf1`). Ejecutar desde la raíz con NumPy, SciPy y Matplotlib:
