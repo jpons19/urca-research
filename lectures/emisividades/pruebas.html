@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas separadas del propagador virtual y de la interacción NN</title>
+  <link rel="stylesheet" href="../notes.css">
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">Portada de urca-eos</a></nav>
+    <h1 id="pruebas-separadas-del-propagador-virtual-y-de-la-interacción-nn">Pruebas separadas del propagador virtual y de la interacción NN</h1>
+<p>Se conservaron las trayectorias frías de BCP, RG(SLy4) y LS220. Se evaluaron ambos leptones a 0,20, 0,30 y 0,38 fm⁻³, siempre por debajo de Urca directa. Los dos controles cuantifican piezas distintas de la amplitud.</p>
+<h2 id="propagador-virtual">Propagador virtual</h2>
+<p>En los diagramas directos A y B se sustituyó el denominador constante de módulo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mi>&#x02113;</mi></msub></mrow></math> por <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, para el protón virtual (A) o el neutrón virtual (B). Se promedió</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x027E8;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mfrac><mrow><msub><mi>&#x003BC;</mi><mi>&#x02113;</mi></msub></mrow><mrow><msub><mi>&#x003BC;</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">&#x027E9;</mo></mrow><mo>&#x0002E;</mo></mrow></math></div>
+<p>Las medidas son uniformes en <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> para A y en <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>k</mi><mn>2</mn></msup></mrow></math> para B, según las ecuaciones (8) y (9) de Shternin et al. Se usó un espectro relativista de campo medio para BCP y uno parabólico para RG(SLy4) y LS220. En la diferencia de energías se cancela el desplazamiento constante de la misma especie. La composición del medio conserva su efecto en los momentos de Fermi. La cuadratura reproduce las expresiones parabólicas analíticas y concuerda al pasar de 64 a 128 nodos con tolerancia relativa de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup></mrow></math>. <a href="https://arxiv.org/html/1807.06569#S2.SS1">Shternin et al., sección 2.1</a></p>
+<h2 id="interacción-nn-con-propagador-fijo">Interacción NN con propagador fijo</h2>
+<p>En la integral angular no triangular de Bottaro se comparó intercambio de un pión más contactos con intercambio de pión y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> más los mismos contactos. Se mantuvieron el espectro externo, la corriente de un cuerpo, el denominador fijo y el promedio de espines, incluidos los términos de intercambio e interferencia del código de referencia. Se recuperó el cuadrado integrado común multiplicando cada integral por su propia referencia triangular antes de formar el cociente. Así se incluye el cambio de la referencia triangular al añadir <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math>. Al aumentar el muestreo Sobol de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>14</mn></mrow></msup></mrow></math> a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>16</mn></mrow></msup></mrow></math> puntos, el cociente cambió menos de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>8</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math> en términos relativos. <a href="https://arxiv.org/abs/2406.18640">Bottaro et al., sección 3</a></p>
+<h2 id="resultado-ilustrativo-a-038-fm³">Resultado ilustrativo a 0,38 fm⁻³</h2>
+<table>
+<thead>
+<tr>
+<th>EOS, canal electrónico</th>
+<th style="text-align: right;">Δp (MeV/c)</th>
+<th style="text-align: right;">A, protón virtual</th>
+<th style="text-align: right;">B, neutrón virtual</th>
+<th style="text-align: right;">Cuadrado integrado con ρ / sin ρ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BCP</td>
+<td style="text-align: right;">14,88</td>
+<td style="text-align: right;">14,58</td>
+<td style="text-align: right;">15,60</td>
+<td style="text-align: right;">0,539</td>
+</tr>
+<tr>
+<td>RG(SLy4)</td>
+<td style="text-align: right;">84,46</td>
+<td style="text-align: right;">3,60</td>
+<td style="text-align: right;">1,30</td>
+<td style="text-align: right;">0,493</td>
+</tr>
+<tr>
+<td>LS220</td>
+<td style="text-align: right;">8,78</td>
+<td style="text-align: right;">166,87</td>
+<td style="text-align: right;">98,94</td>
+<td style="text-align: right;">0,543</td>
+</tr>
+</tbody>
+</table>
+<p>Los valores de A y B son promedios del <strong>propagador al cuadrado</strong> para cada diagrama directo y muestran la sensibilidad a un estado virtual casi en capa de masa. El cociente con y sin <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> usa el propagador fijo. Una emisividad conjunta exige introducir ambos denominadores, con sus signos y momentos, en los términos directos, de intercambio e interferencia <strong>antes</strong> de hacer el promedio angular. Este control tampoco calcula una matriz de dispersión en el medio coherente con cada EOS.</p>
+<h2 id="datos-y-reproducción">Datos y reproducción</h2>
+<p>El <a href="pruebas-interaccion.csv">CSV</a> contiene los 18 casos. El <a href="pruebas_interaccion.py">script</a> usa las trazas angulares y las expresiones parabólicas del repositorio previo, revisión <code>282ccf1</code>. Desde la raíz de urca-eos:</p>
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 emisividades/pruebas_interaccion.py ../urca-dd2-research
+</code></pre>
+  </main>
+</body>
+</html>
