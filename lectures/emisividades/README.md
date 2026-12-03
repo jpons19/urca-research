@@ -10,6 +10,38 @@ Rama neutrónica de FM79 en la normalización NSCool del proyecto, a 10⁹ K. Se
 
 Emisividades en erg cm⁻³ s⁻¹. La diferencia mide la sensibilidad al estado de la materia dentro de esta prescripción. Incluye la dependencia del factor alfa y de los momentos leptónicos, además de las masas de Landau.
 
+## Qué cambia en FM79
+
+La misma fórmula de la rama neutrónica se aplica a ambas trayectorias:
+
+$$
+Q_\ell^{(n)} \propto
+\left(\frac{m_{L,n}}{m_n}\right)^3
+\left(\frac{m_{L,p}}{m_p}\right)
+k_{F\ell}\,\alpha_n\,\beta_n\,T_9^8,
+\qquad
+\alpha_n=1.76-0.63\left(\frac{1.68\,\mathrm{fm}^{-1}}{k_{Fn}}\right)^2 .
+$$
+
+Se mantienen la normalización, la temperatura y el factor de correlación $\beta_n = 0{,}68$. Cambian las masas de Landau y los momentos de Fermi. $k_{F\ell}$ entra directamente en cada canal y $k_{Fn}$ determina $\alpha_n$.
+
+- **BCP(NLRMF-N).** CompOSE tabula la masa de Dirac $m_{D,i}^*$ y la autoenergía vectorial $V_i$. Con $E_i(p)=\sqrt{p^2+(m_{D,i}^*)^2}+V_i$, en unidades naturales, la pendiente en la superficie de Fermi da $m_{L,i}=p_{Fi}/(\partial E_i/\partial p)_{p_{Fi}}=\sqrt{p_{Fi}^2+(m_{D,i}^*)^2}$. La derivada es a estado termodinámico fijo y $V_i$ es independiente del momento en este modelo. [Ficha BCP](../eos/bcp-nlrmf-n.md)
+- **RG(SLy4).** CompOSE tabula las masas de Landau. Se interpolan sobre la trayectoria de equilibrio beta. [Ficha RG(SLy4)](../eos/rg-sly4.md)
+
+Las autoenergías de BCP y los potenciales $U_n,U_p$ de RG(SLy4) entran al resolver el equilibrio beta. La composición resultante fija los momentos de Fermi y, en BCP, también interviene en la conversión a masa de Landau. La fórmula FM79 de esta comparación carece de un término explícito en la diferencia de potenciales. La amplitud residual nucleón–nucleón se conserva según la prescripción FM79, con el factor $\alpha_n$ evaluado para cada estado.
+
+### Descomposición del cociente RG(SLy4)/BCP
+
+Para obtener el cociente de emisividades de un canal, multiplica el factor combinado de masas, el factor $\alpha_n$ y el factor de momento de Fermi de ese canal.
+
+| $n_B$ (fm⁻³) | Masas | $\alpha_n$ | $k_{Fe}$ | $k_{F\mu}$ | $Q_e$ total | $Q_\mu$ total |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0,2 | 0,772 | 1,005 | 0,943 | 0,858 | 0,732 | 0,666 |
+| 0,3 | 0,794 | 1,009 | 0,893 | 0,817 | 0,715 | 0,654 |
+| 0,4 | 0,641 | 1,010 | 0,857 | 0,788 | 0,556 | 0,511 |
+
+A 0,4 fm⁻³, el cambio de masas deja ambos canales en el 64 % del valor BCP. Con la composición completa, quedan en el 56 % (electrónico) y el 51 % (muónico). El cambio en $\alpha_n$ compensa alrededor de un 1 %.
+
 ## Reproducción
 
 El cálculo lee los [CSV de equilibrio beta](../eos/data) del repositorio. La receta reproduce la implementación FM79 de `urca-dd2-research` (revisión `282ccf1`). Ejecutar desde la raíz con NumPy, SciPy y Matplotlib:
