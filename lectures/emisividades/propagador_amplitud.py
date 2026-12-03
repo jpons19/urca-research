@@ -112,7 +112,7 @@ def calculate(state, samples, matrices, meson, reference, ga):
     aa, bb, ab = inner(amp_a, amp_a), inner(amp_b, amp_b), 2 * inner(amp_a, amp_b)
     total = inner(amp_a + amp_b, amp_a + amp_b)
     np.testing.assert_allclose(total, aa + bb + ab, rtol=2e-12)
-    return np.array([aa, bb, ab, total]) / fixed_trace
+    return np.array([aa, bb, ab, total]) / fixed_trace, fixed_trace
 
 
 def main():
@@ -146,7 +146,7 @@ def main():
                     raise ValueError(f"{model} at {n} fm^-3 is outside the subthreshold domain for {channel}")
                 pl = kf(n, fraction)
                 state = (pn, pp, pl, ln, lp, np.hypot(pl, mass), fp, g, relativistic)
-                coarse, fine, repeat = (calculate(state, size, matrices, bottaro_meson_couplings, angular_ratio, GA)
+                coarse, fine, repeat = (calculate(state, size, matrices, bottaro_meson_couplings, angular_ratio, GA)[0]
                                 for size in (samples[:2**13], samples, independent))
                 refinement = abs(fine[-1] / coarse[-1] - 1)
                 scramble = abs(fine[-1] / repeat[-1] - 1)
