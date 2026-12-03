@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EOS y espectros para cálculos de Urca</title>
+  <style>
+    body { margin: 0; color: #172621; background: #f7f9f8; font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 62rem; margin: auto; padding: 3rem 1.25rem; }
+    h1, h2 { line-height: 1.18; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.035em; }
+    p { max-width: 72ch; }
+    a { color: #085846; text-underline-offset: .18em; }
+    section { margin-block: 2rem; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; background: white; }
+    th, td { padding: .8rem; border-bottom: 1px solid #d5dfda; text-align: left; vertical-align: top; }
+    thead { background: #e6efe9; }
+    tbody th { min-width: 10rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>EOS y espectros para cálculos de Urca</h1>
+    <p>Tablas de CompOSE para reconstruir la composición y el espectro nucleónico en materia homogénea. La primera prueba considera materia fría en equilibrio beta con electrones y muones y neutrinos libres.</p>
+    <section aria-labelledby="inventario">
+      <h2 id="inventario">Inventario inicial</h2>
+      <div class="table-wrap">
+        <table aria-labelledby="inventario">
+          <thead><tr><th scope="col">Tabla</th><th scope="col">Campos para neutrones y protones</th><th scope="col">Estado</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/350">BCP(NLRMF-N), 350</a></th><td>Masa de Dirac y autoenergía vectorial</td><td><a href="eos/bcp-nlrmf-n.md">Primera ficha</a></td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/301">PT(GRDF2-DD2), 301</a></th><td>Autoenergías escalar y vectorial</td><td>Referencia del proyecto previo</td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/256">PCP(BSk22), 256</a></th><td>Masa de Landau y potencial de partícula individual</td><td>Tabla fría. El proyecto previo encontró una discrepancia al reconstruir el potencial químico protónico</td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/download/3D/Hempel_SchaffnerBielich/sfho_compose/with_electrons/eos.pdf#page=4">SFHo con electrones</a></th><td>Masa de Dirac y autoenergía vectorial</td><td>Campos documentados</td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/148">RG(SLy4) con opacidades, 148</a></th><td>Masa de Landau y potencial de partícula individual</td><td>Siguiente candidato. Incluye opacidades de corriente cargada en RPA</td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/32">LS220</a></th><td>Masa de Landau y potencial de partícula individual</td><td>Campos documentados</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="bcp">
+      <h2 id="bcp">Primera validación</h2>
+      <p>La ficha de BCP documenta el extracto local de 0,1 MeV y las comprobaciones pendientes para producir una trayectoria reproducible.</p>
+      <p><a href="eos/bcp-nlrmf-n.md">Ficha de BCP(NLRMF-N)</a></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -12,3 +12,11 @@
 4. Si las comprobaciones concuerdan, guardar la trayectoria junto con las convenciones empleadas y los residuos de validación.
 
 **Estado.** La ficha recoge evidencia del proyecto previo. La trayectoria y las comprobaciones numéricas de este repositorio están pendientes.
+
+## Extracto local identificado
+
+El repositorio previo conserva `numerics/data/BCP_NLRMF_N_T0.npz`. SHA-256 del extracto disponible:
+
+`3111a530cccb92ebd1bd974485a4a5822a80b750ceafff2590c37a151f382069`
+
+La suma identifica el extracto. La procedencia del ZIP original y la validación del espectro siguen pendientes.
