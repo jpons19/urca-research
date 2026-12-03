@@ -11,6 +11,9 @@
     h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.035em; }
     p { max-width: 72ch; }
     a { color: #085846; text-underline-offset: .18em; }
+    figure { margin: 1.5rem 0; }
+    figure img { max-width: 100%; height: auto; }
+    figcaption { max-width: 72ch; }
     section { margin-block: 2rem; }
     .table-wrap { overflow-x: auto; }
     table { border-collapse: collapse; width: 100%; background: white; }
@@ -43,6 +46,25 @@
       <h2 id="bcp">Primera validación</h2>
       <p>BCP reproduce los potenciales químicos de la tabla con un error máximo inferior a 0,002 MeV en los nodos comprobados. El canal electrónico de Urca directa abre cerca de 0,5065 fm⁻³.</p>
       <p><a href="eos/bcp-nlrmf-n.md">Ficha de BCP(NLRMF-N)</a> · <a href="eos/data/bcp-beta.csv">Trayectoria de equilibrio beta (CSV)</a></p>
+    </section>
+    <section aria-labelledby="figuras">
+      <h2 id="figuras">Figuras de equilibrio beta</h2>
+      <figure>
+        <img src="eos/figures/composicion-y-umbrales.png" alt="Fracciones de partículas y desajuste de momentos de Fermi por densidad para BCP y RG(SLy4)">
+        <figcaption>Composición y umbrales de Urca directa. Los puntos marcan Δpℓ = 0 en las trayectorias con interpolación cúbica.</figcaption>
+      </figure>
+      <figure>
+        <img src="eos/figures/masas-de-landau.png" alt="Masas de Landau de neutrones y protones por densidad para BCP y RG(SLy4)">
+        <figcaption>Masas de Landau de neutrones y protones a lo largo de las dos trayectorias.</figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="emisividades">
+      <h2 id="emisividades">Comparaciones de emisividades</h2>
+      <p><a href="emisividades/README.md">Urca modificada con FM79</a> · <a href="emisividades/fm79.csv">CSV</a></p>
+      <figure>
+        <img src="emisividades/fm79.png" alt="Cociente RG(SLy4) sobre BCP en tres densidades, para electrones y muones">
+        <figcaption>Cociente de emisividades RG(SLy4)/BCP a 10⁹ K en los tres puntos evaluados.</figcaption>
+      </figure>
     </section>
   </main>
 </body>
