@@ -60,7 +60,7 @@
 <p>Son cruces cinemáticos de la tabla al límite degenerado. El electrónico es sensible a la interpolación y el muónico queda casi en el último nodo (1,5 fm⁻³). La evaluación no determina si se alcanzan en una estrella estable.</p>
 <h2 id="reproducción">Reproducción</h2>
 <p>La <a href="data/rg-sly4-beta.csv">trayectoria CSV</a> usa interpolación cúbica y conserva los dos puntos de cruce. Hace falta el <a href="https://compose.obspm.fr/download/3D/Raduta/Neutrinos/Extended_version/eos.zip">ZIP de CompOSE</a>, NumPy, SciPy y las rutinas leptónicas del proyecto previo (revisión <code>282ccf1</code>).</p>
-<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_rg_sly4.py external_eos/rg.zip ../urca-dd2-research eos/data/rg-sly4-beta.csv
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_skyrme.py external_eos/rg.zip ../urca-dd2-research eos/data/rg-sly4-beta.csv
 </code></pre>
   </main>
 </body>

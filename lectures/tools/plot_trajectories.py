@@ -13,6 +13,9 @@ TABLES = (
     ("BCP(NLRMF-N)", "bcp-beta.csv", "#08725d"),
     ("RG(SLy4)", "rg-sly4-beta.csv", "#883b76"),
     ("LS220", "ls220-beta.csv", "#a9570c"),
+    ("SFHo", "sfho-beta.csv", "#2450a0"),
+    ("DD2", "dd2-beta.csv", "#347925"),
+    ("BSk22", "bsk22-beta.csv", "#474e5b"),
 )
 HBARC = 197.3269804
 
@@ -26,6 +29,22 @@ def load_trajectory(path):
         pn, pp = HBARC * np.cbrt(3 * np.pi**2 * density * np.array([1 - data["Yp"], data["Yp"]]))
         masses = np.hypot(pn, data["mDn_MeV"]), np.hypot(pp, data["mDp_MeV"])
     return density, data, masses
+
+
+def zero_crossings(density, gap):
+    """Include explicit roots and bracketed crossings of tabulated trajectories."""
+    from scipy.interpolate import PchipInterpolator
+    from scipy.optimize import brentq
+
+    roots = list(density[np.isclose(gap, 0, atol=1e-7)])
+    if not roots:
+        finite = np.isfinite(gap)
+        density, gap = density[finite], gap[finite]
+        interpolate = PchipInterpolator(density, gap)
+        for a, b, y, z in zip(density[:-1], density[1:], gap[:-1], gap[1:], strict=True):
+            if y*z < 0:
+                roots.append(brentq(interpolate, a, b))
+    return roots
 
 
 def plot_trajectories(data_dir, output_dir):
@@ -42,8 +61,8 @@ def plot_trajectories(data_dir, output_dir):
             fractions.plot(density, data[column], color=color, linestyle=style, linewidth=2)
         for column, style in zip(("delta_p_e_MeV", "delta_p_mu_MeV"), ("-", "--"), strict=True):
             gaps.plot(density, data[column], color=color, linestyle=style, linewidth=2)
-            roots = np.isclose(data[column], 0, atol=1e-7)
-            gaps.scatter(density[roots], data[column][roots], color=color, edgecolor="white", zorder=4)
+            roots = zero_crossings(density, data[column])
+            gaps.scatter(roots, np.zeros(len(roots)), color=color, edgecolor="white", zorder=4)
         for mass, style in zip(masses, ("-", "--"), strict=True):
             mass_ax.plot(density, mass, color=color, linestyle=style, linewidth=2)
 
@@ -58,7 +77,7 @@ def plot_trajectories(data_dir, output_dir):
         axis.grid(alpha=0.22)
         handles = [Line2D([], [], color="#25332d", linestyle=style, label=key)
                    for key, style in zip(keys, styles, strict=True)]
-        axis.legend(handles=handles, frameon=False, loc="lower right" if axis is fractions else "upper right")
+        axis.legend(handles=handles, frameon=False, loc="upper left" if axis is fractions else "lower left")
     fractions.set_ylabel("Fracción por barión")
     gaps.axhline(0, color="#5f6d67", linewidth=1)
     gaps.set_ylabel("Δpℓ (MeV/c)")

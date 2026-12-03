@@ -1,5 +1,23 @@
 # urca-eos
 
-La portada y el inventario están en [index.html](index.html). Para ver la página con su formato, abre el archivo en el navegador.
+Abre [index.html](index.html) en un navegador para consultar el inventario, las curvas y los resultados de las pruebas. Las ecuaciones de las fichas usan MathML y se pueden consultar sin conexión.
 
-Para actualizar las figuras de las EOS desde los CSV, ejecuta `python3 tools/plot_trajectories.py` con NumPy y Matplotlib. Las comparaciones y su regeneración se documentan en [emisividades/](emisividades/index.html).
+## Reproducción
+
+Los CSV dentro de `eos/data/` son las trayectorias versionadas. Las fichas de cada EOS identifican los archivos de CompOSE y el procedimiento de extracción. Los ZIP originales se pueden guardar en `external_eos/`.
+
+Desde la raíz, con NumPy, SciPy y Matplotlib:
+
+```sh
+python3 tools/plot_trajectories.py
+python3 emisividades/compare_fm79.py
+```
+
+Las pruebas microscópicas reusan las trazas y parámetros de `urca-dd2-research` (revisión `282ccf1`):
+
+```sh
+python3 emisividades/pruebas_interaccion.py ../urca-dd2-research
+python3 emisividades/propagador_amplitud.py ../urca-dd2-research
+python3 emisividades/reevaluar_beta.py ../urca-dd2-research
+python3 emisividades/resumen_estudio.py ../urca-dd2-research
+```

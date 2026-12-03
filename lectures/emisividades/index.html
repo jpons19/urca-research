@@ -10,7 +10,7 @@
   <main>
     <nav><a href="../index.html">Portada de urca-eos</a></nav>
     <h1 id="comparación-piloto-de-urca-modificada-con-bcp-y-rgsly4">Comparación piloto de Urca modificada con BCP y RG(SLy4)</h1>
-<p>Rama neutrónica de FM79 en la normalización NSCool del proyecto, a 10⁹ K. Se conserva la prescripción y sus parámetros. El factor alfa se evalúa con el momento de Fermi neutrónico de cada EOS, tal como hace <code>numerics.prescriptions.fm</code>. Las entradas se interpolan con PCHIP a partir de las trayectorias frías. La malla tiene paso de 0,001 fm⁻³ entre 0,17 y 1,50 fm⁻³. Cada curva se muestra dentro del dominio de su EOS y solo mientras el canal correspondiente permanece por debajo del umbral cinemático de Urca directa. El CSV usa <code>nan</code> en los puntos fuera de ese dominio. La tabla conserva los puntos de referencia de BCP y RG(SLy4).</p>
+<p>Rama neutrónica de FM79 en la normalización NSCool del proyecto, a 10⁹ K. Se conserva la prescripción y sus parámetros. El factor alfa se evalúa con el momento de Fermi neutrónico de cada EOS, tal como hace <code>numerics.prescriptions.fm</code>. Las entradas se interpolan con PCHIP a partir de las trayectorias frías. La malla tiene paso de 0,001 fm⁻³ entre 0,17 y 1,50 fm⁻³. Cada curva se muestra dentro del dominio de su EOS y solo mientras el canal correspondiente permanece por debajo del umbral cinemático de Urca directa. El CSV usa <code>nan</code> en los puntos fuera de ese dominio. La tabla conserva los puntos de referencia de BCP y RG(SLy4). El <a href="resumen.html">resumen del estudio</a> compara las seis EOS y las variantes de Born.</p>
 <table>
 <thead>
 <tr>
@@ -117,7 +117,7 @@
 </code></pre>
 <p><a href="fm79.csv">Datos de la comparación (CSV)</a></p>
 <p>La figura muestra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Q</mi><mi>&#x02113;</mi></msub><mo>&#x0002F;</mo><msubsup><mi>T</mi><mn>9</mn><mn>8</mn></msubsup></mrow></math> para cada EOS, con <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mn>9</mn></msub><mo>&#x0003D;</mo><mi>T</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mn>9</mn></msup><mspace width="0.167em" /><mi>&#x0004B;</mi><mo stretchy="false">&#x00029;</mo></mrow></math> y una escala vertical común. Se usa la trayectoria fría de cada EOS, de modo que la normalización elimina el factor explícito de temperatura de FM79. A <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mn>9</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>, los valores coinciden con las emisividades del CSV.</p>
-<p><img alt="Emisividades FM79 normalizadas por temperatura, para BCP, RG(SLy4) y LS220, con un panel por canal" src="fm79.png" /></p>
+<p><img alt="Emisividades FM79 normalizadas por temperatura, para las seis EOS, con un panel por canal" src="fm79.png" /></p>
   </main>
 </body>
 </html>

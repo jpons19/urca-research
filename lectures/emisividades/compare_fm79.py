@@ -12,6 +12,15 @@ import matplotlib.pyplot as plt
 HBARC = 197.3269804
 MN, MP = 939.565379, 938.272046
 HERE = Path(__file__).resolve().parent
+MODELS = (
+    ("BCP", "BCP(NLRMF-N)", "bcp-beta.csv", True, "#08725d", "-"),
+    ("RG(SLy4)", "RG(SLy4)", "rg-sly4-beta.csv", False, "#883b76", "--"),
+    ("LS220", "LS220", "ls220-beta.csv", False, "#a9570c", "-."),
+    ("SFHo", "SFHo", "sfho-beta.csv", True, "#2450a0", "-"),
+    ("DD2", "DD2", "dd2-beta.csv", True, "#347925", "--"),
+    ("BSk22", "BSk22", "bsk22-beta.csv", False, "#474e5b", ":"),
+)
+
 
 
 def kf(n, fraction):
@@ -51,29 +60,24 @@ def main():
     parser.add_argument("--trajectory-dir", type=Path, default=HERE.parent / "eos/data")
     parser.add_argument("--output-dir", type=Path, default=HERE)
     args = parser.parse_args()
-    models = (
-        ("BCP(NLRMF-N)", "bcp-beta.csv", True, "#08725d", "-"),
-        ("RG(SLy4)", "rg-sly4-beta.csv", False, "#883b76", "--"),
-        ("LS220", "ls220-beta.csv", False, "#a9570c", "-."),
-    )
     densities = np.arange(170, 1501) / 1000
     values = []
-    for _, name, relativistic, _, _ in models:
+    for _, _, name, relativistic, _, _ in MODELS:
         interpolator = load_state(args.trajectory_dir / name, relativistic)
         values.append(np.array([evaluate(interpolator, n) for n in densities]))
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    bcp, rg, ls = values
+    bcp, rg, ls, sfho, dd2, bsk = values
     ratios = rg / bcp
-    result = np.column_stack((densities, bcp, rg, ratios, ls))
+    result = np.column_stack((densities, bcp, rg, ratios, ls, sfho, dd2, bsk))
     np.savetxt(args.output_dir / "fm79.csv", result, fmt="%.9g", delimiter=",", comments="",
-               header="nB_fm-3,BCP_e,BCP_mu,RG_e,RG_mu,RG_over_BCP_e,RG_over_BCP_mu,LS220_e,LS220_mu")
+               header="nB_fm-3,BCP_e,BCP_mu,RG_e,RG_mu,RG_over_BCP_e,RG_over_BCP_mu,LS220_e,LS220_mu,SFHo_e,SFHo_mu,DD2_e,DD2_mu,BSk22_e,BSk22_mu")
     figure, axes = plt.subplots(1, 2, figsize=(8.6, 3.9), sharex=True, sharey=True, layout="constrained")
     display_unit = 1e20  # erg cm^-3 s^-1
     for channel, (axis, title) in enumerate(zip(axes, ("Canal electrónico", "Canal muónico"), strict=True)):
-        for (label, _, _, color, style), q in zip(models, values, strict=True):
+        for (_, label, _, _, color, style), q in zip(MODELS, values, strict=True):
             axis.plot(densities, q[:, channel] / display_unit, color=color, linestyle=style, label=label)
-        axis.set(title=title, ylim=(0, None))
+        axis.set(title=title, yscale="log")
         axis.spines[["top", "right"]].set_visible(False)
         axis.grid(alpha=0.22)
     axes[0].set_ylabel(r"$Q/T_9^8$ ($10^{20}$ erg cm$^{-3}$ s$^{-1}$)")

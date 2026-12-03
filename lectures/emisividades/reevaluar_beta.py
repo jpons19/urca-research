@@ -9,7 +9,7 @@ from scipy.integrate import quad
 from scipy.special import spherical_jn
 from scipy.stats import qmc
 
-from compare_fm79 import HBARC, HERE, kf, load_state
+from compare_fm79 import HBARC, HERE, MODELS, kf, load_state
 from propagador_amplitud import calculate, projected_operators
 
 
@@ -72,11 +72,7 @@ def main():
     matrices = {key: projected_operators(audit, GA, *key) for key in keys}
     samples = qmc.Sobol(d=4, scramble=True, seed=42).random_base2(14)
     rows = []
-    for model, file, relativistic in (
-        ("BCP", "bcp-beta.csv", True),
-        ("RG(SLy4)", "rg-sly4-beta.csv", False),
-        ("LS220", "ls220-beta.csv", False),
-    ):
+    for model, _, file, relativistic, _, _ in MODELS:
         interpolate = load_state(args.trajectory_dir / file, relativistic)
         for n in (0.2, 0.3, 0.38):
             yp, ye, ymu, ln, lp, gap_e, gap_mu = interpolate(n)
@@ -84,7 +80,7 @@ def main():
             fp, g = bottaro_landau(pn)
             for channel, fraction, mass, gap in (("e", ye, ME, gap_e), ("mu", ymu, MMU, gap_mu)):
                 if not (fraction > 0 and gap > 0):
-                    raise ValueError(f"{model} at {n} fm^-3 is outside the subthreshold domain for {channel}")
+                    continue  # This channel is absent or direct Urca is open.
                 pl = kf(n, fraction)
                 state = (pn, pp, pl, ln, lp, np.hypot(pl, mass), fp, g, relativistic)
 

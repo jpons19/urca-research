@@ -10,7 +10,7 @@
   <main>
     <nav><a href="../index.html">Portada de urca-eos</a></nav>
     <h1 id="pruebas-separadas-del-propagador-virtual-y-de-la-interacción-nn">Pruebas separadas del propagador virtual y de la interacción NN</h1>
-<p>Se conservaron las trayectorias frías de BCP, RG(SLy4) y LS220. Se evaluaron ambos leptones a 0,20, 0,30 y 0,38 fm⁻³, siempre por debajo de Urca directa. Los dos controles cuantifican piezas distintas de la amplitud.</p>
+<p>Se conservaron las trayectorias frías de las seis EOS. Se evaluaron ambos leptones a 0,20, 0,30 y 0,38 fm⁻³, con exclusión de los canales de Urca directa abiertos (BSk22 electrónico a 0,38 fm⁻³). Los dos controles cuantifican piezas distintas de la amplitud.</p>
 <h2 id="propagador-virtual">Propagador virtual</h2>
 <p>En los diagramas directos A y B se sustituyó el denominador constante de módulo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mi>&#x02113;</mi></msub></mrow></math> por <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, para el protón virtual (A) o el neutrón virtual (B). Se promedió</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x027E8;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mfrac><mrow><msub><mi>&#x003BC;</mi><mi>&#x02113;</mi></msub></mrow><mrow><msub><mi>&#x003BC;</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">&#x027E9;</mo></mrow><mo>&#x0002E;</mo></mrow></math></div>
@@ -53,8 +53,9 @@
 </tbody>
 </table>
 <p>Los valores de A y B son promedios del <strong>propagador al cuadrado</strong> para cada diagrama directo y muestran la sensibilidad a un estado virtual casi en capa de masa. El cociente con y sin <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> usa el propagador fijo. Una emisividad conjunta exige introducir ambos denominadores, con sus signos y momentos, en los términos directos, de intercambio e interferencia <strong>antes</strong> de hacer el promedio angular. Este control tampoco calcula una matriz de dispersión en el medio coherente con cada EOS.</p>
+<p>La tabla a 0,38 fm⁻³ conserva el ejemplo de las tres EOS originales. La comparación común de las seis EOS está en el <a href="resumen.html">resumen del estudio</a>.</p>
 <h2 id="datos-y-reproducción">Datos y reproducción</h2>
-<p>El <a href="pruebas-interaccion.csv">CSV</a> contiene los 18 casos. El <a href="pruebas_interaccion.py">script</a> usa las trazas angulares y las expresiones parabólicas del repositorio previo, revisión <code>282ccf1</code>. Desde la raíz de urca-eos:</p>
+<p>El <a href="pruebas-interaccion.csv">CSV</a> contiene los 35 casos. El <a href="pruebas_interaccion.py">script</a> usa las trazas angulares y las expresiones parabólicas del repositorio previo, revisión <code>282ccf1</code>. Desde la raíz de urca-eos:</p>
 <pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 emisividades/pruebas_interaccion.py ../urca-dd2-research
 </code></pre>
     <p><a href="propagador-amplitud.html">Propagadores virtuales dentro de la amplitud e interferencia</a></p>
