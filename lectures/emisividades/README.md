@@ -52,4 +52,6 @@ python3 emisividades/compare_fm79.py
 
 [Datos de la comparación (CSV)](fm79.csv)
 
-![Cociente RG(SLy4) sobre BCP para los canales electrónico y muónico](fm79.png)
+La figura muestra $Q_\ell/T_9^8$ para cada EOS, con $T_9=T/(10^9\,\mathrm{K})$ y una escala vertical común. Se usa la trayectoria fría de cada EOS, de modo que la normalización elimina el factor explícito de temperatura de FM79. A $T_9=1$, los valores coinciden con las emisividades del CSV.
+
+![Emisividades FM79 normalizadas por temperatura, con un panel por canal](fm79.png)

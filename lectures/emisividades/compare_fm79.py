@@ -61,15 +61,18 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     np.savetxt(args.output_dir / "fm79.csv", result, fmt="%.9g", delimiter=",", comments="",
                header="nB_fm-3,BCP_e,BCP_mu,RG_e,RG_mu,RG_over_BCP_e,RG_over_BCP_mu")
-    figure, axis = plt.subplots(figsize=(8.6, 3.9), layout="constrained")
-    axis.axhline(1, color="#5f6d67", linewidth=1)
-    axis.plot(result[:, 0], result[:, 5], "o-", color="#08725d", label="Canal electrónico")
-    axis.plot(result[:, 0], result[:, 6], "s--", color="#883b76", label="Canal muónico")
-    axis.set(xlabel=r"Densidad bariónica (fm$^{-3}$)", ylabel="Emisividad RG(SLy4) / BCP",
-             xticks=result[:, 0], ylim=(0.45, 1.07))
-    axis.spines[["top", "right"]].set_visible(False)
-    axis.grid(alpha=0.22)
-    axis.legend(frameon=False)
+    figure, axes = plt.subplots(1, 2, figsize=(8.6, 3.9), sharey=True, layout="constrained")
+    display_unit = 1e20  # erg cm^-3 s^-1
+    for axis, title, columns in zip(axes, ("Canal electrónico", "Canal muónico"), ((1, 3), (2, 4)), strict=True):
+        axis.plot(result[:, 0], result[:, columns[0]] / display_unit, "o-", color="#08725d", label="BCP(NLRMF-N)")
+        axis.plot(result[:, 0], result[:, columns[1]] / display_unit, "s--", color="#883b76", label="RG(SLy4)")
+        axis.set(title=title, xticks=result[:, 0], ylim=(0, None))
+        axis.spines[["top", "right"]].set_visible(False)
+        axis.grid(alpha=0.22)
+    axes[0].set_ylabel(r"$Q/T_9^8$ ($10^{20}$ erg cm$^{-3}$ s$^{-1}$)")
+    figure.supxlabel(r"Densidad bariónica (fm$^{-3}$)")
+    handles, labels = axes[0].get_legend_handles_labels()
+    figure.legend(handles, labels, loc="outside upper center", ncols=2, frameon=False)
     figure.savefig(args.output_dir / "fm79.png", dpi=160)
 
 
