@@ -1,6 +1,6 @@
 # Comparación piloto de Urca modificada con BCP y RG(SLy4)
 
-Rama neutrónica de FM79 en la normalización NSCool del proyecto, a 10⁹ K. Se conserva la prescripción y sus parámetros. El factor alfa se evalúa con el momento de Fermi neutrónico de cada EOS, tal como hace `numerics.prescriptions.fm`. Las entradas se interpolan con PCHIP a partir de las trayectorias frías. En los tres puntos, la condición triangular de Urca directa queda cerrada para ambos canales y ambas EOS.
+Rama neutrónica de FM79 en la normalización NSCool del proyecto, a 10⁹ K. Se conserva la prescripción y sus parámetros. El factor alfa se evalúa con el momento de Fermi neutrónico de cada EOS, tal como hace `numerics.prescriptions.fm`. Las entradas se interpolan con PCHIP a partir de las trayectorias frías. La figura y el CSV cubren 311 densidades de 0,17 a 0,48 fm⁻³, con paso de 0,001 fm⁻³. Se eligió ese intervalo dentro del dominio común, con un margen respecto a la apertura electrónica de BCP a 0,5065 fm⁻³. Se comprobó que la condición triangular de Urca directa queda cerrada en toda la malla para ambos canales y ambas EOS. En BCP, el mínimo de Δp electrónico es 2,03 MeV/c. La tabla conserva los tres puntos de referencia.
 
 | nB (fm⁻³) | BCP e | BCP μ | RG(SLy4) e | RG(SLy4) μ | RG/BCP e | RG/BCP μ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

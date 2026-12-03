@@ -53,7 +53,8 @@ def main():
     bcp = load_state(args.trajectory_dir / "bcp-beta.csv", relativistic=True)
     rg = load_state(args.trajectory_dir / "rg-sly4-beta.csv", relativistic=False)
     rows = []
-    for n in (0.2, 0.3, 0.4):
+    densities = np.arange(170, 481) / 1000
+    for n in densities:
         be, bm = evaluate(bcp, n)
         re, rm = evaluate(rg, n)
         rows.append([n, be, bm, re, rm, re / be, rm / bm])
@@ -63,10 +64,11 @@ def main():
                header="nB_fm-3,BCP_e,BCP_mu,RG_e,RG_mu,RG_over_BCP_e,RG_over_BCP_mu")
     figure, axes = plt.subplots(1, 2, figsize=(8.6, 3.9), sharey=True, layout="constrained")
     display_unit = 1e20  # erg cm^-3 s^-1
+    reference_points = np.flatnonzero(np.isin(densities, (0.2, 0.3, 0.4)))
     for axis, title, columns in zip(axes, ("Canal electrónico", "Canal muónico"), ((1, 3), (2, 4)), strict=True):
-        axis.plot(result[:, 0], result[:, columns[0]] / display_unit, "o-", color="#08725d", label="BCP(NLRMF-N)")
-        axis.plot(result[:, 0], result[:, columns[1]] / display_unit, "s--", color="#883b76", label="RG(SLy4)")
-        axis.set(title=title, xticks=result[:, 0], ylim=(0, None))
+        axis.plot(result[:, 0], result[:, columns[0]] / display_unit, "o-", color="#08725d", markevery=reference_points, label="BCP(NLRMF-N)")
+        axis.plot(result[:, 0], result[:, columns[1]] / display_unit, "s--", color="#883b76", markevery=reference_points, label="RG(SLy4)")
+        axis.set(title=title, ylim=(0, None))
         axis.spines[["top", "right"]].set_visible(False)
         axis.grid(alpha=0.22)
     axes[0].set_ylabel(r"$Q/T_9^8$ ($10^{20}$ erg cm$^{-3}$ s$^{-1}$)")
