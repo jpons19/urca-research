@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLES = (
     ("BCP(NLRMF-N)", "bcp-beta.csv", "#08725d"),
     ("RG(SLy4)", "rg-sly4-beta.csv", "#883b76"),
+    ("LS220", "ls220-beta.csv", "#a9570c"),
 )
 HBARC = 197.3269804
 
@@ -47,8 +48,8 @@ def plot_trajectories(data_dir, output_dir):
             mass_ax.plot(density, mass, color=color, linestyle=style, linewidth=2)
 
     colors = [Line2D([], [], color=color, lw=2, label=label) for label, _, color in TABLES]
-    figure.legend(handles=colors, loc="outside upper center", ncols=2, frameon=False)
-    mass_figure.legend(handles=colors, loc="outside upper center", ncols=2, frameon=False)
+    figure.legend(handles=colors, loc="outside upper center", ncols=3, frameon=False)
+    mass_figure.legend(handles=colors, loc="outside upper center", ncols=3, frameon=False)
     for axis, keys, styles in (
         (fractions, ("Protones", "Electrones", "Muones"), ("-", "--", ":")),
         (gaps, ("Canal electrónico", "Canal muónico"), ("-", "--")),

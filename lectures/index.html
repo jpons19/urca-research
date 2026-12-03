@@ -32,12 +32,12 @@
         <table aria-labelledby="inventario">
           <thead><tr><th scope="col">Tabla</th><th scope="col">Campos para neutrones y protones</th><th scope="col">Estado</th></tr></thead>
           <tbody>
-          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/350">BCP(NLRMF-N), 350</a></th><td>Masa de Dirac y autoenergía vectorial</td><td><a href="eos/bcp-nlrmf-n.md">Primera ficha</a></td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/350">BCP(NLRMF-N), 350</a></th><td>Masa de Dirac y autoenergía vectorial</td><td><a href="eos/bcp-nlrmf-n.html">Primera ficha</a></td></tr>
           <tr><th scope="row"><a href="https://compose.obspm.fr/eos/301">PT(GRDF2-DD2), 301</a></th><td>Autoenergías escalar y vectorial</td><td>Referencia del proyecto previo</td></tr>
           <tr><th scope="row"><a href="https://compose.obspm.fr/eos/256">PCP(BSk22), 256</a></th><td>Masa de Landau y potencial de partícula individual</td><td>Tabla fría. El proyecto previo encontró una discrepancia al reconstruir el potencial químico protónico</td></tr>
           <tr><th scope="row"><a href="https://compose.obspm.fr/download/3D/Hempel_SchaffnerBielich/sfho_compose/with_electrons/eos.pdf#page=4">SFHo con electrones</a></th><td>Masa de Dirac y autoenergía vectorial</td><td>Campos documentados</td></tr>
-          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/148">RG(SLy4) con opacidades, 148</a></th><td>Masa de Landau y potencial de partícula individual</td><td><a href="eos/rg-sly4.md">Validación y umbrales</a> · <a href="eos/data/rg-sly4-beta.csv">Trayectoria (CSV)</a></td></tr>
-          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/32">LS220</a></th><td>Masa de Landau y potencial de partícula individual</td><td><a href="eos/ls220.md">Validación y umbrales</a> · <a href="eos/data/ls220-beta.csv">Trayectoria (CSV)</a></td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/148">RG(SLy4) con opacidades, 148</a></th><td>Masa de Landau y potencial de partícula individual</td><td><a href="eos/rg-sly4.html">Validación y umbrales</a> · <a href="eos/data/rg-sly4-beta.csv">Trayectoria (CSV)</a></td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/download/3D/Lattimer_Swesty/LS220/no_low_densities/eos.pdf#page=6">LS220</a></th><td>Masa de Landau y potencial de partícula individual</td><td><a href="eos/ls220.html">Validación y umbrales</a> · <a href="eos/data/ls220-beta.csv">Trayectoria (CSV)</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -45,30 +45,30 @@
     <section aria-labelledby="bcp">
       <h2 id="bcp">Primera validación</h2>
       <p>BCP reproduce los potenciales químicos de la tabla con un error máximo inferior a 0,002 MeV en los nodos comprobados. El canal electrónico de Urca directa abre cerca de 0,5065 fm⁻³.</p>
-      <p><a href="eos/bcp-nlrmf-n.md">Ficha de BCP(NLRMF-N)</a> · <a href="eos/data/bcp-beta.csv">Trayectoria de equilibrio beta (CSV)</a></p>
+      <p><a href="eos/bcp-nlrmf-n.html">Ficha de BCP(NLRMF-N)</a> · <a href="eos/data/bcp-beta.csv">Trayectoria de equilibrio beta (CSV)</a></p>
     </section>
     <section aria-labelledby="figuras">
       <h2 id="figuras">Figuras de equilibrio beta</h2>
       <figure>
-        <img src="eos/figures/composicion-y-umbrales.png" alt="Fracciones de partículas y desajuste de momentos de Fermi por densidad para BCP y RG(SLy4)">
+        <img src="eos/figures/composicion-y-umbrales.png" alt="Fracciones de partículas y desajuste de momentos de Fermi por densidad para BCP, RG(SLy4) y LS220">
         <figcaption>Composición y umbrales de Urca directa. Los puntos marcan Δpℓ = 0 en las trayectorias con interpolación cúbica.</figcaption>
       </figure>
       <figure>
-        <img src="eos/figures/masas-de-landau.png" alt="Masas de Landau de neutrones y protones por densidad para BCP y RG(SLy4)">
-        <figcaption>Masas de Landau de neutrones y protones a lo largo de las dos trayectorias.</figcaption>
+        <img src="eos/figures/masas-de-landau.png" alt="Masas de Landau de neutrones y protones por densidad para BCP, RG(SLy4) y LS220">
+        <figcaption>Masas de Landau de neutrones y protones a lo largo de las tres trayectorias.</figcaption>
       </figure>
     </section>
     <section aria-labelledby="emisividades">
       <h2 id="emisividades">Comparaciones de emisividades</h2>
-      <p><a href="emisividades/README.md">Urca modificada con FM79</a> · <a href="emisividades/fm79.csv">CSV</a></p>
-      <p><a href="emisividades/interaccion-mu.md">Cómo entra la interacción nuclear en la amplitud de Urca modificada</a></p>
+      <p><a href="emisividades/index.html">Urca modificada con FM79</a> · <a href="emisividades/fm79.csv">CSV</a></p>
+      <p><a href="emisividades/interaccion-mu.html">Cómo entra la interacción nuclear en la amplitud de Urca modificada</a></p>
       <h3>Qué cambia en FM79</h3>
       <p>La misma fórmula usa masas de Landau en ambas EOS. En <strong>BCP</strong> se calculan a partir de la masa de Dirac y la pendiente del espectro en la superficie de Fermi. En <strong>RG(SLy4)</strong> se interpolan las masas de Landau tabuladas por CompOSE.</p>
       <p>Los potenciales modifican la composición de equilibrio, que fija los momentos de Fermi. A 0,4 fm⁻³, cambiar solo las masas deja la emisividad en el 64 % del valor BCP. Al incluir la composición, queda en el 56 % para electrones y el 51 % para muones. El factor α<sub>n</sub> cambia alrededor de un 1 %.</p>
-      <p><a href="emisividades/README.md#qué-cambia-en-fm79">Fórmula y origen de las masas</a> · <a href="emisividades/README.md#descomposición-del-cociente-rgsly4bcp">Descomposición por densidad</a></p>
+      <p><a href="emisividades/index.html#qué-cambia-en-fm79">Fórmula y origen de las masas</a> · <a href="emisividades/index.html#descomposición-del-cociente-rgsly4bcp">Descomposición por densidad</a></p>
       <figure>
-        <img src="emisividades/fm79.png" alt="Emisividad de BCP y RG(SLy4) dividida por T₉⁸, entre 0,17 y 0,48 fm⁻³, en paneles separados para electrones y muones">
-        <figcaption>Emisividad FM79 de cada EOS dividida por T₉⁸, con T₉ = T/(10⁹ K). Ambos paneles usan la misma escala vertical. Las curvas cubren 311 densidades entre 0,17 y 0,48 fm⁻³. Los símbolos marcan los tres puntos de la tabla de referencia.</figcaption>
+        <img src="emisividades/fm79.png" alt="Emisividad de BCP, RG(SLy4) y LS220 dividida por T₉⁸, con paneles para electrones y muones">
+        <figcaption>Emisividad FM79 de cada EOS dividida por T₉⁸, con T₉ = T/(10⁹ K). Ambos paneles usan la misma escala vertical. Cada curva termina al abrirse Urca directa en su canal o al acabarse el dominio de su EOS.</figcaption>
       </figure>
     </section>
   </main>

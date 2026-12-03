@@ -40,9 +40,10 @@ def load_state(path, relativistic):
 
 def evaluate(interpolator, n):
     yp, ye, ymu, ln, lp, gap_e, gap_mu = interpolator(n)
-    if not (gap_e > 0 and gap_mu > 0):
-        raise ValueError(f"{n} fm^-3 is out of bounds or above a direct-Urca threshold")
-    return fm(n, yp, ye, ymu, ln, lp)
+    if not np.all(np.isfinite([yp, ye, ymu, ln, lp, gap_e, gap_mu])):
+        return np.nan, np.nan
+    qe, qmu = fm(n, yp, ye, ymu, ln, lp)
+    return qe if gap_e > 1e-8 else np.nan, qmu if gap_mu > 1e-8 else np.nan
 
 
 def main():
@@ -50,31 +51,35 @@ def main():
     parser.add_argument("--trajectory-dir", type=Path, default=HERE.parent / "eos/data")
     parser.add_argument("--output-dir", type=Path, default=HERE)
     args = parser.parse_args()
-    bcp = load_state(args.trajectory_dir / "bcp-beta.csv", relativistic=True)
-    rg = load_state(args.trajectory_dir / "rg-sly4-beta.csv", relativistic=False)
-    rows = []
-    densities = np.arange(170, 481) / 1000
-    for n in densities:
-        be, bm = evaluate(bcp, n)
-        re, rm = evaluate(rg, n)
-        rows.append([n, be, bm, re, rm, re / be, rm / bm])
-    result = np.array(rows)
+    models = (
+        ("BCP(NLRMF-N)", "bcp-beta.csv", True, "#08725d", "-"),
+        ("RG(SLy4)", "rg-sly4-beta.csv", False, "#883b76", "--"),
+        ("LS220", "ls220-beta.csv", False, "#a9570c", "-."),
+    )
+    densities = np.arange(170, 1501) / 1000
+    values = []
+    for _, name, relativistic, _, _ in models:
+        interpolator = load_state(args.trajectory_dir / name, relativistic)
+        values.append(np.array([evaluate(interpolator, n) for n in densities]))
+
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    bcp, rg, ls = values
+    ratios = rg / bcp
+    result = np.column_stack((densities, bcp, rg, ratios, ls))
     np.savetxt(args.output_dir / "fm79.csv", result, fmt="%.9g", delimiter=",", comments="",
-               header="nB_fm-3,BCP_e,BCP_mu,RG_e,RG_mu,RG_over_BCP_e,RG_over_BCP_mu")
-    figure, axes = plt.subplots(1, 2, figsize=(8.6, 3.9), sharey=True, layout="constrained")
+               header="nB_fm-3,BCP_e,BCP_mu,RG_e,RG_mu,RG_over_BCP_e,RG_over_BCP_mu,LS220_e,LS220_mu")
+    figure, axes = plt.subplots(1, 2, figsize=(8.6, 3.9), sharex=True, sharey=True, layout="constrained")
     display_unit = 1e20  # erg cm^-3 s^-1
-    reference_points = np.flatnonzero(np.isin(densities, (0.2, 0.3, 0.4)))
-    for axis, title, columns in zip(axes, ("Canal electrónico", "Canal muónico"), ((1, 3), (2, 4)), strict=True):
-        axis.plot(result[:, 0], result[:, columns[0]] / display_unit, "o-", color="#08725d", markevery=reference_points, label="BCP(NLRMF-N)")
-        axis.plot(result[:, 0], result[:, columns[1]] / display_unit, "s--", color="#883b76", markevery=reference_points, label="RG(SLy4)")
+    for channel, (axis, title) in enumerate(zip(axes, ("Canal electrónico", "Canal muónico"), strict=True)):
+        for (label, _, _, color, style), q in zip(models, values, strict=True):
+            axis.plot(densities, q[:, channel] / display_unit, color=color, linestyle=style, label=label)
         axis.set(title=title, ylim=(0, None))
         axis.spines[["top", "right"]].set_visible(False)
         axis.grid(alpha=0.22)
     axes[0].set_ylabel(r"$Q/T_9^8$ ($10^{20}$ erg cm$^{-3}$ s$^{-1}$)")
     figure.supxlabel(r"Densidad bariónica (fm$^{-3}$)")
     handles, labels = axes[0].get_legend_handles_labels()
-    figure.legend(handles, labels, loc="outside upper center", ncols=2, frameon=False)
+    figure.legend(handles, labels, loc="outside upper center", ncols=3, frameon=False)
     figure.savefig(args.output_dir / "fm79.png", dpi=160)
 
 

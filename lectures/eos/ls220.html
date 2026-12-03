@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LS220 sin extensión a bajas densidades</title>
+  <link rel="stylesheet" href="../notes.css">
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">Portada de urca-eos</a></nav>
+    <h1 id="ls220-sin-extensión-a-bajas-densidades">LS220 sin extensión a bajas densidades</h1>
+<p>Se usó la <a href="https://compose.obspm.fr/download/3D/Lattimer_Swesty/LS220/no_low_densities/eos.zip">tabla original LS220</a> a 0,104713 MeV. El ZIP tiene SHA-256 <code>1b141243a715a615acc2b1fc72b823fb818461622a03f574935bdffb06c587db</code>. Se comprobaron 969 nodos con protones, neutrones y electrones como únicas especies con abundancia distinta de cero, entre 0,170125 y 1,425103 fm⁻³.</p>
+<h2 id="espectro-y-convención-de-masas">Espectro y convención de masas</h2>
+<p>Los campos 10040 y 11040 valen uno, coherente con un campo medio independiente del momento. Para reconstruir el espectro en este extracto se adoptó la masa del neutrón como masa cinética común, conservando las masas en reposo de cada especie. Se infirió esta convención cotejando con los potenciales químicos de la tabla. Con masas cinéticas distintas, el residuo máximo protónico era 0,2201 MeV. Con la masa cinética común baja a 0,001981 MeV. Para neutrones es 0,003017 MeV. El error relativo máximo en densidad al invertir la dispersión es 2,81 × 10⁻⁵ para neutrones y 4,15 × 10⁻⁴ para protones. <a href="https://compose.obspm.fr/download/3D/Lattimer_Swesty/LS220/no_low_densities/eos.pdf#page=6">Ficha microscópica de LS220</a></p>
+<h2 id="equilibrio-beta-y-urca-directa">Equilibrio beta y Urca directa</h2>
+<p>Se resolvió el equilibrio beta frío y la neutralidad con electrones y muones libres, a partir de los campos nucleónicos tabulados.</p>
+<table>
+<thead>
+<tr>
+<th>Canal</th>
+<th style="text-align: right;">Interpolación cúbica</th>
+<th style="text-align: right;">Interpolación lineal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electrónico</td>
+<td style="text-align: right;">0,40742 fm⁻³</td>
+<td style="text-align: right;">0,40664 fm⁻³</td>
+</tr>
+<tr>
+<td>Muónico</td>
+<td style="text-align: right;">0,49896 fm⁻³</td>
+<td style="text-align: right;">0,49860 fm⁻³</td>
+</tr>
+</tbody>
+</table>
+<p>El <a href="data/ls220-beta.csv">CSV</a> usa interpolación cúbica e incluye los puntos de cruce. La figura conjunta interrumpe cada canal de LS220 en su umbral de Urca directa.</p>
+<h2 id="reproducción">Reproducción</h2>
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_rg_sly4.py external_eos/ls220.zip ../urca-dd2-research eos/data/ls220-beta.csv --model ls220
+</code></pre>
+  </main>
+</body>
+</html>
