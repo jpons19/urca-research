@@ -19,11 +19,11 @@ El repositorio previo conserva `numerics/data/BCP_NLRMF_N_T0.npz`. SHA-256 del e
 
 `3111a530cccb92ebd1bd974485a4a5822a80b750ceafff2590c37a151f382069`
 
-La suma identifica el extracto. La procedencia del ZIP original y la validación del espectro siguen pendientes.
+La suma identifica el extracto. El ZIP original de CompOSE tiene SHA-256 `24922729bc299e6db30fbb13c9e509f1fa811b42b99b4013b3abca5cbabfb6eb`. El extractor del proyecto previo regeneró todos los arrays con igualdad exacta frente al extracto versionado.
 
 ## Resultados
 
-En los 97 nodos de densidad desde 0,162959 hasta 1,125 fm⁻³, la fracción de protones coincide con la fracción de carga en los 60 nodos de carga. Ese intervalo se eligió para la prueba de materia homogénea. El extracto conserva la fracción de protones, pero carece del detalle de especies para verificar la frontera de fase.
+En los 97 nodos de densidad desde 0,162959 hasta 1,125 fm⁻³, la fracción de protones coincide con la fracción de carga en los 60 nodos de carga. Ese intervalo se eligió para la prueba de materia homogénea. En el archivo original `eos.compo`, a 0,1 MeV, los núcleos individuales y el grupo 999 tienen abundancia cero en todos esos nodos y fracciones de carga. Esta comprobación delimita el dominio analizado.
 
 | Comprobación | Neutrón | Protón |
 | --- | ---: | ---: |
