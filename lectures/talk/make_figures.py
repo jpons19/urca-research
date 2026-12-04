@@ -34,7 +34,7 @@ plt.rcParams.update({
 
 
 def save(fig, name):
-    fig.savefig(OUT / f"{name}.pdf")
+    fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None})
     fig.savefig(OUT / f"{name}.png", dpi=200)
     plt.close(fig)
 
@@ -169,8 +169,84 @@ def interference():
     save(fig, "interference")
 
 
+def skyrme_energy_per_nucleon(n, delta):
+    """SLy4 E/A (MeV) in uniform matter from the published parameters (Chabanat et al. 1998)."""
+    t0, t1, t2, t3 = -2488.913, 486.818, -546.395, 13777.0
+    x0, x1, x2, x3, alpha = 0.834, -0.344, -1.0, 1.354, 1/6
+    h2m = HBARC**2/(2*938.92)
+    a = t1*(2 + x1) + t2*(2 + x2)
+    b = t2*(1 + 2*x2) - t1*(1 + 2*x1)
+    nn, np_ = n*(1 + delta)/2, n*(1 - delta)/2
+    tau = lambda q: .6*np.cbrt(3*np.pi**2*q)**2*q
+    tn, tp = tau(nn), tau(np_)
+    sq = nn**2 + np_**2
+    eps = (h2m*(tn + tp) + t0/4*((2 + x0)*n**2 - (1 + 2*x0)*sq)
+           + t3/24*n**alpha*((2 + x3)*n**2 - (1 + 2*x3)*sq)
+           + (a*n*(tn + tp) + b*(nn*tn + np_*tp))/8)
+    return eps/n
+
+
+def walecka_energy_per_nucleon(kf):
+    """Linear sigma-omega model (QHD-I), symmetric matter; kf in MeV.
+    C_s^2 = 357.4, C_v^2 = 273.8 (Serot & Walecka 1986) saturate near kF = 1.30 fm^-1."""
+    from scipy.integrate import quad
+    from scipy.optimize import brentq
+    mass, cs2, cv2, g = 939.0, 357.4, 273.8, 4
+    gap = lambda ms: ms - mass + cs2/mass**2*g/(2*np.pi**2)*quad(
+        lambda k: k**2*ms/np.hypot(k, ms), 0, kf)[0]
+    ms = brentq(gap, 1, mass)
+    n = g*kf**3/(6*np.pi**2)
+    e = (cv2/(2*mass**2)*n**2 + mass**2*(mass - ms)**2/(2*cs2)
+         + g/(2*np.pi**2)*quad(lambda k: k**2*np.hypot(k, ms), 0, kf)[0])
+    return n/HBARC**3, e/n - mass
+
+
+def saturation():
+    n = np.linspace(.01, .40, 300)
+    fig, ax = plt.subplots(figsize=(6.0, 3.6), layout="constrained")
+    ax.add_patch(plt.Rectangle((.15, -17), .02, 2, color="#085846", alpha=.18, lw=0))
+    ax.annotate("empirical saturation", (.17, -16.5), (.21, -18.5), fontsize=8, color="#085846", arrowprops=dict(arrowstyle="->", color="#085846", lw=.8))
+    ax.plot(n, skyrme_energy_per_nucleon(n, 0), color="#883b76", lw=2, label="SLy4, symmetric matter")
+    ax.plot(n, skyrme_energy_per_nucleon(n, 1), "--", color="#883b76", lw=2, label="SLy4, neutron matter")
+    w = np.array([walecka_energy_per_nucleon(k*HBARC) for k in np.linspace(.35, 2.2, 160)])
+    ax.plot(w[:, 0], w[:, 1], color="#347925", lw=2, label=r"linear $\sigma$–$\omega$ (QHD-I), symmetric")
+    ax.axhline(0, color="k", lw=.7)
+    ax.set_xlim(0, .40); ax.set_ylim(-20, 45)
+    ax.set_xlabel(r"baryon density $n_B$ (fm$^{-3}$)")
+    ax.set_ylabel(r"$E/A - m$ (MeV)")
+    ax.legend(fontsize=8.5, loc="upper left")
+    save(fig, "saturation")
+
+
+def saturation_pgf():
+    """Write the same curves as a pgfplots macro (talk/saturation-pgf.tex), so Overleaf needs no binary."""
+    n = np.linspace(.01, .40, 40)
+    w = np.array([walecka_energy_per_nucleon(k*HBARC) for k in np.linspace(.4, 1.75, 36)])
+    w = w[w[:, 1] < 46]
+    pts = lambda xs, ys: " ".join(f"({x:.3f},{y:.2f})" for x, y in zip(xs, ys))
+    code = (
+        "% E/A of uniform matter, written by talk/make_figures.py (SLy4: Chabanat et al. 1998;\n"
+        "% linear sigma-omega model with C_s^2=357.4, C_v^2=273.8). Do not edit by hand.\n"
+        "\\newcommand{\\saturationplot}[1]{%\n\\begin{tikzpicture}\n"
+        "\\begin{axis}[width=#1,height=.62*#1,xmin=0,xmax=.4,ymin=-20,ymax=62,\n"
+        "  xlabel={baryon density $n_B$ (fm$^{-3}$)},ylabel={$E/A-m$ (MeV)},\n"
+        "  tick label style={font=\\tiny},label style={font=\\scriptsize},\n"
+        "  legend style={font=\\tiny,draw=none,fill=none,at={(.02,.98)},anchor=north west},legend cell align=left]\n"
+        "\\fill[accent!25] (axis cs:.15,-17) rectangle (axis cs:.17,-15);\n"
+        f"\\addplot[plum,very thick] coordinates {{{pts(n, skyrme_energy_per_nucleon(n, 0))}}};\n"
+        "\\addlegendentry{SLy4, symmetric matter}\n"
+        f"\\addplot[plum,very thick,dashed] coordinates {{{pts(n, skyrme_energy_per_nucleon(n, 1))}}};\n"
+        "\\addlegendentry{SLy4, neutron matter}\n"
+        f"\\addplot[accent!70!green,very thick] coordinates {{{pts(w[:, 0], w[:, 1])}}};\n"
+        "\\addlegendentry{linear $\\sigma$--$\\omega$, symmetric}\n"
+        "\\draw[thin] (axis cs:0,0) -- (axis cs:.4,0);\n"
+        "\\node[font=\\tiny,text=accent,anchor=west] at (axis cs:.2,-17.5) {empirical saturation};\n"
+        "\\end{axis}\n\\end{tikzpicture}}\n")
+    (ROOT / "talk" / "saturation-pgf.tex").write_text(code)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     landau_masses(); du_mismatch(); spectra(); contact_ladder()
-    propagator_enhancement(); interference()
+    propagator_enhancement(); interference(); saturation(); saturation_pgf()
     print("figures written to", OUT.relative_to(ROOT))

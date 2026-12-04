@@ -6,7 +6,13 @@ El [documento de continuidad del proyecto](urca-eos-handoff.md) recoge los cálc
 
 ## Charla de posgrado
 
-Las notas en inglés están en [graduate-talk.html](graduate-talk.html). Las transparencias Beamer están en `talk/urca-talk.tex` y sus figuras se regeneran con `python3 talk/make_figures.py` a partir de los CSV versionados. Para compilar en Overleaf, subir `urca-talk.tex` y la carpeta `talk/figures/` (pdfLaTeX).
+El material está pensado para dos sesiones. La primera explica cómo se construyen las EOS (potenciales realistas y fuerzas de tres cuerpos, EFT quiral, funcionales de Skyrme, lagrangianos RMF), qué se deriva y qué se ajusta, y qué necesita una tasa de reacción. La segunda trata la dispersión en el medio y el Urca modificado.
+
+- `talk/urca-talk.tex`: transparencias Beamer (56 páginas, dos lecciones).
+- `talk/lecture_notes.tex`: notas de clase en LaTeX que acompañan a las transparencias, con las derivaciones y la procedencia de cada modelo (18 páginas).
+- [graduate-talk.html](graduate-talk.html): notas HTML anteriores. Siguen la numeración antigua de 14 diapositivas y no incluyen la Parte 0.
+
+`python3 talk/make_figures.py` regenera `talk/figures/` a partir de los CSV versionados y escribe `talk/saturation-pgf.tex` (figura pgfplots de E/A). Para compilar en Overleaf (pdfLaTeX), subir los dos `.tex`, `saturation-pgf.tex` y la carpeta `figures/`. El documento principal es `urca-talk.tex`; para compilar las notas, cambiar el documento principal a `lecture_notes.tex`.
 
 ## Reproducción
 
