@@ -33,3 +33,22 @@ python3 emisividades/propagador_amplitud.py ../urca-dd2-research
 python3 emisividades/reevaluar_beta.py ../urca-dd2-research
 python3 emisividades/resumen_estudio.py ../urca-dd2-research
 ```
+
+## Sincronización con Overleaf
+
+La copia local configurada de `urca-eos` puede publicar en el proyecto de
+Overleaf existente mediante Git. La fuente es la rama `main` de GitHub.
+El comando comprueba los tres archivos LaTeX y los seis PDF que usa el
+proyecto, y se detiene si una edición en Overleaf sería sobrescrita.
+
+```sh
+python3 tools/sync_overleaf.py          # previsualización
+python3 tools/sync_overleaf.py --apply  # publicación
+```
+
+La URL Git del proyecto y la última revisión verificada de Overleaf se
+guardan en la configuración local (`overleaf.remote` y `overleaf.baseline`).
+La autenticación usa el gestor de credenciales de Git. Al configurar otra
+copia local, verifica el contenido de Overleaf antes de fijar la revisión de
+referencia. Las ediciones de Overleaf se revisan e incorporan a GitHub antes
+de reanudar la publicación si hay diferencias en un archivo compartido.
