@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From nuclear interactions to Urca rates</title>
+  <link rel="stylesheet" href="notes.css">
+</head>
+<body>
+  <main>
+    <nav><a href="index.html">Urca EOS index</a></nav>
+    <h1>From nuclear interactions to Urca rates</h1>
+    <p>Graduate talk outline · 14 slides · about 50 minutes</p>
+    <p>Assumed background: a degenerate Fermi gas and first-order perturbation theory. The talk starts from a two-fermion model and develops the nuclear-potential and relativistic mean-field (RMF) routes in parallel.</p>
+
+    <h2>I. The scattering amplitude and the single-particle spectrum</h2>
+
+    <h3>1. What does an EOS supply for a reaction-rate calculation?</h3>
+    <p>Draw a reaction diagram with an external probe, a virtual nucleon and an NN collision. Label the virtual line with the single-particle energy ε<sub>q</sub>(k), the strong vertex with the two-particle amplitude T, and the external nucleon and lepton states with their Fermi momenta. Ask which of these can be recovered from a pressure–energy-density table.</p>
+
+    <h3>2. First Born approximation</h3>
+    <p>Define the incoming and outgoing relative momenta k and k′. At first order the amplitude is the matrix element of the two-body interaction. For nucleons, form the antisymmetrized matrix element in the appropriate spin and isospin channels.</p>
+    <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mtext>Born</mtext></msub><mo>(</mo><mi>k′</mi><mo>,</mo><mi>k</mi><mo>)</mo><mo>=</mo><mo>⟨</mo><mi>k′</mi><mo>|</mo><mi>V</mi><mo>|</mo><mi>k</mi><mo>⟩</mo></math></div>
+    <p>A local potential gives a Fourier transform at momentum transfer k′ − k. The Skyrme operator also contains explicit products of the relative momenta. In the RMF route, introduce the tree-level meson exchange diagram as an example of a two-body kernel constructed from a Lagrangian.</p>
+
+    <h3>3. Contact interaction in one dimension</h3>
+    <p>Use two equally populated fermion species of mass m. Let unlike species interact through <i>g</i>δ(<i>x</i>), with g &gt; 0 and ℏ = 1. The Born matrix element is g. Show that integrating g over the occupied momenta of the other species gives U<sub>HF</sub> = gk<sub>F</sub>/π. This constant shifts the entire single-particle dispersion. Keep this model for slide 7.</p>
+
+    <h3>4. Build the reference spectrum</h3>
+    <table>
+      <thead><tr><th scope="col">Potential or Skyrme functional</th><th scope="col">RMF Lagrangian</th></tr></thead>
+      <tbody><tr><td>Sum occupied direct and exchange contributions. For Skyrme, differentiate the energy with respect to the occupations, keeping the rearrangement from explicit density dependence. The dispersion is m<sub>q</sub>c² + U<sub>q</sub> + ℏ²k²/(2m<sub>L,q</sub>).</td><td>Solve the scalar and vector mean-field equations. The dispersion is √(k² + m<sub>D,q</sub>²) + Σ<sub>q</sub><sup>0</sup> in natural units. Density-dependent vertices also generate a vector rearrangement self-energy.</td></tr></tbody>
+    </table>
+    <p>Define the Landau mass from the slope at the Fermi surface. In momentum-independent RMF self-energies it is √(k<sub>F,q</sub>² + m<sub>D,q</sub>²). Explain where the Dirac and Landau masses enter. <a href="eos/potenciales.html">EOS equations and conventions</a></p>
+
+    <h3>5. Connect the mean field and the collision kernel</h3>
+    <p>For a linear σ–ω model, the time-like ω field gives Σ<sup>0</sup><sub>ω</sub> = g<sub>ω</sub>²n<sub>B</sub>/m<sub>ω</sub>². The static leading exchange kernel for that meson is g<sub>ω</sub>²/(q² + m<sub>ω</sub>²). At zero transfer, multiplying the kernel by n<sub>B</sub> recovers the uniform Hartree shift. A collision samples finite transfers. For Skyrme, compare the diagonal average that defines the field with the transition matrix element of the published operator. Explain why a tabulated spectrum alone leaves the collision kernel undetermined.</p>
+
+    <h2>II. In-medium scattering and a self-consistent EOS</h2>
+
+    <h3>6. Repeated scattering and the Pauli projector</h3>
+    <p>Draw two consecutive collisions of the same pair. In Bethe–Goldstone, ω is the starting energy, ε<sub>1</sub> and ε<sub>2</sub> are intermediate single-particle energies, and Q restricts the intermediate pair to unoccupied states.</p>
+    <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>G</mi><mo>(</mo><mi>ω</mi><mo>)</mo><mo>=</mo><mi>V</mi><mo>+</mo><mi>V</mi><mfrac><mi>Q</mi><mrow><mi>ω</mi><mo>−</mo><msub><mi>ε</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ε</mi><mn>2</mn></msub><mo>+</mo><mi>i</mi><msup><mn>0</mn><mo>+</mo></msup></mrow></mfrac><mi>G</mi><mo>(</mo><mi>ω</mi><mo>)</mo></math></div>
+    <p>Expand the right-hand side as V + VRV + VRVRV + …, with R the Pauli-projected two-particle propagator, and identify Born as the first term.</p>
+
+    <h3>7. Solve the contact example and restore momentum dependence</h3>
+    <p>For incoming momenta ±k below k<sub>F</sub>, the intermediate pair ±q has |q| &gt; k<sub>F</sub>. The constant HF shifts cancel. Derive the integral below and ask the audience to predict its sign.</p>
+    <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>I</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mi>m</mi><mi>π</mi></mfrac><msubsup><mo>∫</mo><msub><mi>k</mi><mi>F</mi></msub><mo>∞</mo></msubsup><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><msup><mi>k</mi><mn>2</mn></msup><mo>−</mo><msup><mi>q</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>G</mi><mo>=</mo><mfrac><mi>g</mi><mrow><mn>1</mn><mo>−</mo><mi>g</mi><mi>I</mi><mo>(</mo><mi>k</mi><mo>)</mo></mrow></mfrac></math></div>
+    <p>For k = k<sub>F</sub>/2 and mg/(πk<sub>F</sub>) = 1, G/g = 1/(1 + ln 3) ≃ 0.477. A separable interaction adds form factors to the integrand and keeps a scalar equation. A general V(k′,k) couples the intermediate momenta and gives a matrix problem after discretization.</p>
+
+    <h3>8. Close the Brueckner–Hartree–Fock loop</h3>
+    <p>Start from a reference spectrum, solve for G, average its antisymmetrized elements over occupied partners, and use the new self-energy to recalculate the spectrum. In the contact example this requires pair momenta beyond the zero-total-momentum case. After convergence, calculate the energy density and differentiate it to obtain the chemical potentials. Check the Fermi-surface energies against those derivatives before solving beta equilibrium. The iteration and the thermodynamic check test different aspects of the approximation.</p>
+
+    <h3>9. What changes beyond the original fit?</h3>
+    <table>
+      <thead><tr><th scope="col">Skyrme route</th><th scope="col">RMF route</th></tr></thead>
+      <tbody><tr><td>Zero-range terms with derivatives require a regulator when iterated. Check cutoff sensitivity and validate or refit the EOS in the regulated many-body scheme. SLy4 is the simplest first Born calculation. BSk22 adds density-dependent momentum terms.</td><td>Specify a particle–particle kernel and its relativistic reduction before iterating it. Test tree-level exchange, then propagation about the mean fields and the treatment of density-dependent vertices. A relativistic Brueckner self-energy recalculation yields a new EOS.</td></tr></tbody>
+    </table>
+
+    <h2>III. Application to neutron-star matter and Urca</h2>
+
+    <h3>10. What is inherited when an EOS is fitted?</h3>
+    <p>Start with Argonne v<sub>18</sub>. Li–Schulze use it with a microscopic three-body force in BHF. APR uses it with a pair boost correction and Urbana IX* in a variational calculation. The Li–Schulze neutron-matter curve constrains BSk22 and BSk24. The APR curve constrains BSk26. The adopted constraint is the bulk energy curve. The BSk single-particle field and Born kernel come from each fitted Skyrme model. Compare BSk22 with BSk24 at shared neutron-matter reference, and BSk24 with BSk26 at shared symmetry energy J at saturation.</p>
+
+    <h3>11. Where the virtual propagator enters modified Urca</h3>
+    <p>Use the neutron branch n + n → n + p + ℓ + ν̄. Draw the weak transition before and after the strong collision. Include exchange and sum the two amplitudes before squaring. One leg of the pair at the strong vertex is virtual, so the reaction can probe a half-on-shell scattering amplitude.</p>
+    <p>Write the direct-Urca condition k<sub>Fn</sub> ≤ k<sub>Fp</sub> + k<sub>Fℓ</sub>. Just below this threshold some configurations have a small virtual energy denominator. Use the fixed-kernel comparison to illustrate its effect on the rate. <a href="emisividades/propagador-amplitud.html">Propagator and interference calculation</a></p>
+
+    <h3>12. Relate the published calculations</h3>
+    <ul>
+      <li><strong>FM79.</strong> Identify the phase-space masses and the role of the short-range correlation factor β in the standard rate.</li>
+      <li><strong>Bottaro and the six-EOS study.</strong> Use one explicit Born kernel while varying the composition and dispersion. Compare fixed with momentum-dependent denominators at a matched state.</li>
+      <li><strong>Shternin et al.</strong> Use the Brueckner spectrum and the in-medium G-matrix as inputs to the reaction calculation.</li>
+      <li><strong>Alford, Sedrakian and Voskresensky.</strong> Introduce finite spectral widths and collective or vertex corrections as extensions. Check for overlap with explicit modified-Urca diagrams when constructing a common response.</li>
+    </ul>
+    <p>Show one example from the <a href="emisividades/resumen.html">six-EOS comparison</a>, keeping the interaction fixed while the virtual denominators change.</p>
+
+    <h3>13. Design a comparison that isolates each change</h3>
+    <table>
+      <thead><tr><th scope="col">Change</th><th scope="col">Skyrme route</th><th scope="col">RMF route</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Born kernel at fixed state</th><td>Compare Bottaro with antisymmetrized SLy4 after validating the spectrum.</td><td>Compare Bottaro with a specified DD2 meson-exchange kernel after validating the spectrum.</td></tr>
+        <tr><th scope="row">Repeated scattering at fixed spectrum</th><td>Compare V and G with the same regulator.</td><td>Compare tree-level exchange and its in-medium ladder sum.</td></tr>
+        <tr><th scope="row">Spectrum and composition</th><td>Close the BHF loop and recalculate beta equilibrium.</td><td>Close the relativistic loop and recalculate beta equilibrium.</td></tr>
+      </tbody>
+    </table>
+    <p>Start in the electronic and muonic channels well below direct Urca. Hold the weak current and phase-space integration fixed in the first two comparisons.</p>
+
+    <h3>14. Diagnostic exercise</h3>
+    <ol>
+      <li>A DD2 table gives the Dirac masses, vector self-energies and particle fractions. Which parts of the modified-Urca diagram can you compute?</li>
+      <li>What inputs and approximations are required to replace the Bottaro kernel with one derived from DD2?</li>
+      <li>If replacing V by G doubles the rate at fixed spectrum, which additional quantities change when the EOS is recalculated?</li>
+    </ol>
+    <p>For extended notes, use slide 7 as a worked derivation and move the explicit Skyrme operators, the DD2 rearrangement formula and the Argonne operator basis to appendices.</p>
+  </main>
+</body>
+</html>
