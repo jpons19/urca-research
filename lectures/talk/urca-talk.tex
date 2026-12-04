@@ -168,7 +168,7 @@
     \end{column}
     \begin{column}{.48\textwidth}
       \begin{exampleblock}{Microphysics (rates, transport)}
-        \small single-particle spectra $\eps_q(k)$, in-medium NN scattering, response functions\\[.2em]
+        \small single-particle spectra $\eps_q(k)$ (energy versus momentum), in-medium NN scattering, response functions\\[.2em]
         $\Rightarrow$ neutrino emissivities, opacities, viscosities
       \end{exampleblock}
     \end{column}
@@ -179,6 +179,31 @@
     \item Most EOS tables were built (fitted) for the first column. This lecture asks how much of the second column they actually contain.
     \item To answer, we first need to know \emph{how} each EOS was built: which interaction, which many-body method, which data fixed the parameters.
   \end{itemize}
+\end{frame}
+
+\begin{frame}{The single-particle spectrum in three steps}
+  \small
+  \begin{enumerate}
+    \setlength{\itemsep}{.65em}
+    \item \textbf{Free Fermi gas.} Fill the lowest momentum states up to $k_F$.
+      Each nucleon has the bare mass $m$ and kinetic energy $\eps(k)=k^2/(2m)$.
+    \item \textbf{Mean field.} Each nucleon feels the average effect of its neighbours.
+      Hartree uses the direct interaction. Hartree--Fock (HF) adds exchange, which
+      comes from the antisymmetry of the fermion states. Near $k_F$, a simple
+      nonrelativistic form is
+      \[
+        \eps(k)\simeq U+\frac{k^2}{2m^*}.
+      \]
+      \textbf{$U$ shifts the curve.} \textbf{$m^*$ sets its slope near $k_F$.}
+      Both effects can come from the same field.
+    \item \textbf{Brueckner--Hartree--Fock (BHF).} Allow the pair to scatter
+      repeatedly in the medium. Use the resulting scattering amplitude $G$ to
+      update the field, then use the new energies to recalculate $G$. Repeat
+      until the spectrum and $G$ converge.
+  \end{enumerate}
+  \vspace{.3em}
+  \footnotesize At fixed density, $k_F$ stays fixed. The field can change both
+  $\eps(k_F)$ and the slope there.
 \end{frame}
 
 \begin{frame}{The nuclear many-body problem}
