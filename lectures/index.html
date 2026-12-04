@@ -27,6 +27,7 @@
     <h1>EOS y espectros para cálculos de Urca</h1>
     <p>Tablas de CompOSE para reconstruir la composición y el espectro nucleónico en materia homogénea. La primera prueba considera materia fría en equilibrio beta con electrones y muones y neutrinos libres.</p>
     <p><a href="graduate-talk.html" hreflang="en">Guion de seminario de posgrado sobre interacciones nucleares y Urca</a> (en inglés)</p>
+    <p><a href="#aproximaciones-nn">Tabla de aproximaciones para la interacción NN</a></p>
     <section aria-labelledby="inventario">
       <h2 id="inventario">Inventario inicial</h2>
       <div class="table-wrap">
@@ -58,6 +59,35 @@
         <img src="eos/figures/masas-de-landau.png" alt="Masas de Landau de neutrones y protones por densidad para las seis EOS">
         <figcaption>Masas de Landau de neutrones y protones a lo largo de las seis trayectorias.</figcaption>
       </figure>
+    </section>
+    <section aria-labelledby="aproximaciones-nn">
+      <h2 id="aproximaciones-nn">De Born a Brueckner–Hartree–Fock</h2>
+      <p>En Urca modificada, el espectro determina cómo se propaga cada nucleón y la amplitud NN describe la colisión entre dos nucleones. Una tabla de EOS puede proporcionar la composición y los campos de partícula individual. Para la colisión hace falta especificar un operador de dos cuerpos.</p>
+      <div class="table-wrap">
+        <table aria-labelledby="aproximaciones-nn">
+          <thead>
+            <tr><th scope="col">Aproximación</th><th scope="col">Dispersión NN</th><th scope="col">Espectro y composición</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Born con EOS fija</th><td>Una inserción del operador <i>V</i><sub>NN</sub>.</td><td>La EOS aporta las fracciones, los momentos de Fermi y las masas. Si se usa su espectro en el propagador virtual, el medio entra también en ese denominador.</td></tr>
+            <tr><th scope="row">Hartree–Fock (HF)</th><td>El operador <i>V</i><sub>NN</sub> entra a primer orden en el campo medio, con contribuciones directa y de intercambio.</td><td>Se obtiene <i>U</i><sub>i</sub> sumando elementos de matriz diagonales antisimetrizados sobre los estados ocupados. Esto determina el espectro para la composición elegida.</td></tr>
+            <tr><th scope="row">Bethe–Goldstone con EOS fija</th><td>La matriz <i>G</i> suma dispersiones repetidas del par y excluye estados intermedios ocupados por bloqueo de Pauli.</td><td>El espectro y la composición de la EOS se mantienen fijos al resolver <i>G</i>.</td></tr>
+            <tr><th scope="row">Brueckner–Hartree–Fock (BHF)</th><td>Se calcula <i>G</i> con un espectro que se obtiene de esa misma <i>G</i>.</td><td>A densidad y composición fijas se itera <i>G</i> → <i>U</i><sub>i</sub> → <i>ε</i><sub>i</sub> → <i>G</i>. Las masas de Landau se obtienen de la pendiente del espectro.</td></tr>
+            <tr><th scope="row">BHF con EOS y equilibrio beta recalculados</th><td>Se evalúa <i>G</i> en la nueva composición de equilibrio.</td><td>A cada densidad bariónica, se calcula la energía para distintas composiciones. Sus derivadas dan los potenciales químicos. El equilibrio beta y la neutralidad fijan las fracciones y, con ellas, los momentos de Fermi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Notación y comprobaciones</h3>
+      <ul>
+        <li><i>U</i><sub>i</sub> es el campo medio de una especie nucleónica <i>i</i> y <i>ε</i><sub>i</sub>(<i>k</i>) es su dispersión. <i>V</i><sub>NN</sub> es el operador de dos cuerpos de partida y <i>G</i> la matriz de dispersión de Brueckner. El propagador de un nucleón virtual en Urca es un objeto distinto de <i>G</i>.</li>
+        <li>Esquemáticamente, Bethe–Goldstone toma la forma
+          <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Ecuación de Bethe–Goldstone"><mi>G</mi><mo>=</mo><mi>V</mi><mo>+</mo><mi>V</mi><mfrac><msub><mi>Q</mi><mi mathvariant="normal">P</mi></msub><mrow><mi>ω</mi><mo>−</mo><msub><mi>ε</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ε</mi><mn>2</mn></msub></mrow></mfrac><mi>G</mi></math>.
+          Aquí <i>V</i> abrevia <i>V</i><sub>NN</sub>, <i>Q</i><sub>P</sub> es el proyector de Pauli del par, <i>ω</i> su energía inicial y <i>ε</i><sub>1,2</sub> las energías de las dos partículas intermedias.</li>
+        <li>En materia fría y homogénea, <i>k</i><sub>Fi</sub> = (3π²<i>n</i><sub>i</sub>)<sup>1/3</sup> y <i>m</i><sub>L,i</sub> = <i>k</i><sub>Fi</sub> / <i>v</i><sub>Fi</sub> en unidades naturales, donde <i>v</i><sub>Fi</sub> es la pendiente de <i>ε</i><sub>i</sub> en la superficie de Fermi. A densidad de especie fija, el campo medio puede cambiar la pendiente. El momento de Fermi cambia cuando cambia la densidad de esa especie.</li>
+        <li>Para materia fría transparente a neutrinos, se impone <i>μ</i><sub>n</sub> − <i>μ</i><sub>p</sub> = <i>μ</i><sub>e</sub> (= <i>μ</i><sub>μ</sub> si hay muones) y <i>n</i><sub>p</sub> = <i>n</i><sub>e</sub> + <i>n</i><sub>μ</sub>. Tras converger el ciclo BHF, se coteja <i>ε</i><sub>i</sub>(<i>k</i><sub>Fi</sub>) con el potencial químico termodinámico. Una discrepancia puede requerir contribuciones de reordenamiento.</li>
+      </ul>
+      <p>Las pruebas de este proyecto usan Born para la colisión fuerte y comparan propagadores fijos y del medio. Una EOS recalculada con la misma interacción dejaría por especificar la corriente débil y sus posibles términos de dos cuerpos.</p>
+      <p><a href="emisividades/interaccion-mu.html">Interacción nuclear en la amplitud de Urca</a> · <a href="https://arxiv.org/html/1807.06569#S2.SS2">Bethe–Goldstone y BHF</a> · <a href="https://arxiv.org/abs/nucl-th/0204008">Consistencia termodinámica y reordenamiento</a></p>
     </section>
     <section aria-labelledby="emisividades">
       <h2 id="emisividades">Comparaciones de emisividades</h2>
