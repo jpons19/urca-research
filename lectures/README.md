@@ -4,6 +4,10 @@ Abre [index.html](index.html) en un navegador para consultar el inventario, las 
 
 El [documento de continuidad del proyecto](urca-eos-handoff.md) recoge los cálculos, las decisiones y las tareas abiertas para retomar el trabajo en otra sesión.
 
+## Charla de posgrado
+
+Las notas en inglés están en [graduate-talk.html](graduate-talk.html). Las transparencias Beamer están en `talk/urca-talk.tex` y sus figuras se regeneran con `python3 talk/make_figures.py` a partir de los CSV versionados. Para compilar en Overleaf, subir `urca-talk.tex` y la carpeta `talk/figures/` (pdfLaTeX).
+
 ## Reproducción
 
 Los CSV dentro de `eos/data/` son las trayectorias versionadas. Las fichas de cada EOS identifican los archivos de CompOSE y el procedimiento de extracción. Los ZIP originales se pueden guardar en `external_eos/`.
