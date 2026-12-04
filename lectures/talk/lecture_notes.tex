@@ -309,6 +309,31 @@ In the linear model the uniform vector Hartree shift is $V_\omega(0)\,n_B=g_\ome
 % =====================================================================
 \section{In-medium scattering and a self-consistent EOS}\label{sec:medium}
 
+\subsection{From Born to a self-consistent EOS}
+
+Table~\ref{tab:born-to-bhf} separates the calculation of the single-particle spectrum from that of the collision amplitude. In Hartree--Fock, the mean field $U_i(k)$ is obtained by summing diagonal antisymmetrized matrix elements over occupied states. The input two-body operator is $V_{NN}$, abbreviated as $V$ below. The matrix $G$ describes scattering of a pair in the medium, while the virtual propagator in modified Urca describes a single intermediate nucleon.
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}@{}}
+\toprule
+Approximation & NN amplitude or field & Spectrum and composition \\ \midrule
+Born with a fixed EOS & One insertion of $V_{NN}$ in the scattering amplitude. & The EOS gives the composition and single-particle spectrum. Using that spectrum for the virtual nucleon includes a medium effect in its propagator. \\[.35em]
+Hartree--Fock & The direct and exchange contributions from $V_{NN}$ give the mean field. & The field sets the spectrum for the chosen composition. \\[.35em]
+Bethe--Goldstone with a fixed EOS & $G$ resums repeated pair scattering with Pauli blocking. & The input spectrum and composition stay fixed while solving for $G$. \\[.35em]
+Brueckner--Hartree--Fock (BHF) & The same $G$ gives the field and the scattering amplitude. & At fixed densities, iterate $G\to U_i\to\varepsilon_i\to G$ and obtain the Landau masses from the converged Fermi-surface slopes. \\[.35em]
+BHF with a recalculated EOS and beta equilibrium & Evaluate $G$ on the new equilibrium trajectory. & Compute the energy at different compositions, obtain the chemical potentials, and solve beta equilibrium and charge neutrality to update the fractions and Fermi momenta. \\ \bottomrule
+\end{tabular}
+\captionof{table}{Successive choices for the strong interaction and the nuclear state used in the rate.}
+\label{tab:born-to-bhf}
+\end{minipage}
+\par\medskip
+
+At fixed species density $n_i$, the Fermi momentum $k_{Fi}=(3\pi^2 n_i)^{1/3}$ stays fixed while the slope $v_{Fi}=\partial\varepsilon_i/\partial k|_{k_{Fi}}$ and the Landau mass $m_{L,i}=k_{Fi}/v_{Fi}$ can change. In cold matter transparent to neutrinos, the composition follows from $\mu_n-\mu_p=\mu_e$ (and $\mu_\mu=\mu_e$ when muons are present), with $n_p=n_e+n_\mu$.
+
+Convergence at fixed composition and thermodynamic consistency are separate checks. Compare the Fermi-surface energies with the chemical potentials from derivatives of the energy density. Their discrepancy in BHF can signal missing rearrangement contributions \cite{czerski}. The weak current and its possible two-body terms remain additional inputs to the rate.
+
 \subsection{Bethe--Goldstone equation}
 When the pair scatters repeatedly inside the medium, each intermediate state must lie outside the Fermi seas. Summing the ladder series $V+VRV+VRVRV+\cdots$ gives the Bethe--Goldstone equation
 \begin{equation}

@@ -786,6 +786,22 @@
 
 \section{II. In-medium scattering and a self-consistent EOS}
 
+\begin{frame}{From Born to a self-consistent EOS}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}>{\raggedright\arraybackslash}p{.40\textwidth}@{}}
+    \toprule
+    Approximation & NN amplitude or field & What is recalculated \\ \midrule
+    Born, fixed EOS & One insertion of $V_{NN}$ & The rate uses the EOS spectrum and composition. \\[.25em]
+    Hartree--Fock & Direct and exchange field from $V_{NN}$ & The single-particle spectrum at fixed composition. \\[.25em]
+    Bethe--Goldstone, fixed EOS & $G$ sums repeated NN scattering with Pauli blocking & The scattering amplitude, with the input spectrum held fixed. \\[.25em]
+    Brueckner--Hartree--Fock & $G$ generates the field & $G\to U_i\to\varepsilon_i\to G$ at fixed composition. \\[.25em]
+    BHF with beta equilibrium & $G$ at the new composition & The EOS, chemical potentials, composition and Fermi momenta. \\ \bottomrule
+  \end{tabular}
+  \vspace{.55em}
+
+  \footnotesize $U_i$ is a one-body mean field, $V_{NN}$ the input two-body interaction, and $G$ the two-body scattering matrix in the medium.
+\end{frame}
+
 \begin{frame}{Repeated scattering and the Pauli projector}
   \centering
   \begin{tikzpicture}[every node/.style={font=\normalsize}]
