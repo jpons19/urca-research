@@ -213,7 +213,7 @@ def saturation():
     ax.axhline(0, color="k", lw=.7)
     ax.set_xlim(0, .40); ax.set_ylim(-20, 45)
     ax.set_xlabel(r"baryon density $n_B$ (fm$^{-3}$)")
-    ax.set_ylabel(r"$E/A - m$ (MeV)")
+    ax.set_ylabel(r"$E/A$ (MeV)")
     ax.legend(fontsize=8.5, loc="upper left")
     save(fig, "saturation")
 
@@ -229,7 +229,7 @@ def saturation_pgf():
         "% linear sigma-omega model with C_s^2=357.4, C_v^2=273.8). Do not edit by hand.\n"
         "\\newcommand{\\saturationplot}[1]{%\n\\begin{tikzpicture}\n"
         "\\begin{axis}[width=#1,height=.62*#1,xmin=0,xmax=.4,ymin=-20,ymax=62,\n"
-        "  xlabel={baryon density $n_B$ (fm$^{-3}$)},ylabel={$E/A-m$ (MeV)},\n"
+        "  xlabel={baryon density $n_B$ (fm$^{-3}$)},ylabel={$E/A$ (MeV)},\n"
         "  tick label style={font=\\tiny},label style={font=\\scriptsize},\n"
         "  legend style={font=\\tiny,draw=none,fill=none,at={(.02,.98)},anchor=north west},legend cell align=left]\n"
         "\\fill[accent!25] (axis cs:.15,-17) rectangle (axis cs:.17,-15);\n"

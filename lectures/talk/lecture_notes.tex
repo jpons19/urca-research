@@ -13,7 +13,7 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning}
 \usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\pgfplotsset{compat=1.12}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{enumitem}
 \usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
@@ -41,7 +41,7 @@
 \maketitle
 
 \begin{abstract}
-These notes accompany two lectures. The first explains how nuclear equations of state (EOS) are built: realistic nucleon--nucleon (NN) potentials and three-nucleon forces, chiral effective field theory, Skyrme energy-density functionals and relativistic mean-field (RMF) Lagrangians. It stresses what is derived from symmetry and few-body data and what is fitted to many-body data. It then identifies what a neutrino reaction rate needs from a nuclear model: the single-particle spectrum and the in-medium two-body amplitude. The second lecture treats repeated scattering in the medium (Pauli blocking, Bethe--Goldstone, Brueckner--Hartree--Fock) with an exactly solvable example, and applies these ideas to the modified Urca process, where a virtual nucleon makes the rate sensitive to the off-shell spectrum and to a half-on-shell amplitude. Six EOSs used in our comparisons serve as examples throughout: SLy4, BSk22, LS220, SFHo, DD2 and BCP.
+These notes accompany two lectures. The first explains how nuclear equations of state (EOS) are built: realistic nucleon--nucleon (NN) potentials and three-nucleon forces, chiral effective field theory, Skyrme energy-density functionals and relativistic mean-field (RMF) Lagrangians. It stresses what is derived from symmetry and few-body data and what is fitted to many-body data. It then identifies what a neutrino reaction rate needs from a nuclear model: the single-particle spectrum and the in-medium two-body amplitude. The second lecture treats repeated scattering in the medium (Pauli blocking, Bethe--Goldstone, Brueckner--Hartree--Fock) with an exactly solvable example, and applies these ideas to the modified Urca process, where the calculation combines virtual propagation and an in-medium scattering amplitude. Six EOSs used in our comparisons serve as examples throughout: SLy4, BSk22, LS220, SFHo, DD2 and BCP.
 \end{abstract}
 
 \tableofcontents
@@ -53,7 +53,7 @@ Section numbers follow the slides: Sections~\ref{sec:approaches}--\ref{sec:ampli
 \section{How nuclear EOS models are built}\label{sec:approaches}
 
 \subsection{What a nuclear model must deliver}
-A nuclear model used in astrophysics has to deliver two different kinds of output. \emph{Thermodynamics}: the energy density $\mathcal E(n_B,Y_p,T)$, the pressure and the chemical potentials, from which stellar structure and the $\beta$-equilibrium composition follow. \emph{Microphysics}: single-particle spectra, the in-medium interaction between nucleons and the response functions, which determine neutrino emissivities, opacities and transport coefficients. Ideally one model provides both consistently. In practice most EOS tables were built (and their parameters fitted) for the first purpose. A recurring question of these lectures is how much of the second they actually contain.
+A nuclear model used in astrophysics has to deliver two different kinds of output. \emph{Thermodynamics}: the energy density $\mathcal E$ and the Helmholtz free-energy density $\mathcal F(n_n,n_p,T)=\mathcal E-Ts$, where $s$ is the entropy density. At fixed $T$, $\mu_q=(\partial\mathcal F/\partial n_q)_{T,n_{\bar q}}$ and $P=\sum_q n_q\mu_q-\mathcal F$ for uniform nucleonic matter; add leptons for stellar matter. The saturation formulas below use $T=0$. \emph{Microphysics}: single-particle spectra, the in-medium interaction between nucleons and the response functions, which determine neutrino emissivities, opacities and transport coefficients. Ideally one model provides both consistently. In practice most EOS tables were built (and their parameters fitted) for the first purpose. A recurring question of these lectures is how much of the second they actually contain.
 
 \subsection{The nuclear many-body problem}
 The starting point is a nonrelativistic Hamiltonian with two- and three-body interactions,
@@ -65,7 +65,7 @@ Building an EOS requires two independent choices: the \emph{interaction} ($v$, $
 The relevant scales at the saturation density $n_0\simeq0.16\fm^{-3}$ are: the Fermi momentum of symmetric matter $k_F=(3\pi^2n_0/2)^{1/3}\simeq1.33\fm^{-1}$; the mean interparticle spacing $n_0^{-1/3}\simeq1.8\fm$; the range of one-pion exchange $1/m_\pi\simeq1.4\fm$; and the radius of the repulsive core, about $0.5\fm$. Nucleons therefore probe the strong short-range repulsion. The expectation value of a realistic bare potential in a Slater determinant does not bind nuclear matter: short-range correlations must be built in, through a resummation ($G$-matrix, Section~\ref{sec:medium}), a correlated wave function, or by working with a softer effective interaction.
 
 \subsection{Two routes, and what ``first principles'' means}
-Figure~\ref{fig:routes} summarizes two routes. In the \emph{ab initio} route the interaction is fixed by few-body data (NN scattering, the deuteron, $A=3,4$ nuclei) and the many-body problem is solved with controlled approximations. In the \emph{energy-density functional} (EDF) route, which includes Skyrme functionals and RMF Lagrangians, an ansatz merges interaction and many-body approximation into a functional whose parameters are fitted to many-body data: nuclear masses and radii, the empirical saturation point, sometimes neutron-star observations. Ab initio neutron-matter calculations frequently enter EDF fits as constraints.
+Figure~\ref{fig:routes} summarizes two routes. In the \emph{ab initio} route the many-body calculation starts from a specified Hamiltonian. NN scattering and light nuclei commonly constrain the interaction. Some Hamiltonians also use bulk inputs; UIX uses the saturation density. In the \emph{energy-density functional} (EDF) route, which includes Skyrme functionals and RMF Lagrangians, an ansatz merges interaction and many-body approximation into a functional whose parameters are fitted to many-body data: nuclear masses and radii, the empirical saturation point, sometimes neutron-star observations. Ab initio neutron-matter calculations frequently enter EDF fits as constraints.
 
 \begin{figure}[t]
 \centering
@@ -83,11 +83,11 @@ Figure~\ref{fig:routes} summarizes two routes. In the \emph{ab initio} route the
   \draw[flow] (qcd) -- (ans); \draw[flow] (ans) -- (fit); \draw[flow] (fit) -- (eosB);
   \draw[flow,warm,dashed] (eosA.east) -- node[below,font=\scriptsize,text=warm,align=center]{neutron-matter\\$E/N$ constraint} (eosB.west);
 \end{tikzpicture}
-\caption{Two routes to a nuclear EOS. Left: interaction fixed by few-body data, many-body problem solved. Right: interaction and many-body approximation merged in a functional fitted to many-body data.}
+\caption{Two routes to a nuclear EOS. Left: specify and calibrate a Hamiltonian, then solve the many-body problem. Right: fit an energy-density functional to selected nuclear or astrophysical data.}
 \label{fig:routes}
 \end{figure}
 
-It is useful to distinguish three levels of input (Table~\ref{tab:levels}). Only the first is ``derived'' in a strict sense. No nuclear EOS is derived from QCD. ``Ab initio'' means that the interaction is fixed by few-body data and the many-body problem is treated with controlled approximations. ``Phenomenological'' is not pejorative: an EDF is fitted precisely where data exist, but its parameters carry no guarantee outside that region, and in particular no guarantee about the off-diagonal (scattering) matrix elements that a reaction rate needs.
+It is useful to distinguish three levels of input (Table~\ref{tab:levels}). Only the first is ``derived'' in a strict sense. No nuclear EOS is derived from QCD. Distinguish the calibration data from the approximation used to solve the many-body problem. A functional fitted to bulk observables constrains the energies and densities used in the fit; the off-diagonal scattering matrix elements require separate input.
 
 \begin{table}[htbp]
 \centering\small
@@ -113,7 +113,7 @@ The fourteen charge-independent operators are the seven structures $\{1,\ \bm\si
 \end{equation}
 The intermediate and short-range parts are phenomenological radial shapes. The potential has 40 adjustable parameters fitted to 4301 $pp$ and $np$ scattering data between 0 and 350\,MeV, with $\chi^2/\text{datum}=1.09$, and to the $nn$ scattering lengths and the deuteron binding energy \cite{av18}. \status{established}
 
-Other high-precision potentials (CD-Bonn, the Nijmegen potentials) fit the same data equally well. They are \emph{phase-equivalent}: identical on shell, different off shell. Off-shell differences propagate into many-body results and into half-on-shell amplitudes, which is exactly what the virtual nucleon in modified Urca samples (Section~\ref{sec:urca}).
+Other high-precision potentials, such as CD-Bonn and the Nijmegen potentials, reproduce similar two-nucleon scattering observables. Strict phase equivalence refers to equality of the on-shell scattering matrix. Off-shell matrix elements depend on the representation. Consistent transformations also change induced many-body forces and current operators. Differences obtained by varying only the two-body potential measure the sensitivity of the chosen approximation \cite{fieldredefinitions}.
 
 \subsection{Three-nucleon forces}
 With two-body forces only, light nuclei are underbound and nuclear matter saturates at the wrong density. The leading physical mechanism for a three-body force is the excitation of a nucleon to a $\Delta$ by one pion and its de-excitation by another (Fujita--Miyazawa). The Urbana IX force has the form
@@ -123,7 +123,7 @@ With two-body forces only, light nuclei are underbound and nuclear matter satura
 with a two-pion term and a phenomenological short-range repulsion. Its two parameters are fitted to two data: $A_{2\pi}=-0.0293$\,MeV to the $^3$H binding energy and $U_0=0.0048$\,MeV to the empirical saturation density of nuclear matter, with AV18 \cite{uix}. The second datum is a many-body one, so even the ``ab initio'' Hamiltonian contains one piece of nuclear-matter information. APR \cite{apr} add a relativistic boost correction $\delta v(\bm P)$ and refit the three-body force (UIX$^*$) to $^3$H, $^4$He and the saturation density; the repulsive part is then $0.63$ times its UIX strength while $V^{2\pi}$ is unchanged. The full Hamiltonian is written in Appendix~\ref{app:av18}.
 
 \subsection{Chiral effective field theory}
-Chiral EFT organizes nuclear forces as an expansion in $Q/\Lambda_\chi$, with $Q$ of the order of the pion mass or a typical momentum \cite{epelbaum}. Pion-exchange contributions follow from chiral symmetry with couplings fixed in the pion--nucleon sector; short-range contact terms enter with low-energy constants fitted to NN scattering. In the theory without explicit $\Delta$ the first three-nucleon forces appear at next-to-next-to-leading order (N$^2$LO), with two new constants $c_D$ and $c_E$, which can be fixed, for example, to the $A=3$ binding energies and the triton $\beta$-decay rate \cite{gazit}. The truncation of the expansion provides an uncertainty estimate. Because it is a momentum expansion, its uncertainties grow with density, which limits it to densities around and below $n_0$ for quantitative work.
+Chiral EFT organizes nuclear forces as an expansion in $Q/\Lambda_\chi$, with $Q$ of the order of the pion mass or a typical momentum \cite{epelbaum}. Pion-exchange contributions follow from chiral symmetry with couplings fixed in the pion--nucleon sector; short-range contact terms enter with low-energy constants fitted to NN scattering. In the theory without explicit $\Delta$, the first three-nucleon forces appear at N$^2$LO: two-pion exchange with $c_1,c_3,c_4$, one-pion exchange with a contact vertex ($c_D$), and a three-nucleon contact term ($c_E$). The latter two can be calibrated, for example, with $A=3$ binding energies and triton $\beta$ decay \cite{gazit}. Order-by-order results inform the truncation uncertainty. The useful density range depends on the observable, expansion order, regulator and many-body approximation.
 
 \subsection{From a Hamiltonian to the energy per particle}
 Given $H$, several many-body methods produce $E/A(n_B,\delta)$ with $\delta=(n_n-n_p)/n_B$. Brueckner--Hartree--Fock (BHF) resums ladder diagrams into a $G$-matrix (Section~\ref{sec:medium}); Li and Schulze \cite{lischulze} use it with AV18 and a microscopic three-body force, and their AV18 neutron-matter curve (``LS2'' in the BSk papers) constrains BSk22 and BSk24. The variational method with Fermi-hypernetted-chain summation, used by APR, builds correlations into the wave function. Quantum Monte Carlo, coupled cluster and many-body perturbation theory with soft chiral interactions are further options. Figure~\ref{fig:saturation} shows the result for two of the models we will meet: SLy4 and the linear $\sigma$--$\omega$ model.
@@ -136,7 +136,7 @@ Given $H$, several many-body methods produce $E/A(n_B,\delta)$ with $\delta=(n_n
 \end{figure}
 
 \subsection{Characterizing an EOS near saturation}
-Near the saturation point the energy per nucleon is expanded in $x=(n-n_0)/(3n_0)$ and $\delta$,
+In this section $E/A$ in the saturation expansion and the Skyrme formulas denotes energy per nucleon relative to the rest-mass contribution. Figure~\ref{fig:saturation} uses this same convention. Near saturation the rest-mass-subtracted energy per nucleon is expanded in $x=(n-n_0)/(3n_0)$ and $\delta$,
 \begin{equation}
   \frac EA(n,\delta)\simeq E_0+\frac K2x^2+\delta^2\Big(J+Lx+\frac{K_{\rm sym}}2x^2\Big),
 \end{equation}
@@ -180,7 +180,7 @@ In pure neutron matter, $k_n=(3\pi^2n)^{1/3}$ and $A+B=t_1(1-x_1)+3t_2(1+x_2)$, 
 \end{equation}
 The terms have a clear reading: $t_0<0$ provides attraction, the density-dependent $t_3n^\alpha$ term provides the repulsion that in the ab initio route comes from three-body forces and correlations, and $t_1,t_2$ generate the momentum dependence that appears as an effective mass. The Skyrme force is used in Hartree--Fock with an \emph{effective} interaction: correlations are hidden in the fitted parameters.
 
-\paragraph{SLy4.} Ten parameters ($t_0\ldots t_3$, $x_0\ldots x_3$, $W_0$; $\alpha=1/6$ is fixed). They were fitted to properties of doubly magic nuclei and to the Wiringa--Fiks--Fabrocini neutron-matter EOS (UV14+UVII, variational) up to $1.5\fm^{-3}$ \cite{sly4,douchin}. \status{the exact list of fitted nuclei was not re-checked in the primary paper}
+\paragraph{SLy4.} Nine coefficients ($t_0\ldots t_3$, $x_0\ldots x_3$, $W_0$) and the fixed exponent $\alpha=1/6$. They were fitted to properties of doubly magic nuclei and to the Wiringa--Fiks--Fabrocini neutron-matter EOS (UV14+UVII, variational) up to $1.5\fm^{-3}$ \cite{sly4,douchin}. \status{the exact list of fitted nuclei was not re-checked in the primary paper}
 
 \paragraph{BSk22.} A generalized Skyrme functional of the Brussels--Montreal family, with additional density-dependent momentum terms $t_4,t_5$ (Appendix~\ref{app:skyrme}). The parameters were fitted in Hartree--Fock--Bogoliubov, with Wigner and collective corrections, to the 2353 measured masses with $N,Z\ge8$ of the 2012 Atomic Mass Evaluation (rms deviation $\simeq0.63$\,MeV), with the symmetry energy constrained to $J=32$\,MeV and the neutron-matter curve constrained to the Li--Schulze AV18 BHF result (LS2) \cite{bsk,pearson}. Microscopic information thus enters as a constraint on the bulk curve, not on the operator.
 
@@ -232,7 +232,7 @@ with $\Gamma_i(n)=\Gamma_i(n_{\rm sat})f_i(x)$, $x=n/n_{\rm sat}$,
 Because the couplings depend on the density operator, the variation of the Lagrangian produces an additional \emph{rearrangement} contribution $\Sigma_R$ to the vector self-energy (Appendix~\ref{app:dd2}); without it the model would not be thermodynamically consistent. DD2 has ten independent parameters fitted to finite nuclei: binding energies, spin--orbit splittings, charge and diffraction radii, surface thicknesses and the neutron skin of $^{208}$Pb, which fixes its relatively small $L$; experimental neutron and proton masses are used \cite{dd2}. Its Dirac mass $m_D/m=0.5625$ is needed for the spin--orbit splittings; its Landau mass is $m_L/m=0.6255$.
 
 \subsection{The six EOSs at a glance}
-Table~\ref{tab:six} summarizes how each EOS was built. All six reproduce saturation within a few percent, by construction. They differ where they were not constrained: the symmetry energy at high density (and therefore $Y_p$ and the direct-Urca threshold), the effective masses, and the momentum dependence of the mean field. None of the tables contains an in-medium NN collision kernel. Skyrme and RMF models define one only through their operator or Lagrangian, and only for their own approximation (HF or Hartree). Ab initio interactions define a kernel, but their EOS is a different model.
+Table~\ref{tab:six} summarizes how each EOS was built. All six reproduce saturation within a few percent, by construction. They differ where they were not constrained: the symmetry energy at high density (and therefore $Y_p$ and the direct-Urca threshold), the effective masses, and the momentum dependence of the mean field. The operator or Lagrangian can motivate a candidate interaction kernel. A scattering calculation still needs a specified channel, approximation and treatment of medium effects. In BSk22, the parabola with the tabulated proton mass and potential fails to reproduce the tabulated chemical potential (up to 33 MeV in the tested core interval). This is a useful check before using any reconstruction.
 
 \begin{table}[htbp]
 \centering\small
@@ -243,7 +243,7 @@ SLy4 & Skyrme, HF & doubly magic nuclei & WFF neutron matter & $m_L$, $U$ \\
 BSk22 & gen.\ Skyrme, HFB & 2353 masses; $J=32$\,MeV & LS2 (AV18 BHF) neutron matter & $m_L$, $U$ \\
 LS220 & bulk functional & chosen saturation properties & none & $U$, $m_L=m$ \\
 SFHo & nonlinear RMF & saturation, $^{208}$Pb, $^{90}$Zr, neutron-star $M(R)$ & none & $m_D$, $\Sigma^0$ \\
-DD2 & DD-RMF & finite nuclei incl.\ neutron skin & none & $m_D$, $\Sigma^0$ \\
+DD2 & DD-RMF & finite nuclei incl.\ neutron skin & none & scalar and vector self-energies \\
 BCP & nonlinear RMF & six saturation numbers (analytic) & none & $m_D$, $\Sigma^0$ \\ \bottomrule
 \end{tabular}
 \caption{How the six EOSs were built and what their CompOSE microscopic files provide.}
@@ -253,18 +253,7 @@ BCP & nonlinear RMF & six saturation numbers (analytic) & none & $m_D$, $\Sigma^
 % =====================================================================
 \section{What a reaction rate needs: amplitude and spectrum}\label{sec:amplitude}
 
-\subsection{Golden rule and the ingredients of an emissivity}
-Consider the neutron branch of modified Urca, $n+n\to n+p+\ell^-+\bar\nu_\ell$ (Figure~\ref{fig:mu} in Section~\ref{sec:urca}). Fermi's golden rule gives the emissivity
-\begin{equation}
-  Q=\int\Big[\prod_{i=1}^4\frac{\dd^3p_i}{(2\pi)^3}\Big]\frac{\dd^3p_\ell}{(2\pi)^3}\frac{\dd^3p_\nu}{(2\pi)^3}\,\omega_\nu(2\pi)^4\delta^4(P_f-P_i)\;\overline{\textstyle\sum}|M|^2\;f_1f_2(1-f_3)(1-f_4)(1-f_\ell).
-\end{equation}
-In the degenerate limit all fermion momenta are pinned to their Fermi surfaces and the energies lie within $\sim T$ of the chemical potentials, which yields $Q\propto T^8$. The phase space requires the Fermi momenta and the Landau masses (densities of states). The matrix element has the structure $M=\sum_{\rm orderings}(\text{weak vertex})\times G_{\rm virtual}\times T\pm\text{exchange}$, where $G_{\rm virtual}=1/(\omega-\eps(k))$ requires the spectrum \emph{off} the Fermi surface and $T$ is the two-body amplitude. For orientation, the FM79 neutron branch is usually quoted in the form of Yakovlev et al.\ \cite{yakovlev},
-\begin{equation}
-  Q^{(n)}\approx8.1\times10^{21}\Big(\frac{m_n^*}{m_n}\Big)^3\frac{m_p^*}{m_p}\Big(\frac{n_p}{n_0}\Big)^{1/3}\alpha_n\beta_n\,T_9^8\ \mathrm{erg\,cm^{-3}\,s^{-1}},
-\end{equation}
-where $\beta_n\simeq0.68$ is the correlation ratio of FM79 Table~1 \cite{fm79}. The proton and muon branches in that review are later additions; FM79 computed the neutron branch with electrons.
-
-Table~\ref{tab:ingredients} lists which ingredients a CompOSE table provides.
+Table~\ref{tab:ingredients} previews the inputs to a reaction calculation. Lecture~2 combines them in the rate.
 
 \begin{table}[htbp]
 \centering\small
@@ -272,7 +261,7 @@ Table~\ref{tab:ingredients} lists which ingredients a CompOSE table provides.
 \toprule
 ingredient & enters & in a table? \\ \midrule
 $Y_q$, $k_{Fq}$, $\mu_q$ & phase space & yes \\
-$\eps_q(k)$ near $k_{Fq}$ ($m_L$, $U_q$) & phase space & yes (micro file) \\
+Slope and energy shift near $k_{Fq}$ & phase space & from model-specific micro fields \\
 $\eps_q(k)$ away from $k_{Fq}$ & virtual propagator & only via the assumed model form \\
 $T(\bm k',\bm k;\omega)$ & strong vertex & no \\
 weak vertex, two-body weak currents & weak vertex & no \\ \bottomrule
@@ -315,7 +304,7 @@ In the linear $\sigma$--$\omega$ model the static, leading nonrelativistic direc
 \begin{equation}
   V_{\sigma+\omega}(q)=-\frac{g_\sigma^2}{q^2+m_\sigma^2}+\frac{g_\omega^2}{q^2+m_\omega^2}.
 \end{equation}
-At zero transfer, $V_\omega(0)\,n_B=g_\omega^2n_B/m_\omega^2=\Sigma^0_\omega$: the mean field is the forward (tadpole) limit of the exchange diagram. A collision samples finite transfers, and its exchange term samples $\bm k'+\bm k$. In the Skyrme route the field is the diagonal average of $\langle\bm k\bm k'|V|\bm k\bm k'\rangle_A$ over the occupied $\bm k'$, whereas a collision needs off-diagonal elements. Terms with zero diagonal average still scatter: the Skyrme spin--orbit term and the tensor part of one-pion exchange both vanish in uniform, spin-saturated HF but act at finite angle. RMF is a Hartree theory whose fitted couplings absorb exchange and correlations. For both reasons a tabulated spectrum leaves the collision kernel undetermined.
+In the linear model the uniform vector Hartree shift is $V_\omega(0)\,n_B=g_\omega^2n_B/m_\omega^2=\Sigma^0_\omega$. A collision samples finite transfers, and its exchange term samples $\bm k'+\bm k$. In the Skyrme route the field is the diagonal average of $\langle\bm k\bm k'|V|\bm k\bm k'\rangle_A$ over the occupied $\bm k'$, whereas a collision needs off-diagonal elements. Terms with zero diagonal average still scatter: the Skyrme spin--orbit term and the tensor part of one-pion exchange both vanish in uniform, spin-saturated HF but act at finite angle. RMF is a Hartree theory whose fitted couplings absorb exchange and correlations. For both reasons a tabulated spectrum leaves the collision kernel undetermined.
 
 % =====================================================================
 \section{In-medium scattering and a self-consistent EOS}\label{sec:medium}
@@ -397,6 +386,17 @@ BSk26 & APR & 30.0 & 37.5 & $-135.6$ & 1.458 & none on stable branch \\ \bottomr
 \caption{Brussels--Montreal functionals (energies in MeV), from Pearson et al.\ \cite{pearson}, Tables 1, 17 and 19.}
 \label{tab:bsk}
 \end{table}
+
+\subsection{Golden rule and the ingredients of an emissivity}
+Consider the neutron branch of modified Urca, $n+n\to n+p+\ell^-+\bar\nu_\ell$ (Figure~\ref{fig:mu} in Section~\ref{sec:urca}). Fermi's golden rule gives the emissivity
+\begin{equation}
+  Q=\int\Big[\prod_{i=1}^4\frac{\dd^3p_i}{(2\pi)^3}\Big]\frac{\dd^3p_\ell}{(2\pi)^3}\frac{\dd^3p_\nu}{(2\pi)^3}\,\omega_\nu(2\pi)^4\delta^4(P_f-P_i)\;\overline{\textstyle\sum}|M|^2\;f_1f_2(1-f_3)(1-f_4)(1-f_\ell).
+\end{equation}
+In the degenerate limit the nucleon and charged-lepton momenta are evaluated at their Fermi surfaces and the energies lie within $\sim T$ of the chemical potentials, which yields $Q\propto T^8$. The phase space requires the Fermi momenta and the Landau masses (densities of states). The matrix element has the structure $M=\sum_{\rm orderings}(\text{weak vertex})\times G_{\rm virtual}\times T\pm\text{exchange}$, where $G_{\rm virtual}=1/(\omega-\eps(k))$ requires the spectrum \emph{off} the Fermi surface and $T$ is the two-body amplitude. For orientation, the FM79 neutron branch is usually quoted in the form of Yakovlev et al.\ \cite{yakovlev},
+\begin{equation}
+  Q^{(n)}\approx8.1\times10^{21}\Big(\frac{m_n^*}{m_n}\Big)^3\frac{m_p^*}{m_p}\Big(\frac{n_p}{n_0}\Big)^{1/3}\alpha_n\beta_n\,T_9^8\ \mathrm{erg\,cm^{-3}\,s^{-1}},
+\end{equation}
+where $\beta_n\simeq0.68$ is the correlation ratio of FM79 Table~1 \cite{fm79}. The proton and muon branches in that review are later additions; FM79 computed the neutron branch with electrons.
 
 \subsection{The virtual nucleon in modified Urca}
 \begin{figure}[t]
@@ -516,12 +516,12 @@ With the notation of Section~\ref{sec:skyrme},
 where $\mathcal E_{\rm dens}$ collects the $t_0$ and $t_3$ terms and primes are density derivatives. The $t_3n^\alpha$ term gives rearrangement inside $\partial\mathcal E_{\rm dens}/\partial n_q$. For SLy4 $A'=B'=0$; for BSk22, $A$ and $B$ depend on $n$ through $t_4$ and $t_5$. Numerical check in symmetric matter at $n=0.16\fm^{-3}$: $A=259.8$ and $B=394.5\MeV\fm^5$ give $(An+Bn_q)/8=9.14\MeV\fm^2$, and with $1/2m=20.74\MeV\fm^2$, $m_L/m\simeq0.69$.
 
 \section{In-medium meson exchange for nonlinear RMF}\label{app:rmfprop}
-Write the uniform field equations as $F_i(\phi)=b_in_i$ for $\phi=(\sigma,\omega_0,\rho_{03})$, e.g.\ $F_\sigma=m_\sigma^2\sigma+U'(\sigma)$. Linearizing about the background for a static fluctuation of wave vector $\bm q$,
+Write the uniform field equations as $F_i(\phi)=b_in_i$ for $\phi=(\sigma,\omega_0,\rho_{03})$, e.g.\ $F_\sigma=m_\sigma^2\sigma+U'(\sigma)$. Treating the source variations $\delta n_i$ as specified inputs, the static meson equations linearized about the background at wave vector $\bm q$ are
 \begin{equation}
   \sum_j\Big[q^2\delta_{ij}+\frac{\partial F_i}{\partial\phi_j}\Big|_{\bar\phi}\Big]\delta\phi_j=b_i\,\delta n_i
   \quad\Rightarrow\quad V_{ab}(q)=\sum_{ij}c_i^aD_{ij}(q)b_j^b,
 \end{equation}
-with $D$ the inverse of the bracket, nucleon energy shifts $\delta\eps_a=\sum_ic_i^a\delta\phi_i$, $c^a=(-g_\sigma,g_\omega,t_ag_\rho)$ and sources $b^b=(g_\sigma,g_\omega,t_bg_\rho)$. A $\sigma$ self-interaction gives $V_\sigma(q)=-g_\sigma^2/[q^2+m_\sigma^2+U''(\bar\sigma)]$; a quartic $\omega$ term $(\zeta/24)g_\omega^4(\omega_\mu\omega^\mu)^2$ gives $m_{\omega,\rm eff}^2=m_\omega^2+(\zeta/2)g_\omega^4\bar\omega_0^2$. A $\rho^2f(\sigma,\omega^2)$ coupling produces off-diagonal entries $\partial F_\rho/\partial\sigma\propto\bar\rho_{03}\partial_\sigma f$, hence $\sigma$--$\rho$ and $\omega$--$\rho$ mixing in asymmetric matter. Nucleon-loop polarization adds further mixing, but belongs to the particle--hole (RPA) channel, not to a particle--particle ladder kernel.
+with $D$ the inverse of the bracket, nucleon energy shifts $\delta\eps_a=\sum_ic_i^a\delta\phi_i$ in the leading static nonrelativistic limit, $c^a=(-g_\sigma,g_\omega,t_ag_\rho)$ and sources $b^b=(g_\sigma,g_\omega,t_bg_\rho)$. A $\sigma$ self-interaction gives $V_\sigma(q)=-g_\sigma^2/[q^2+m_\sigma^2+U''(\bar\sigma)]$; a quartic $\omega$ term $(\zeta/24)g_\omega^4(\omega_\mu\omega^\mu)^2$ gives $m_{\omega,\rm eff}^2=m_\omega^2+(\zeta/2)g_\omega^4\bar\omega_0^2$. A $\rho^2f(\sigma,\omega^2)$ coupling produces off-diagonal entries $\partial F_\rho/\partial\sigma\propto\bar\rho_{03}\partial_\sigma f$, hence $\sigma$--$\rho$ and $\omega$--$\rho$ mixing in asymmetric matter. For the relativistic quasiparticle energy shift, the scalar vertex is $-g_\sigma m_D/\sqrt{k^2+m_D^2}$ at fixed momentum. A self-consistent linear response must also vary the scalar density and specify the particle--hole polarization. That response and the particle--particle ladder are different calculations.
 
 \section{DD2: rearrangement, particle--hole and particle--particle kernels}\label{app:dd2}
 With $t_n=+1$, $t_p=-1$,
@@ -552,6 +552,7 @@ where only the leading term of the boost correction is shown. Li and Schulze use
 \bibitem{alford} M.~G.~Alford, A.~Haber and Z.~Zhang, Phys.\ Rev.\ C \textbf{110}, L052801 (2024), arXiv:2406.13717.
 \bibitem{sedrakian} A.~Sedrakian, Phys.\ Rev.\ Lett.\ \textbf{133}, 171401 (2024), arXiv:2406.16183.
 \bibitem{vosk} D.~N.~Voskresensky, Lect.\ Notes Phys.\ (Springer, 2001), astro-ph/0101514.
+\bibitem{fieldredefinitions} R.~J.~Furnstahl, H.-W.~Hammer and N.~Tirfessa, Nucl.\ Phys.\ A \textbf{689}, 846 (2001), nucl-th/0010078.
 \bibitem{av18} R.~B.~Wiringa, V.~G.~J.~Stoks and R.~Schiavilla, Phys.\ Rev.\ C \textbf{51}, 38 (1995), nucl-th/9408016.
 \bibitem{uix} B.~S.~Pudliner et al., Phys.\ Rev.\ Lett.\ \textbf{74}, 4396 (1995), nucl-th/9502031; Phys.\ Rev.\ C \textbf{56}, 1720 (1997), nucl-th/9705009.
 \bibitem{apr} A.~Akmal, V.~R.~Pandharipande and D.~G.~Ravenhall, Phys.\ Rev.\ C \textbf{58}, 1804 (1998), nucl-th/9804027.
@@ -561,7 +562,7 @@ where only the leading term of the boost correction is shown. Li and Schulze use
 \bibitem{sly4} E.~Chabanat, P.~Bonche, P.~Haensel, J.~Meyer and R.~Schaeffer, Nucl.\ Phys.\ A \textbf{635}, 231 (1998).
 \bibitem{douchin} F.~Douchin and P.~Haensel, Astron.\ Astrophys.\ \textbf{380}, 151 (2001), astro-ph/0111092.
 \bibitem{bsk} S.~Goriely, N.~Chamel and J.~M.~Pearson, Phys.\ Rev.\ C \textbf{88}, 024308 (2013).
-\bibitem{pearson} J.~M.~Pearson et al., Mon.\ Not.\ R.\ Astron.\ Soc., doi:10.1093/mnras/stz800, arXiv:1903.04981.
+\bibitem{pearson} J.~M.~Pearson et al., Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{481}, 2994 (2018), doi:10.1093/mnras/sty2413; erratum \textbf{486}, 768 (2019), doi:10.1093/mnras/stz800.
 \bibitem{schneider} A.~S.~Schneider, L.~F.~Roberts and C.~D.~Ott, Phys.\ Rev.\ C \textbf{96}, 065802 (2017), arXiv:1707.01527.
 \bibitem{serot} B.~D.~Serot and J.~D.~Walecka, Adv.\ Nucl.\ Phys.\ \textbf{16}, 1 (1986).
 \bibitem{sfho} A.~W.~Steiner, M.~Hempel and T.~Fischer, Astrophys.\ J.\ \textbf{774}, 17 (2013), arXiv:1207.2184.

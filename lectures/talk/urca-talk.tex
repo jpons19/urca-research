@@ -11,7 +11,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,decorations.pathmorphing,decorations.markings,shapes.geometric,calc,fit}
 \usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\pgfplotsset{compat=1.12}
 
 % ---------- look ----------
 \usetheme{default}
@@ -226,7 +226,7 @@
   \vspace{.3em}
   \small
   \begin{itemize}
-    \item Left: the interaction is fixed by \emph{few-body} data; the many-body problem is then solved.
+    \item Left: specify a Hamiltonian and its calibration data, then solve the many-body problem. Few-body data often set the interaction; UIX also uses saturation density.
     \item Right: interaction and many-body approximation are merged into one functional fitted to \emph{many-body} data.
   \end{itemize}
 \end{frame}
@@ -242,7 +242,7 @@
   \end{tabular}
   \vspace{.8em}
   \begin{block}{Take-away}
-    \small No nuclear EOS is derived from QCD. ``Ab initio'' means: the interaction is fixed by few-body data, and the many-body problem is solved with controlled approximations. ``Phenomenological'' is not pejorative: an EDF is fitted where data exist, but its parameters carry no guarantee beyond that region.
+    \small Distinguish two choices: the data used to calibrate the Hamiltonian and the approximation used to solve it. In an ab initio calculation the many-body calculation starts from a specified Hamiltonian. Qualify the calibration when it includes bulk data, as in UIX.
   \end{block}
 \end{frame}
 
@@ -267,8 +267,8 @@
     \end{column}
   \end{columns}
   \vspace{.4em}
-  \begin{alertblock}{Phase-equivalent is not identical}
-    \small Other potentials (CD-Bonn, Nijmegen) fit the same data equally well but differ \emph{off shell}. Many-body results, and half-on-shell amplitudes as in modified Urca, can differ.
+  \begin{alertblock}{What scattering data constrain}
+    \small AV18, CD-Bonn and Nijmegen reproduce similar on-shell scattering observables. Off-shell matrix elements depend on the representation. A consistent transformation also changes induced many-body forces and current operators.
   \end{alertblock}
 \end{frame}
 
@@ -301,14 +301,14 @@
 
 \begin{frame}{Chiral effective field theory: a systematic expansion}
   \begin{columns}[T]
-    \begin{column}{.55\textwidth}
+    \begin{column}{.57\textwidth}
       \footnotesize
-      \begin{tabular}{@{}lll@{}}
+      \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}p{.40\textwidth}@{}}
         \toprule
         order & NN & 3N \\ \midrule
         LO & one-pion exchange + contacts & --- \\
         NLO & two-pion exchange + contacts & --- \\
-        N$^2$LO & subleading $2\pi$ ($c_1,c_3,c_4$) & first 3N: $c_D$, $c_E$ \\
+        N$^2$LO & subleading $2\pi$ & $2\pi$ ($c_1,c_3,c_4$), $1\pi$--contact ($c_D$), contact ($c_E$) \\
         N$^3$LO & more loops + contacts & corrections \\ \bottomrule
       \end{tabular}\\[.5em]
       \small Expansion in $Q/\Lambda_\chi$, $Q\sim m_\pi$ or a typical momentum.
@@ -318,8 +318,8 @@
       \begin{itemize}
         \item Pion-exchange parts follow from chiral symmetry; contact LECs are fitted to NN scattering.
         \item $c_D$, $c_E$: e.g.\ $A=3$ binding energies and triton $\beta$ decay (Gazit et al.\ 2009).
-        \item Truncation gives an \emph{uncertainty estimate}.
-        \item Momentum expansion: useful at low density, uncertainties grow above $\sim n_0$.
+        \item Order-by-order changes help estimate truncation uncertainty.
+        \item The useful density range depends on the order, regulator and observable.
       \end{itemize}
     \end{column}
   \end{columns}
@@ -390,7 +390,7 @@
         \item HF with an \emph{effective} force: correlations are hidden in the fitted parameters.
       \end{itemize}
       \begin{block}{SLy4}
-        \scriptsize 10 parameters ($t_{0..3}$, $x_{0..3}$, $W_0$; $\alpha=1/6$ fixed). Fitted to doubly magic nuclei and to the Wiringa--Fiks--Fabrocini (UV14+UVII) neutron-matter EOS up to $1.5\fm^{-3}$ (Chabanat et al.\ 1998; summary in Douchin \& Haensel 2001).
+        \scriptsize Nine coefficients ($t_{0..3}$, $x_{0..3}$, $W_0$) and the fixed exponent $\alpha=1/6$. Fitted to doubly magic nuclei and to the Wiringa--Fiks--Fabrocini (UV14+UVII) neutron-matter EOS up to $1.5\fm^{-3}$ (Chabanat et al.\ 1998; summary in Douchin \& Haensel 2001).
       \end{block}
     \end{column}
   \end{columns}
@@ -507,7 +507,7 @@
     BSk22 & gen.\ Skyrme, HFB & 2353 masses; $J=32$ & LS2 neutron matter (AV18 BHF) & $m_L$, $U$ \\
     LS220 & bulk functional & chosen saturation properties & none & $U$ ($m_L=m$) \\
     SFHo & NL-RMF & saturation, $^{208}$Pb, $^{90}$Zr, neutron-star $M(R)$ & none & $m_D$, $\Sigma^0$ \\
-    DD2 & DD-RMF & finite nuclei incl.\ neutron skin & none & $m_D$, $\Sigma^0$ \\
+    DD2 & DD-RMF & finite nuclei incl.\ neutron skin & none & scalar and vector self-energies \\
     BCP & NL-RMF & six saturation numbers, analytic & none & $m_D$, $\Sigma^0$ \\ \bottomrule
   \end{tabular}
   \vspace{.8em}
@@ -519,14 +519,14 @@
     \foreach \x/\l/\c in {1.0/{APR, LS BHF}/navy,3.2/{BSk22}/plum,4.4/{SLy4}/plum,6.1/{DD2}/navy,7.2/{SFHo}/navy,8.7/{BCP}/navy,9.9/{LS220}/plum}
       {\fill[\c] (\x,0) circle (2.2pt); \node[above=2pt,text=\c] at (\x,0) {\l};}
   \end{tikzpicture}\\
-  {\scriptsize\color{ink!60} Placement is qualitative: it describes provenance, not quality.}
+  {\scriptsize\color{ink!60} The table lists calibration inputs; the schematic is qualitative.}
 \end{frame}
 
 \begin{frame}{What this means for a reaction rate}
   \begin{itemize}
     \item All six reproduce saturation within a few percent, by construction.
     \item They differ where they were \emph{not} constrained: symmetry energy at high density ($\Rightarrow$ $Y_p$, direct-Urca threshold), effective masses, momentum dependence.
-    \item None of the tables contains an in-medium NN collision kernel. The Skyrme and RMF models define one only through their operator or Lagrangian, and only for their own approximation (HF, Hartree).
+    \item The operator or Lagrangian can motivate a candidate interaction kernel. A scattering calculation still needs a specified channel, approximation and treatment of medium effects.
     \item Ab initio interactions (AV18 + 3N) do define a kernel, but their EOS is a different model.
   \end{itemize}
   \vspace{.5em}
@@ -556,42 +556,13 @@
         \textcolor{navy}{$T(\bm k',\bm k;\omega)$} & strong vertex & \textbf{no} \\
         weak vertex, 2-body currents & weak vertex & \textbf{no} \\ \bottomrule
       \end{tabular}\\[.6em]
-      $P(\epsilon)$ alone fixes none of the microscopic inputs. CompOSE \emph{micro} tables add $(\mD,\Sigma^0)$ or $(\mL,U)$.
+      $P(\epsilon)$ alone fixes none of the microscopic inputs. CompOSE \emph{micro} fields depend on the table. DD2 supplies scalar and vector self-energies; $m_D$ and $m_L$ are reconstructed.
     \end{column}
   \end{columns}
   \vspace{.6em}
   \begin{alertblock}{Message}
-    The spectrum and the collision kernel are \emph{different} objects. An EOS fit constrains the first (on shell, near $\kF$) and leaves the second undetermined.
+    Check that the tabulated fields reproduce the chemical potentials. In BSk22, combining the tabulated proton mass and potential in a parabola fails this check.
   \end{alertblock}
-\end{frame}
-
-\begin{frame}{Golden rule: where each ingredient sits}
-  \small
-  \[
-    Q=\int\!\Big[\prod_{i=1}^{4}\frac{\dd^3p_i}{(2\pi)^3}\Big]\frac{\dd^3p_\ell}{(2\pi)^3}\frac{\dd^3p_\nu}{(2\pi)^3}\,
-    \omega_\nu\,(2\pi)^4\delta^4(P_f-P_i)\;
-    \underbrace{\overline{\textstyle\sum}|M|^2}_{\text{strong}\times\text{weak}}\;
-    \underbrace{f_1f_2(1-f_3)(1-f_4)(1-f_\ell)}_{\text{composition, spectrum}}
-  \]
-  \vspace{-.5em}
-  \begin{columns}[T]
-    \begin{column}{.5\textwidth}
-      \begin{itemize}\small
-        \item Degenerate limit: all momenta pinned to Fermi surfaces, energies within $\sim T$ of $\mu$ $\Rightarrow$ $Q\propto T^8$.
-        \item Phase space needs $\mL$ (density of states) and $k_{Fq}$.
-      \end{itemize}
-    \end{column}
-    \begin{column}{.48\textwidth}
-      \begin{itemize}\small
-        \item $M=\sum_{\text{orderings}}(\text{weak})\times G_{\text{virtual}}\times T$ $\pm$ exchange.
-        \item $G_{\text{virtual}}=1/(\omega-\eps(k))$ needs the spectrum \emph{off} the Fermi surface.
-      \end{itemize}
-    \end{column}
-  \end{columns}
-  \vspace{.4em}
-  {\footnotesize Standard form of the FM79 neutron branch (as written by Yakovlev et al.\ 2001):\\
-  $Q^{(n)}\approx8.1\times10^{21}\big(\tfrac{m_n^*}{m_n}\big)^3\tfrac{m_p^*}{m_p}\big(\tfrac{n_p}{n_0}\big)^{1/3}\alpha_n\beta_n\,T_9^8\ \mathrm{erg\,cm^{-3}\,s^{-1}}$,\quad
-  $\beta_n\simeq0.68$ = FM79 Table~1 correlation ratio.}
 \end{frame}
 
 \begin{frame}{First Born approximation}
@@ -754,11 +725,11 @@
       \[
         V_{\sigma+\omega}(q)=-\frac{g_\sigma^2}{q^2+m_\sigma^2}+\frac{g_\omega^2}{q^2+m_\omega^2}
       \]
-      $V_\omega(0)\,n_B$ = uniform Hartree shift. A collision samples \emph{finite} $q$ (and exchange at $\bm k'+\bm k$).
+      In this model $V_\omega(0)\,n_B$ is the uniform vector Hartree shift. A collision samples \emph{finite} $q$, with exchange at $\bm k'+\bm k$.
     \end{column}
   \end{columns}
   \begin{alertblock}{Why a tabulated spectrum underdetermines the kernel}
-    \small The field is a diagonal average of $\bra{\bm k\bm k'}V\ket{\bm k\bm k'}_A$ over the Fermi sea. Terms with zero average still scatter: the Skyrme spin--orbit $W_0$ term and the OPE tensor vanish in uniform, spin-saturated HF, yet act at finite angle. RMF is Hartree only: fitted couplings absorb exchange and correlations.
+    \small In Hartree--Fock the field is a diagonal average of $\bra{\bm k\bm k'}V\ket{\bm k\bm k'}_A$ over the Fermi sea. Terms with zero average still scatter: the Skyrme spin--orbit $W_0$ term and the OPE tensor vanish in uniform, spin-saturated HF, yet act at finite angle. RMF is Hartree only: fitted couplings absorb exchange and correlations.
   \end{alertblock}
 \end{frame}
 
@@ -766,10 +737,10 @@
   \begin{columns}[T]
     \begin{column}{.55\textwidth}
       \begin{itemize}\small
-        \item An EOS = interaction $\times$ many-body method. Ab initio: interaction fixed by few-body data. EDF/RMF: one functional fitted to many-body data.
+        \item Identify the calibration data and the many-body approximation separately. Bulk data can enter either route, as in UIX or an EDF fit.
         \item Our six EOSs: Skyrme (SLy4, BSk22), bulk (LS220), nonlinear RMF (SFHo, BCP), density-dependent RMF (DD2), with very different fitting strategies.
         \item A rate needs the spectrum (phase space, virtual line) \emph{and} the collision kernel. A table gives the first near $k_F$ only.
-        \item The mean field is the forward limit of the kernel; terms with zero average still scatter.
+        \item A Hartree--Fock field sums diagonal matrix elements over occupied states. Finite-angle scattering probes other matrix elements.
       \end{itemize}
     \end{column}
     \begin{column}{.42\textwidth}
@@ -1015,6 +986,35 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}{Golden rule: where each ingredient sits}
+  \small
+  \[
+    Q=\int\!\Big[\prod_{i=1}^{4}\frac{\dd^3p_i}{(2\pi)^3}\Big]\frac{\dd^3p_\ell}{(2\pi)^3}\frac{\dd^3p_\nu}{(2\pi)^3}\,
+    \omega_\nu\,(2\pi)^4\delta^4(P_f-P_i)\;
+    \underbrace{\overline{\textstyle\sum}|M|^2}_{\text{strong}\times\text{weak}}\;
+    \underbrace{f_1f_2(1-f_3)(1-f_4)(1-f_\ell)}_{\text{composition, spectrum}}
+  \]
+  \vspace{-.5em}
+  \begin{columns}[T]
+    \begin{column}{.5\textwidth}
+      \begin{itemize}\small
+        \item Degenerate limit: nucleon and charged-lepton momenta at their Fermi surfaces, energies within $\sim T$ of $\mu$ $\Rightarrow$ $Q\propto T^8$.
+        \item Phase space needs $\mL$ (density of states) and $k_{Fq}$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \begin{itemize}\small
+        \item $M=\sum_{\text{orderings}}(\text{weak})\times G_{\text{virtual}}\times T$ $\pm$ exchange.
+        \item $G_{\text{virtual}}=1/(\omega-\eps(k))$ needs the spectrum \emph{off} the Fermi surface.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{.4em}
+  {\footnotesize Standard form of the FM79 neutron branch (as written by Yakovlev et al.\ 2001):\\
+  $Q^{(n)}\approx8.1\times10^{21}\big(\tfrac{m_n^*}{m_n}\big)^3\tfrac{m_p^*}{m_p}\big(\tfrac{n_p}{n_0}\big)^{1/3}\alpha_n\beta_n\,T_9^8\ \mathrm{erg\,cm^{-3}\,s^{-1}}$,\quad
+  $\beta_n\simeq0.68$ = FM79 Table~1 correlation ratio.}
+\end{frame}
+
 \begin{frame}{Where the virtual propagator enters modified Urca}
   \centering\small
   \begin{tikzpicture}
@@ -1228,13 +1228,13 @@
 \end{frame}
 
 \begin{frame}{A3. In-medium meson exchange for nonlinear RMF}
-  Uniform field equations $F_i(\phi)=b_i\,n_i$ for $\phi=(\sigma,\omega_0,\rho_{03})$, e.g.\ $F_\sigma=m_\sigma^2\sigma+U'(\sigma)$. Linearize about the background:
+  Linearize $F_i(\phi)=b_i n_i$ about $\bar\phi=(\bar\sigma,\bar\omega_0,\bar\rho_{03})$ at specified source variations.
   \[
     \sum_j\Big[q^2\delta_{ij}+\frac{\partial F_i}{\partial\phi_j}\Big|_{\bar\phi}\Big]\delta\phi_j(\bm q)=b_i\,\delta n_i(\bm q)
-    \ \Rightarrow\ \delta\phi=D(q)\,b\,\delta n,\qquad
+    ,\qquad
     V_{ab}(q)=\sum_{ij}c_i^{a}D_{ij}(q)\,b_j^{b}
   \]
-  with nucleon energy shifts $\delta\eps_a=\sum_ic_i^a\delta\phi_i$, $c^a=(-g_\sigma,\,g_\omega,\,t_ag_\rho)$, sources $b^b=(g_\sigma,\,g_\omega,\,t_bg_\rho)$.
+  $D$ inverts the linearized field operator. In the static nonrelativistic limit $c^a=(-g_\sigma,g_\omega,t_ag_\rho)$ and $b^b=(g_\sigma,g_\omega,t_bg_\rho)$.
   \begin{columns}[T]
     \begin{column}{.5\textwidth}
       \small
@@ -1248,8 +1248,9 @@
     \begin{column}{.48\textwidth}
       \small
       \begin{itemize}
-        \item SFHo-type $\rho^2f(\sigma,\omega^2)$: off-diagonal $\partial F_\rho/\partial\sigma\propto\bar\rho_{03}\partial_\sigma f$ $\Rightarrow$ $\sigma$--$\rho$, $\omega$--$\rho$ mixing in asymmetric matter.
-        \item Nucleon-loop polarization adds further mixing: that is the $ph$ (RPA) channel, not a $pp$ ladder kernel.
+        \item A self-consistent response also varies the scalar density and includes the chosen polarization.
+        \item SFHo-type $\rho^2f(\sigma,\omega^2)$ mixes the scalar and vector fields with $\rho$ in asymmetric matter.
+        \item Nucleon-loop polarization enters the particle--hole response.
       \end{itemize}
     \end{column}
   \end{columns}
