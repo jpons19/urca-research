@@ -208,13 +208,13 @@
 
 \begin{frame}{The nuclear many-body problem}
   \[
-    H=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}v_{ij}+\sum_{i<j<k}V_{ijk}+\cdots
+    H=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}V_{ij}+\sum_{i<j<k}V_{ijk}+\cdots
   \]
   \begin{columns}[T]
     \begin{column}{.5\textwidth}
       An EOS needs \textbf{two independent choices}:
       \begin{enumerate}
-        \item the \textbf{interaction} ($v_{ij}$, $V_{ijk}$, or an effective one);
+        \item the \textbf{interaction} ($V_{ij}$, $V_{ijk}$, or an effective one);
         \item the \textbf{many-body method} (HF, Brueckner, variational, Monte Carlo, \ldots).
       \end{enumerate}
       \vspace{.3em}
@@ -229,7 +229,7 @@
         \item pion range $1/m_\pi\simeq1.4\fm$
         \item repulsive core $\sim0.5\fm$
       \end{itemize}
-      Nucleons sample the strong short-range repulsion: first-order perturbation theory in a bare $v$ fails. One needs correlations ($G$-matrix, Jastrow) or a softer, effective interaction.
+      Nucleons sample the strong short-range repulsion: first-order perturbation theory in a bare $V$ fails. One needs correlations ($G$-matrix, Jastrow) or a softer, effective interaction.
     \end{column}
   \end{columns}
 \end{frame}
@@ -275,7 +275,7 @@
   \begin{columns}[T]
     \begin{column}{.55\textwidth}
       \[
-        v_{ij}=v^{\rm EM}_{ij}+\sum_{p=1}^{18}v_p(r_{ij})\,O^p_{ij}
+        V_{ij}=V^{\rm EM}_{ij}+\sum_{p=1}^{18}V_p(r_{ij})\,O^p_{ij}
       \]
       \small
       $O^p$: central, $\bm\sigma_i\!\cdot\bm\sigma_j$, tensor $S_{ij}$, $\bm L\!\cdot\bm S$, $L^2$, \ldots, each $\times\{1,\bm\tau_i\!\cdot\bm\tau_j\}$ (+4 charge-dependent). Appendix A5.
@@ -317,7 +317,7 @@
         {\scriptsize Pudliner et al.\ 1995, 1997}
       \end{block}
       \small
-      \textbf{APR (1998)}: A18 + boost $\delta v(\bm P)$ + UIX$^*$. Refit to $^3$H, $^4$He and the saturation density with $\delta v$ included: $V^R$ scaled by $0.63$.
+      \textbf{APR (1998)}: A18 + boost $\delta V(\bm P)$ + UIX$^*$. Refit to $^3$H, $^4$He and the saturation density with $\delta V$ included: $V^R$ scaled by $0.63$.
     \end{column}
   \end{columns}
   \vspace{.4em}
@@ -999,7 +999,7 @@
       \begin{tikzpicture}[node distance=5mm and 4mm,every node/.style={font=\scriptsize}]
         \node[box] (av) {Argonne $v_{18}$ (NN)};
         \node[box,below left=7mm and -2mm of av] (ls) {Li--Schulze 2008\\BHF + micro 3NF};
-        \node[box,below right=7mm and -2mm of av] (apr) {APR 1998, variational\\A18 + $\delta v(\bm P)$ + UIX$^*$};
+        \node[box,below right=7mm and -2mm of av] (apr) {APR 1998, variational\\A18 + $\delta V(\bm P)$ + UIX$^*$};
         \node[box,below=7mm of ls,fill=plum!10,draw=plum] (b2224) {BSk22, BSk24};
         \node[box,below=7mm of apr,fill=plum!10,draw=plum] (b26) {BSk26};
         \draw[flow] (av) -- (ls); \draw[flow] (av) -- (apr);
@@ -1331,18 +1331,18 @@
 
 \begin{frame}{A5. Argonne $v_{18}$ and the APR Hamiltonian}
   \small
-  $v_{ij}=v^{\rm EM}_{ij}+\sum_{p=1}^{18}v_p(r_{ij})O^p_{ij}$. Charge-independent part, $p=1\ldots14$:
+  $V_{ij}=V^{\rm EM}_{ij}+\sum_{p=1}^{18}V_p(r_{ij})O^p_{ij}$. Charge-independent part, $p=1\ldots14$:
   \[
     O^{p}=\{1,\ \bm\sigma_i\!\cdot\bm\sigma_j,\ S_{ij},\ \bm L\!\cdot\bm S,\ L^2,\ L^2\,\bm\sigma_i\!\cdot\bm\sigma_j,\ (\bm L\!\cdot\bm S)^2\}\otimes\{1,\ \bm\tau_i\!\cdot\bm\tau_j\}
   \]
   $p=15\ldots18$: $T_{ij}$, $(\bm\sigma_i\!\cdot\bm\sigma_j)T_{ij}$, $S_{ij}T_{ij}$, $\tau_{zi}+\tau_{zj}$ (charge dependence and asymmetry). Long range: OPE; intermediate and short range: phenomenological.
   \[
-    H_{\rm APR}=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}\big[v^{A18}_{ij}+\delta v_{ij}(\bm P_{ij})\big]+\sum_{i<j<k}V^{\rm UIX^*}_{ijk},
+    H_{\rm APR}=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}\big[V^{\rm A18}_{ij}+\delta V_{ij}(\bm P_{ij})\big]+\sum_{i<j<k}V^{\rm UIX^*}_{ijk},
     \qquad
-    \delta v(\bm P)=-\frac{P^2}{8m^2}\,v+\ldots
+    \delta V(\bm P)=-\frac{P^2}{8m^2}\,V+\ldots
   \]
   \begin{itemize}
-    \item $\delta v$: relativistic boost correction, $\mathcal O(P^2/m^2)$ in the total pair momentum.
+    \item $\delta V$: relativistic boost correction, $\mathcal O(P^2/m^2)$ in the total pair momentum.
     \item UIX$^*$: two-pion term kept, short-range repulsion scaled by $0.63$.
     \item Li--Schulze: same A18, microscopic 3NF in BHF. The two differ in 3NF, boost and many-body method.
   \end{itemize}

@@ -33,7 +33,7 @@
 \newcommand{\status}[1]{\textcolor{plum}{\small[#1]}}
 \newenvironment{keypoint}{\par\smallskip\noindent\begin{tikzpicture}\node[draw=accent,fill=accent!6,rounded corners=2pt,inner sep=6pt,text width=.95\linewidth]\bgroup}{\egroup;\end{tikzpicture}\par\smallskip}
 
-\title{From nuclear interactions to Urca rates\\[.3em]\large Lecture notes accompanying two graduate lectures}
+\title{From nuclear interactions to Urca rates\\[.3em]\large Lecture notes}
 \author{José A. Pons\\\small Universitat d'Alacant}
 \date{}
 
@@ -76,9 +76,9 @@ At fixed species density, the Fermi momentum stays fixed while the slope and the
 \subsection{The nuclear many-body problem}
 The starting point is a nonrelativistic Hamiltonian with two- and three-body interactions,
 \begin{equation}
-  H=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}v_{ij}+\sum_{i<j<k}V_{ijk}+\cdots .
+  H=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}V_{ij}+\sum_{i<j<k}V_{ijk}+\cdots .
 \end{equation}
-Building an EOS requires two independent choices: the \emph{interaction} ($v$, $V$, or an effective interaction), and the \emph{many-body method} used to compute the ground-state energy of uniform matter (Hartree--Fock, Brueckner, variational, Monte Carlo, coupled cluster, perturbation theory). Different EOS families make these choices very differently, and comparisons are clearer when the two are kept apart.
+Building an EOS requires two independent choices: the \emph{interaction} ($V_{ij}$, $V_{ijk}$, or an effective interaction), and the \emph{many-body method} used to compute the ground-state energy of uniform matter (Hartree--Fock, Brueckner, variational, Monte Carlo, coupled cluster, perturbation theory). Different EOS families make these choices very differently, and comparisons are clearer when the two are kept apart.
 
 The relevant scales at the saturation density $n_0\simeq0.16\fm^{-3}$ are: the Fermi momentum of symmetric matter $k_F=(3\pi^2n_0/2)^{1/3}\simeq1.33\fm^{-1}$; the mean interparticle spacing $n_0^{-1/3}\simeq1.8\fm$; the range of one-pion exchange $1/m_\pi\simeq1.4\fm$; and the radius of the repulsive core, about $0.5\fm$. Nucleons therefore probe the strong short-range repulsion. The expectation value of a realistic bare potential in a Slater determinant does not bind nuclear matter: short-range correlations must be built in, through a resummation ($G$-matrix, Section~\ref{sec:medium}), a correlated wave function, or by working with a softer effective interaction.
 
@@ -123,7 +123,7 @@ fitted to many-body data & Skyrme $t_i,x_i$; RMF couplings; LS220 bulk constants
 \subsection{A realistic NN potential: Argonne \texorpdfstring{$v_{18}$}{v18}}
 Argonne $v_{18}$ (AV18) writes the NN interaction as an electromagnetic part plus eighteen operators with radial functions,
 \begin{equation}
-  v_{ij}=v^{\rm EM}_{ij}+\sum_{p=1}^{18}v_p(r_{ij})\,O^p_{ij}.
+  V_{ij}=V^{\rm EM}_{ij}+\sum_{p=1}^{18}V_p(r_{ij})\,O^p_{ij}.
 \end{equation}
 The fourteen charge-independent operators are the seven structures $\{1,\ \bm\sigma_i\!\cdot\bm\sigma_j,\ S_{ij},\ \bm L\!\cdot\bm S,\ L^2,\ L^2\bm\sigma_i\!\cdot\bm\sigma_j,\ (\bm L\!\cdot\bm S)^2\}$, each multiplied by $1$ or $\bm\tau_i\!\cdot\bm\tau_j$; four more describe charge dependence and charge asymmetry (Appendix~\ref{app:av18}). The long-range part is one-pion exchange; in momentum space, with $\bm q=\bm k'-\bm k$,
 \begin{equation}
@@ -138,7 +138,7 @@ With two-body forces only, light nuclei are underbound and nuclear matter satura
 \begin{equation}
   V^{\rm UIX}_{ijk}=A_{2\pi}V^{2\pi}_{ijk}+U_0V^{R}_{ijk},
 \end{equation}
-with a two-pion term and a phenomenological short-range repulsion. Its two parameters are fitted to two data: $A_{2\pi}=-0.0293$\,MeV to the $^3$H binding energy and $U_0=0.0048$\,MeV to the empirical saturation density of nuclear matter, with AV18 \cite{uix}. The second datum is a many-body one, so even the ``ab initio'' Hamiltonian contains one piece of nuclear-matter information. APR \cite{apr} add a relativistic boost correction $\delta v(\bm P)$ and refit the three-body force (UIX$^*$) to $^3$H, $^4$He and the saturation density; the repulsive part is then $0.63$ times its UIX strength while $V^{2\pi}$ is unchanged. The full Hamiltonian is written in Appendix~\ref{app:av18}.
+with a two-pion term and a phenomenological short-range repulsion. Its two parameters are fitted to two data: $A_{2\pi}=-0.0293$\,MeV to the $^3$H binding energy and $U_0=0.0048$\,MeV to the empirical saturation density of nuclear matter, with AV18 \cite{uix}. The second datum is a many-body one, so even the ``ab initio'' Hamiltonian contains one piece of nuclear-matter information. APR \cite{apr} add a relativistic boost correction $\delta V(\bm P)$ and refit the three-body force (UIX$^*$) to $^3$H, $^4$He and the saturation density; the repulsive part is then $0.63$ times its UIX strength while $V^{2\pi}$ is unchanged. The full Hamiltonian is written in Appendix~\ref{app:av18}.
 
 \subsection{Chiral effective field theory}
 Chiral EFT organizes nuclear forces as an expansion in $Q/\Lambda_\chi$, with $Q$ of the order of the pion mass or a typical momentum \cite{epelbaum}. Pion-exchange contributions follow from chiral symmetry with couplings fixed in the pion--nucleon sector; short-range contact terms enter with low-energy constants fitted to NN scattering. In the theory without explicit $\Delta$, the first three-nucleon forces appear at N$^2$LO: two-pion exchange with $c_1,c_3,c_4$, one-pion exchange with a contact vertex ($c_D$), and a three-nucleon contact term ($c_E$). The latter two can be calibrated, for example, with $A=3$ binding energies and triton $\beta$ decay \cite{gazit}. Order-by-order results inform the truncation uncertainty. The useful density range depends on the observable, expansion order, regulator and many-body approximation.
@@ -582,7 +582,7 @@ The first derivative reproduces the vector self-energy including rearrangement. 
 \section{Argonne \texorpdfstring{$v_{18}$}{v18} and the APR Hamiltonian}\label{app:av18}
 The operators $p=15\ldots18$ of AV18 are $T_{ij}$, $(\bm\sigma_i\!\cdot\bm\sigma_j)T_{ij}$, $S_{ij}T_{ij}$ and $\tau_{zi}+\tau_{zj}$, with $T_{ij}$ the isotensor operator. The APR Hamiltonian is
 \begin{equation}
-  H_{\rm APR}=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}\big[v^{A18}_{ij}+\delta v_{ij}(\bm P_{ij})\big]+\sum_{i<j<k}V^{\rm UIX^*}_{ijk},\qquad\delta v(\bm P)=-\frac{P^2}{8m^2}v+\cdots,
+  H_{\rm APR}=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}\big[V^{\rm A18}_{ij}+\delta V_{ij}(\bm P_{ij})\big]+\sum_{i<j<k}V^{\rm UIX^*}_{ijk},\qquad\delta V(\bm P)=-\frac{P^2}{8m^2}V+\cdots,
 \end{equation}
 where only the leading term of the boost correction is shown. Li and Schulze use the same A18 with a microscopic three-body force in BHF; the two references differ in the three-body force, the boost and the many-body method.
 
