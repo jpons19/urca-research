@@ -196,10 +196,11 @@
       \]
       \textbf{$U$ shifts the curve.} \textbf{$m^*$ sets its slope near $k_F$.}
       Both effects can come from the same field.
-    \item \textbf{Brueckner--Hartree--Fock (BHF).} Allow the pair to scatter
-      repeatedly in the medium. Use the resulting scattering amplitude $G$ to
-      update the field, then use the new energies to recalculate $G$. Repeat
-      until the spectrum and $G$ converge.
+    \item \textbf{Brueckner--Hartree--Fock (BHF).} Replace $V$ by the in-medium
+      amplitude $G$, which sums repeated scattering of the pair with Pauli
+      blocking. $G$ depends on the energies $\eps$, and the field $U$ built
+      from $G$ changes $\eps$. Iterate $G\to U\to\eps\to G$ until nothing
+      changes.
   \end{enumerate}
   \vspace{.3em}
   \footnotesize At fixed density, $k_F$ stays fixed. The field can change both
