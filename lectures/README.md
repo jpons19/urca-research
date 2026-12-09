@@ -10,7 +10,7 @@ El material está pensado para dos sesiones. La primera explica cómo se constru
 
 - `talk/urca-talk.tex`: transparencias Beamer (56 páginas, dos lecciones).
 - `talk/lecture_notes.tex`: notas de clase en LaTeX que acompañan a las transparencias, con las derivaciones y la procedencia de cada modelo (18 páginas).
-- [graduate-talk.html](graduate-talk.html): notas HTML anteriores. Siguen la numeración antigua de 14 diapositivas y no incluyen la Parte 0.
+- [graduate-talk.html](graduate-talk.html): notas HTML de las dos lecciones (en inglés). Siguen la estructura de las diapositivas: Lección 1 (Partes 0 y I) y Lección 2 (Partes II y III), con apéndices.
 
 `python3 talk/make_figures.py` regenera `talk/figures/` a partir de los CSV versionados y escribe `talk/saturation-pgf.tex` (figura pgfplots de E/A). Para compilar en Overleaf (pdfLaTeX), subir los dos `.tex`, `saturation-pgf.tex` y la carpeta `figures/`. El documento principal es `urca-talk.tex`; para compilar las notas, cambiar el documento principal a `lecture_notes.tex`.
 
