@@ -184,14 +184,16 @@
 \begin{frame}{The single-particle spectrum in three steps}
   \small
   \begin{enumerate}
-    \setlength{\itemsep}{.65em}
+    \setlength{\itemsep}{.45em}
     \item \textbf{Free Fermi gas.} Fill the lowest momentum states up to $k_F$.
       Each nucleon has the bare mass $m$ and kinetic energy $\eps(k)=k^2/(2m)$.
     \item \textbf{Mean field.} Each nucleon feels the average effect of its neighbours.
       Hartree uses the direct interaction. Hartree--Fock (HF) adds exchange, which
-      comes from the antisymmetry of the fermion states. Near $k_F$, a simple
-      nonrelativistic form is
+      comes from the antisymmetry of the fermion states. The HF field averages
+      $V$ over the occupied partners; near $k_F$ a simple nonrelativistic form
+      of the spectrum is
       \[
+        U(k)=\sum_{k'<k_F}\bra{\bm k\bm k'}V\ket{\bm k\bm k'}_A,\qquad
         \eps(k)\simeq U+\frac{k^2}{2m^*}.
       \]
       \textbf{$U$ shifts the curve.} \textbf{$m^*$ sets its slope near $k_F$.}
@@ -199,8 +201,11 @@
     \item \textbf{Brueckner--Hartree--Fock (BHF).} Replace $V$ by the in-medium
       amplitude $G$, which sums repeated scattering of the pair with Pauli
       blocking. $G$ depends on the energies $\eps$, and the field $U$ built
-      from $G$ changes $\eps$. Iterate $G\to U\to\eps\to G$ until nothing
-      changes.
+      from $G$ changes $\eps$:
+      \[
+        U(k)=\sum_{k'<k_F}\bra{\bm k\bm k'}G(\eps_k+\eps_{k'})\ket{\bm k\bm k'}_A .
+      \]
+      Iterate $G\to U\to\eps\to G$ until nothing changes.
   \end{enumerate}
   \vspace{.3em}
   \footnotesize At fixed density, $k_F$ stays fixed. The field can change both
