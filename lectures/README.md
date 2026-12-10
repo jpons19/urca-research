@@ -8,11 +8,11 @@ El [documento de continuidad del proyecto](urca-eos-handoff.md) recoge los cálc
 
 El material está pensado para dos sesiones. La primera explica cómo se construyen las EOS (potenciales realistas y fuerzas de tres cuerpos, EFT quiral, funcionales de Skyrme, lagrangianos RMF), qué se deriva y qué se ajusta, y qué necesita una tasa de reacción. La segunda trata la dispersión en el medio y el Urca modificado.
 
-- `talk/urca-talk.tex`: transparencias Beamer (59 páginas, dos lecciones).
-- `talk/lecture_notes.tex`: notas de clase en LaTeX que acompañan a las transparencias, con las derivaciones y la procedencia de cada modelo (34 páginas).
+- `talk/urca-lecture1.tex` y `talk/urca-lecture2.tex`: transparencias Beamer, un archivo por lección (38 y 28 páginas, cada una con el apéndice). Comparten `talk/urca-preamble.tex` (preámbulo) y `talk/urca-appendix.tex` (apéndice y referencias).
+- `talk/lecture_notes.tex`: notas de clase en LaTeX que acompañan a las transparencias, con las derivaciones y la procedencia de cada modelo (35 páginas).
 - [graduate-talk.html](graduate-talk.html): notas HTML de las dos lecciones (en inglés). Siguen la estructura de las diapositivas: Lección 1 (Partes 0 y I) y Lección 2 (Partes II y III), con apéndices.
 
-`python3 talk/make_figures.py` regenera `talk/figures/` a partir de los CSV versionados y escribe `talk/saturation-pgf.tex` (figura pgfplots de E/A). Para compilar en Overleaf (pdfLaTeX), subir los dos `.tex`, `saturation-pgf.tex` y la carpeta `figures/`. El documento principal es `urca-talk.tex`; para compilar las notas, cambiar el documento principal a `lecture_notes.tex`.
+`python3 talk/make_figures.py` regenera `talk/figures/` a partir de los CSV versionados y escribe `talk/saturation-pgf.tex` (figura pgfplots de E/A). Para compilar en Overleaf (pdfLaTeX), subir los `.tex` de `talk/` y la carpeta `figures/`. Para compilar cada pieza, elegir como documento principal `urca-lecture1.tex`, `urca-lecture2.tex` o `lecture_notes.tex`.
 
 ## Reproducción
 

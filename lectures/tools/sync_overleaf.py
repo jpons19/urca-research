@@ -7,7 +7,10 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
-    "urca-talk.tex",
+    "urca-lecture1.tex",
+    "urca-lecture2.tex",
+    "urca-preamble.tex",
+    "urca-appendix.tex",
     "lecture_notes.tex",
     "saturation-pgf.tex",
     "figures/contact-ladder.pdf",
@@ -16,6 +19,10 @@ FILES = (
     "figures/landau-masses.pdf",
     "figures/propagator-enhancement.pdf",
     "figures/spectra.pdf",
+)
+# Files that GitHub no longer has and that the sync deletes from Overleaf.
+REMOVED = (
+    "urca-talk.tex",
 )
 
 
@@ -45,18 +52,16 @@ def main():
         git(target, "clone", "--quiet", "--", remote, ".")
         head = git(target, "rev-parse", "HEAD").decode().strip()
         tracked = set(git(target, "ls-files", "-z").decode().strip("\0").split("\0"))
-        missing = sorted(set(FILES) - tracked)
-        if missing:
-            raise SystemExit("Overleaf files missing: " + ", ".join(missing))
-
         payload = {name: git(ROOT, "show", f"{source}:talk/{name}") for name in FILES}
-        changed = [name for name, content in payload.items() if (target / name).read_bytes() != content]
+        changed = [name for name, content in payload.items()
+                   if name not in tracked or (target / name).read_bytes() != content]
+        removed = [name for name in REMOVED if name in tracked]
         try:
-            edited = set(git(target, "diff", "--name-only", "-z", baseline, head, "--", *FILES)
+            edited = set(git(target, "diff", "--name-only", "-z", baseline, head, "--", *FILES, *REMOVED)
                          .decode().strip("\0").split("\0"))
         except subprocess.CalledProcessError:
             raise SystemExit("Overleaf baseline is absent from the project's history. Review it before syncing.") from None
-        conflicts = [name for name in changed if name in edited]
+        conflicts = [name for name in changed + removed if name in edited]
         if conflicts:
             raise SystemExit("Review these Overleaf edits before syncing: " + ", ".join(conflicts))
 
@@ -64,16 +69,24 @@ def main():
         if changed:
             print("Files to publish:")
             for name in changed:
+                print(f"  {name}" + ("" if name in tracked else " (new)"))
+        if removed:
+            print("Files to delete from Overleaf:")
+            for name in removed:
                 print(f"  {name}")
-        else:
+        if not changed and not removed:
             print("Overleaf already matches the GitHub lecture files.")
         if not args.apply:
             return
 
-        if changed:
+        if changed or removed:
             for name in changed:
+                (target / name).parent.mkdir(parents=True, exist_ok=True)
                 (target / name).write_bytes(payload[name])
-            git(target, "add", "--", *changed)
+            if changed:
+                git(target, "add", "--", *changed)
+            if removed:
+                git(target, "rm", "--quiet", "--", *removed)
             git(target, "commit", "--quiet", "-m", f"Sync lecture sources from urca-eos {source[:8]}")
             git(target, "push", "--quiet", "origin", "HEAD")
             head = git(target, "rev-parse", "HEAD").decode().strip()
