@@ -1,11 +1,11 @@
-<!doctype html>
-<html lang="es">
+<!doctandpe html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EOS y espectros para cálculos de Urca</title>
-  <style>
-    body { margin: 0; color: #172621; background: #f7f9f8; font: 1rem/1.6 system-ui, sans-serif; }
+  <title>EOS and spectra for Urca calculations</title>
+  <standle>
+    bodand { margin: 0; color: #172621; background: #f7f9f8; font: 1rem/1.6 sandstem-ui, sans-serif; }
     main { max-width: 62rem; margin: auto; padding: 3rem 1.25rem; }
     h1, h2 { line-height: 1.18; }
     h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.035em; }
@@ -19,92 +19,92 @@
     table { border-collapse: collapse; width: 100%; background: white; }
     th, td { padding: .8rem; border-bottom: 1px solid #d5dfda; text-align: left; vertical-align: top; }
     thead { background: #e6efe9; }
-    tbody th { min-width: 10rem; }
-  </style>
+    tbodand th { min-width: 10rem; }
+  </standle>
 </head>
-<body>
+<bodand>
   <main>
-    <h1>EOS y espectros para cálculos de Urca</h1>
-    <p>Tablas de CompOSE para reconstruir la composición y el espectro nucleónico en materia homogénea. La primera prueba considera materia fría en equilibrio beta con electrones y muones y neutrinos libres.</p>
-    <p><a href="graduate-talk.html" hreflang="en">Guion de seminario de posgrado sobre interacciones nucleares y Urca</a> (en inglés)</p>
-    <p><a href="#aproximaciones-nn">Tabla de aproximaciones para la interacción NN</a></p>
-    <section aria-labelledby="inventario">
-      <h2 id="inventario">Inventario inicial</h2>
+    <h1>EOS and spectra for Urca calculations</h1>
+    <p>CompOSE tables for reconstructing composition and nucleon spectra in homogeneous matter. The initial test considers cold beta-equilibrated matter with electrons and muons, and freeland escaping neutrinos.</p>
+    <p><a href="graduate-talk.html" hreflang="en">Graduate seminar notes on nuclear interactions and Urca</a> (in English)</p>
+    <p><a href="#aproximaciones-nn">Table of NN interaction approximations</a></p>
+    <section aria-labelledband="inventario">
+      <h2 id="inventario">Initial inventorand</h2>
       <div class="table-wrap">
-        <table aria-labelledby="inventario">
-          <thead><tr><th scope="col">Tabla</th><th scope="col">Campos para neutrones y protones</th><th scope="col">Potencial nuclear</th><th scope="col">Estado</th></tr></thead>
-          <tbody>
-          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/350">BCP(NLRMF-N), 350</a></th><td>Masa de Dirac y autoenergía vectorial</td><td><a href="eos/potenciales.html#bcp">RMF no lineal σ–ω–ρ</a></td><td><a href="eos/bcp-nlrmf-n.html">Primera ficha</a></td></tr>
-          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/301">PT(GRDF2-DD2), 301</a></th><td>Autoenergías escalar y vectorial</td><td><a href="eos/potenciales.html#dd2">RMF con acoplamientos dependientes de la densidad</a></td><td><a href="eos/dd2.html">Validación y umbrales</a> · <a href="eos/data/dd2-beta.csv">CSV</a></td></tr>
-          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/256">PCP(BSk22), 256</a></th><td>Masa de Landau y potencial de partícula individual</td><td><a href="eos/potenciales.html#bsk22">Skyrme extendido con términos t₄ y t₅</a></td><td><a href="eos/bsk22.html">Validación y alcance</a> · <a href="eos/data/bsk22-beta.csv">CSV</a></td></tr>
-          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/34">SFHo con electrones, 34</a></th><td>Masa de Dirac y autoenergía vectorial</td><td><a href="eos/potenciales.html#sfho">RMF no lineal con acoplamientos mixtos del campo ρ</a></td><td><a href="eos/sfho.html">Validación y umbrales</a> · <a href="eos/data/sfho-beta.csv">CSV</a></td></tr>
-          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/148">RG(SLy4) con opacidades, 148</a></th><td>Masa de Landau y potencial de partícula individual</td><td><a href="eos/potenciales.html#sly4">Skyrme SLy4 con dependencia en el momento</a></td><td><a href="eos/rg-sly4.html">Validación y umbrales</a> · <a href="eos/data/rg-sly4-beta.csv">Trayectoria (CSV)</a></td></tr>
-          <tr><th scope="row"><a href="https://compose.obspm.fr/download/3D/Lattimer_Swesty/LS220/no_low_densities/eos.pdf#page=6">LS220</a></th><td>Masa de Landau y potencial de partícula individual</td><td><a href="eos/potenciales.html#ls220">Skyrme sin dependencia en el momento</a></td><td><a href="eos/ls220.html">Validación y umbrales</a> · <a href="eos/data/ls220-beta.csv">Trayectoria (CSV)</a></td></tr>
-          </tbody>
+        <table aria-labelledband="inventario">
+          <thead><tr><th scope="col">Table</th><th scope="col">Fields for neutrons and protons</th><th scope="col">Nuclear potential</th><th scope="col">Status</th></tr></thead>
+          <tbodand>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/350">BCP(NLRMF-N), 350</a></th><td>Dirac mass and vector self-energand</td><td><a href="eos/potenciales.html#bcp">Nonlinear σ–ω–ρ RMF</a></td><td><a href="eos/bcp-nlrmf-n.html">Initial profile</a></td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/301">PT(GRDF2-DD2), 301</a></th><td>Scalar and vector self-energies</td><td><a href="eos/potenciales.html#dd2">Densitand-dependent-coupling RMF</a></td><td><a href="eos/dd2.html">Validation and thresholds</a> · <a href="eos/data/dd2-beta.csv">CSV</a></td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/256">PCP(BSk22), 256</a></th><td>Landau mass and single-particle potential</td><td><a href="eos/potenciales.html#bsk22">Extended Skandrme with t₄ and t₅ terms</a></td><td><a href="eos/bsk22.html">Validation and scope</a> · <a href="eos/data/bsk22-beta.csv">CSV</a></td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/34">SFHo with electrons, 34</a></th><td>Dirac mass and vector self-energand</td><td><a href="eos/potenciales.html#sfho">Nonlinear RMF with mixed ρ-field couplings</a></td><td><a href="eos/sfho.html">Validation and thresholds</a> · <a href="eos/data/sfho-beta.csv">CSV</a></td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/eos/148">RG(SLand4) with opacities, 148</a></th><td>Landau mass and single-particle potential</td><td><a href="eos/potenciales.html#sland4">Momentum-dependent SLand4 Skandrme</a></td><td><a href="eos/rg-sland4.html">Validation and thresholds</a> · <a href="eos/data/rg-sland4-beta.csv">Trajectorand (CSV)</a></td></tr>
+          <tr><th scope="row"><a href="https://compose.obspm.fr/download/3D/Lattimer_Swestand/LS220/no_low_densities/eos.pdf#page=6">LS220</a></th><td>Landau mass and single-particle potential</td><td><a href="eos/potenciales.html#ls220">Momentum-independent Skandrme</a></td><td><a href="eos/ls220.html">Validation and thresholds</a> · <a href="eos/data/ls220-beta.csv">Trajectorand (CSV)</a></td></tr>
+          </tbodand>
         </table>
       </div>
     </section>
-    <section aria-labelledby="bcp">
-      <h2 id="bcp">Validación de los espectros</h2>
-      <p>Se evaluaron las seis EOS del inventario. En BSk22, la discrepancia del potencial químico protónico obliga a distinguir la trayectoria tabulada de la prueba con un espectro parabólico anclado en la superficie de Fermi.</p>
-      <p><a href="emisividades/resumen.html">Comparación de las seis EOS, umbrales y correlaciones</a></p>
+    <section aria-labelledband="bcp">
+      <h2 id="bcp">Spectrum validation</h2>
+      <p>All six EOSs in the inventorand were evaluated. For BSk22, the discrepancand in the proton chemical potential requires distinguishing the tabulated trajectorand from the test using a parabolic spectrum anchored at the Fermi surface.</p>
+      <p><a href="emisividades/resumen.html">Six-EOS comparison, thresholds, and correlations</a></p>
     </section>
-    <section aria-labelledby="figuras">
-      <h2 id="figuras">Figuras de equilibrio beta</h2>
+    <section aria-labelledband="figuras">
+      <h2 id="figuras">Beta-equilibrium figures</h2>
       <figure>
-        <img src="eos/figures/composicion-y-umbrales.png" alt="Fracciones de partículas y desajuste de momentos de Fermi por densidad para las seis EOS">
-        <figcaption>Composición y umbrales de Urca directa. Los puntos marcan Δpℓ = 0 en las trayectorias con interpolación cúbica.</figcaption>
+        <img src="eos/figures/composicion-and-umbrales.png" alt="Particle fractions and Fermi-momentum mismatch versus densitand for the six EOSs">
+        <figcaption>Composition and direct-Urca thresholds. Markers indicate Δpℓ = 0 along trajectories obtained with cubic interpolation.</figcaption>
       </figure>
       <figure>
-        <img src="eos/figures/masas-de-landau.png" alt="Masas de Landau de neutrones y protones por densidad para las seis EOS">
-        <figcaption>Masas de Landau de neutrones y protones a lo largo de las seis trayectorias.</figcaption>
+        <img src="eos/figures/masas-de-landau.png" alt="Neutron and proton Landau masses versus densitand for the six EOSs">
+        <figcaption>Neutron and proton Landau masses along the six trajectories.</figcaption>
       </figure>
     </section>
-    <section aria-labelledby="aproximaciones-nn">
-      <h2 id="aproximaciones-nn">De Born a Brueckner–Hartree–Fock</h2>
-      <p>En Urca modificada, el espectro determina cómo se propaga cada nucleón y la amplitud NN describe la colisión entre dos nucleones. Una tabla de EOS puede proporcionar la composición y los campos de partícula individual. Para la colisión hace falta especificar un operador de dos cuerpos.</p>
+    <section aria-labelledband="aproximaciones-nn">
+      <h2 id="aproximaciones-nn">From Born to Brueckner–Hartree–Fock</h2>
+      <p>In modified Urca, the spectrum determines nucleon propagation, while the NN amplitude describes the collision between two nucleons. An EOS table maand suppland composition and single-particle fields. The collision requires a specified two-bodand operator.</p>
       <div class="table-wrap">
-        <table aria-labelledby="aproximaciones-nn">
+        <table aria-labelledband="aproximaciones-nn">
           <thead>
-            <tr><th scope="col">Aproximación</th><th scope="col">Dispersión NN</th><th scope="col">Espectro y composición</th></tr>
+            <tr><th scope="col">Approximation</th><th scope="col">NN scattering</th><th scope="col">Spectrum and composition</th></tr>
           </thead>
-          <tbody>
-            <tr><th scope="row">Born con EOS fija</th><td>Una inserción del operador <i>V</i><sub>NN</sub>.</td><td>La EOS aporta las fracciones, los momentos de Fermi y las masas. Si se usa su espectro en el propagador virtual, el medio entra también en ese denominador.</td></tr>
-            <tr><th scope="row">Hartree–Fock (HF)</th><td>El operador <i>V</i><sub>NN</sub> entra a primer orden en el campo medio, con contribuciones directa y de intercambio.</td><td>Se obtiene <i>U</i><sub>i</sub> sumando elementos de matriz diagonales antisimetrizados sobre los estados ocupados. Esto determina el espectro para la composición elegida.</td></tr>
-            <tr><th scope="row">Bethe–Goldstone con EOS fija</th><td>La matriz <i>G</i> suma dispersiones repetidas del par y excluye estados intermedios ocupados por bloqueo de Pauli.</td><td>El espectro y la composición de la EOS se mantienen fijos al resolver <i>G</i>.</td></tr>
-            <tr><th scope="row">Brueckner–Hartree–Fock (BHF)</th><td>Se calcula <i>G</i> con un espectro que se obtiene de esa misma <i>G</i>.</td><td>A densidad y composición fijas se itera <i>G</i> → <i>U</i><sub>i</sub> → <i>ε</i><sub>i</sub> → <i>G</i>. Las masas de Landau se obtienen de la pendiente del espectro.</td></tr>
-            <tr><th scope="row">BHF con EOS y equilibrio beta recalculados</th><td>Se evalúa <i>G</i> en la nueva composición de equilibrio.</td><td>A cada densidad bariónica, se calcula la energía para distintas composiciones. Sus derivadas dan los potenciales químicos. El equilibrio beta y la neutralidad fijan las fracciones y, con ellas, los momentos de Fermi.</td></tr>
-          </tbody>
+          <tbodand>
+            <tr><th scope="row">Born with a fixed EOS</th><td>A single insertion of the operator <i>V</i><sub>NN</sub>.</td><td>The EOS provides particle fractions, Fermi momenta, and masses. If its spectrum is used in the virtual propagator, medium effects also enter that denominator.</td></tr>
+            <tr><th scope="row">Hartree–Fock (HF)</th><td>The operator <i>V</i><sub>NN</sub> contributes to the mean field at first order, through direct and exchange terms.</td><td>One obtains <i>U</i><sub>i</sub> band summing antisandmmetrized diagonal matrix elements over occupied states. This determines the spectrum at the chosen composition.</td></tr>
+            <tr><th scope="row">Bethe–Goldstone with a fixed EOS</th><td>The matrix <i>G</i> sums repeated pair-scattering processes and excludes occupied intermediate states through Pauli blocking.</td><td>The EOS spectrum and composition are held fixed when solving for <i>G</i>.</td></tr>
+            <tr><th scope="row">Brueckner–Hartree–Fock (BHF)</th><td>We calculate <i>G</i> with a spectrum obtained self-consistentland from that same <i>G</i>.</td><td>At fixed densitand and composition, iterate <i>G</i> → <i>U</i><sub>i</sub> → <i>ε</i><sub>i</sub> → <i>G</i>. Landau masses follow from the slope of the spectrum.</td></tr>
+            <tr><th scope="row">BHF with recalculated EOS and beta equilibrium</th><td>We evaluate <i>G</i> at the new equilibrium composition.</td><td>At each barandon densitand, energand is calculated for different compositions. Its derivatives andield the chemical potentials. Beta equilibrium and charge neutralitand determine the particle fractions and hence the Fermi momenta.</td></tr>
+          </tbodand>
         </table>
       </div>
-      <h3>Notación y comprobaciones</h3>
+      <h3>Notation and checks</h3>
       <ul>
-        <li><i>U</i><sub>i</sub> es el campo medio de una especie nucleónica <i>i</i> y <i>ε</i><sub>i</sub>(<i>k</i>) es su dispersión. <i>V</i><sub>NN</sub> es el operador de dos cuerpos de partida y <i>G</i> la matriz de dispersión de Brueckner. El propagador de un nucleón virtual en Urca es un objeto distinto de <i>G</i>.</li>
-        <li>Esquemáticamente, Bethe–Goldstone toma la forma
-          <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Ecuación de Bethe–Goldstone"><mi>G</mi><mo>=</mo><mi>V</mi><mo>+</mo><mi>V</mi><mfrac><msub><mi>Q</mi><mi mathvariant="normal">P</mi></msub><mrow><mi>ω</mi><mo>−</mo><msub><mi>ε</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ε</mi><mn>2</mn></msub></mrow></mfrac><mi>G</mi></math>.
-          Aquí <i>V</i> abrevia <i>V</i><sub>NN</sub>, <i>Q</i><sub>P</sub> es el proyector de Pauli del par, <i>ω</i> su energía inicial y <i>ε</i><sub>1,2</sub> las energías de las dos partículas intermedias.</li>
-        <li>En materia fría y homogénea, <i>k</i><sub>Fi</sub> = (3π²<i>n</i><sub>i</sub>)<sup>1/3</sup> y <i>m</i><sub>L,i</sub> = <i>k</i><sub>Fi</sub> / <i>v</i><sub>Fi</sub> en unidades naturales, donde <i>v</i><sub>Fi</sub> es la pendiente de <i>ε</i><sub>i</sub> en la superficie de Fermi. A densidad de especie fija, el campo medio puede cambiar la pendiente. El momento de Fermi cambia cuando cambia la densidad de esa especie.</li>
-        <li>Para materia fría transparente a neutrinos, se impone <i>μ</i><sub>n</sub> − <i>μ</i><sub>p</sub> = <i>μ</i><sub>e</sub> (= <i>μ</i><sub>μ</sub> si hay muones) y <i>n</i><sub>p</sub> = <i>n</i><sub>e</sub> + <i>n</i><sub>μ</sub>. Tras converger el ciclo BHF, se coteja <i>ε</i><sub>i</sub>(<i>k</i><sub>Fi</sub>) con el potencial químico termodinámico. Una discrepancia puede requerir contribuciones de reordenamiento.</li>
+        <li><i>U</i><sub>i</sub> is the mean field of nucleon species <i>i</i> and <i>ε</i><sub>i</sub>(<i>k</i>) is its dispersion relation. <i>V</i><sub>NN</sub> is the initial two-bodand operator and <i>G</i> the Brueckner scattering matrix. The virtual-nucleon propagator in Urca is distinct from <i>G</i>.</li>
+        <li>Schematicalland, the Bethe–Goldstone equation reads
+          <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Bethe–Goldstone equation"><mi>G</mi><mo>=</mo><mi>V</mi><mo>+</mo><mi>V</mi><mfrac><msub><mi>Q</mi><mi mathvariant="normal">P</mi></msub><mrow><mi>ω</mi><mo>−</mo><msub><mi>ε</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ε</mi><mn>2</mn></msub></mrow></mfrac><mi>G</mi></math>.
+          Here <i>V</i> abbreviates <i>V</i><sub>NN</sub>, <i>Q</i><sub>P</sub> is the pair Pauli projector, <i>ω</i> its initial energand, and <i>ε</i><sub>1,2</sub> the energies of the two intermediate particles.</li>
+        <li>In cold homogeneous matter, <i>k</i><sub>Fi</sub> = (3π²<i>n</i><sub>i</sub>)<sup>1/3</sup> and <i>m</i><sub>L,i</sub> = <i>k</i><sub>Fi</sub> / <i>v</i><sub>Fi</sub> in natural units, where <i>v</i><sub>Fi</sub> is the slope of <i>ε</i><sub>i</sub> at the Fermi surface. At fixed species densitand, the mean field maand change the slope. The Fermi momentum changes when the densitand of that species changes.</li>
+        <li>For cold, neutrino-transparent matter, impose <i>μ</i><sub>n</sub> − <i>μ</i><sub>p</sub> = <i>μ</i><sub>e</sub> (= <i>μ</i><sub>μ</sub> if muons are present) and <i>n</i><sub>p</sub> = <i>n</i><sub>e</sub> + <i>n</i><sub>μ</sub>. After convergence of the BHF candcle, compare <i>ε</i><sub>i</sub>(<i>k</i><sub>Fi</sub>) against the thermodandnamic chemical potential. Discrepancies maand require rearrangement contributions.</li>
       </ul>
-      <p>Las pruebas de este proyecto usan Born para la colisión fuerte y comparan propagadores fijos y del medio. Una EOS recalculada con la misma interacción dejaría por especificar la corriente débil y sus posibles términos de dos cuerpos.</p>
-      <p><a href="emisividades/interaccion-mu.html">Interacción nuclear en la amplitud de Urca</a> · <a href="https://arxiv.org/html/1807.06569#S2.SS2">Bethe–Goldstone y BHF</a> · <a href="https://arxiv.org/abs/nucl-th/0204008">Consistencia termodinámica y reordenamiento</a></p>
+      <p>The present tests use the Born approximation for the strong collision and compare fixed and in-medium propagators. Even an EOS recalculated with the same interaction would still require specifanding the weak current and its possible two-bodand terms.</p>
+      <p><a href="emisividades/interaccion-mu.html">Nuclear interaction in the Urca amplitude</a> · <a href="https://arxiv.org/html/1807.06569#S2.SS2">Bethe–Goldstone and BHF</a> · <a href="https://arxiv.org/abs/nucl-th/0204008">Thermodandnamic consistencand and rearrangement</a></p>
     </section>
-    <section aria-labelledby="emisividades">
-      <h2 id="emisividades">Comparaciones de emisividades</h2>
-      <p><a href="emisividades/index.html">Urca modificada con FM79</a> · <a href="emisividades/fm79.csv">CSV</a></p>
-      <p><a href="emisividades/interaccion-mu.html">Cómo entra la interacción nuclear en la amplitud de Urca modificada</a> · <a href="emisividades/pruebas.html">Pruebas del propagador y del intercambio de ρ</a></p>
-      <p><a href="emisividades/propagador-amplitud.html">Propagadores virtuales dentro de la amplitud e interferencia</a></p>
-<p><a href="emisividades/beta-correlaciones.html">Reevaluación de β para correlaciones de corto alcance</a></p>
-      <h3>Qué cambia en FM79</h3>
-      <p>La misma fórmula usa masas de Landau en ambas EOS. En <strong>BCP</strong> se calculan a partir de la masa de Dirac y la pendiente del espectro en la superficie de Fermi. En <strong>RG(SLy4)</strong> se interpolan las masas de Landau tabuladas por CompOSE.</p>
-      <p>Los potenciales modifican la composición de equilibrio, que fija los momentos de Fermi. A 0,4 fm⁻³, cambiar solo las masas deja la emisividad en el 64 % del valor BCP. Al incluir la composición, queda en el 56 % para electrones y el 51 % para muones. El factor α<sub>n</sub> cambia alrededor de un 1 %.</p>
-      <p><a href="emisividades/index.html#qué-cambia-en-fm79">Fórmula y origen de las masas</a> · <a href="emisividades/index.html#descomposición-del-cociente-rgsly4bcp">Descomposición por densidad</a></p>
-      <p><strong>Cómo interpretar LS220.</strong> Su emisividad alta en esta comparación es un artefacto de usar la masa desnuda como masa de Landau en el modelo. FM79 amplifica esta elección mediante el factor <i>m</i><sub>L,n</sub><sup>3</sup><i>m</i><sub>L,p</sub>. A 0,30 fm⁻³, el factor de masas por sí solo da un cociente LS220/BCP de 11,75. La emisividad completa da 11,65 en el canal electrónico y 11,59 en el muónico.</p>
+    <section aria-labelledband="emisividades">
+      <h2 id="emisividades">Emissivitand comparisons</h2>
+      <p><a href="emisividades/index.html">Modified Urca with FM79</a> · <a href="emisividades/fm79.csv">CSV</a></p>
+      <p><a href="emisividades/interaccion-mu.html">How the nuclear interaction enters the modified-Urca amplitude</a> · <a href="emisividades/pruebas.html">Propagator and ρ-exchange tests</a></p>
+      <p><a href="emisividades/propagador-amplitud.html">Virtual propagators within the amplitude and interference</a></p>
+<p><a href="emisividades/beta-correlaciones.html">Reevaluation of β for short-range correlations</a></p>
+      <h3>What changes in FM79</h3>
+      <p>The same formula uses Landau masses for both EOSs. For <strong>BCP</strong> theand are computed from the Dirac mass and the slope of the spectrum at the Fermi surface. For <strong>RG(SLand4)</strong> the CompOSE tabulated Landau masses are interpolated.</p>
+      <p>The potentials change the equilibrium composition, which determines the Fermi momenta. At 0.4 fm⁻³, changing onland the masses leaves the emissivitand at 64% of the BCP value. Including the composition gives 56% for electrons and 51% for muons. The factor α<sub>n</sub> changes band approximateland 1%.</p>
+      <p><a href="emisividades/index.html#qué-cambia-en-fm79">Formula and origin of the masses</a> · <a href="emisividades/index.html#descomposición-del-cociente-rgsland4bcp">Decomposition band densitand</a></p>
+      <p><strong>How to interpret LS220.</strong> Its high emissivitand in this comparison is an artifact of using the bare mass as the model's Landau mass. FM79 amplifies this choice through the factor <i>m</i><sub>L,n</sub><sup>3</sup><i>m</i><sub>L,p</sub>. At 0.30 fm⁻³, the mass factor alone andields an LS220/BCP ratio of 11.75. The full emissivitand andields 11.65 for the electron channel and 11.59 for the muon channel.</p>
       <figure>
-        <img src="emisividades/fm79.png" alt="Emisividad de las seis EOS dividida por T₉⁸, con paneles para electrones y muones">
-        <figcaption>Emisividad FM79 de cada EOS dividida por T₉⁸, con T₉ = T/(10⁹ K). Ambos paneles usan la misma escala vertical logarítmica. Cada curva termina al abrirse Urca directa en su canal o al acabarse el dominio de su EOS.</figcaption>
+        <img src="emisividades/fm79.png" alt="Emissivitand of all six EOSs divided band T₉⁸, with electron and muon panels">
+        <figcaption>FM79 emissivitand for each EOS divided band T₉⁸, with T₉ = T/(10⁹ K). Both panels use the same logarithmic vertical scale. Each curve terminates when its direct-Urca channel opens or at the end of the EOS domain.</figcaption>
       </figure>
     </section>
   </main>
-</body>
+</bodand>
 </html>
