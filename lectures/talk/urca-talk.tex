@@ -335,31 +335,35 @@
 \end{frame}
 
 \begin{frame}{Chiral effective field theory: a systematic expansion}
+  \centering\footnotesize
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    order & $Q^\nu$ & NN & 3N / 4N \\ \midrule
+    LO & $Q^0$ & one-pion exchange + 2 contacts & --- \\
+    NLO & $Q^2$ & two-pion exchange + 7 contacts & --- \\
+    N$^2$LO & $Q^3$ & subleading two-pion exchange & 3N: $c_{1,3,4}$ ($2\pi$), $c_D$ ($1\pi$--contact), $c_E$ (contact) \\
+    N$^3$LO & $Q^4$ & further loops + 15 contacts & 3N corrections (no new LECs), first 4N forces \\ \bottomrule
+  \end{tabular}\\[.2em]
+  {\scriptsize Without explicit $\Delta$; $Q^1$ vanishes by parity and time reversal. Pion exchange from chiral symmetry; contacts fitted to NN data; $c_D$, $c_E$ e.g.\ to $A=3$ binding and triton $\beta$ decay.}\\[.4em]
+  \raggedright
   \begin{columns}[T]
-    \begin{column}{.57\textwidth}
-      \footnotesize
-      \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}p{.40\textwidth}@{}}
-        \toprule
-        order & NN & 3N \\ \midrule
-        LO & one-pion exchange + contacts & --- \\
-        NLO & two-pion exchange + contacts & --- \\
-        N$^2$LO & subleading $2\pi$ & $2\pi$ ($c_1,c_3,c_4$), $1\pi$--contact ($c_D$), contact ($c_E$) \\
-        N$^3$LO & more loops + contacts & corrections \\ \bottomrule
-      \end{tabular}\\[.5em]
-      \small Expansion in $Q/\Lambda_\chi$, $Q\sim m_\pi$ or a typical momentum.
-    \end{column}
-    \begin{column}{.42\textwidth}
+    \begin{column}{.5\textwidth}
       \small
-      \begin{itemize}
-        \item Pion-exchange parts follow from chiral symmetry; contact LECs are fitted to NN scattering.
-        \item $c_D$, $c_E$: e.g.\ $A=3$ binding energies and triton $\beta$ decay (Gazit et al.\ 2009).
-        \item Order-by-order changes help estimate truncation uncertainty.
-        \item The useful density range depends on the order, regulator and observable.
-      \end{itemize}
+      \textbf{How good is the expansion?} Breakdown scale $\Lambda_b\approx500$--$600$\,MeV. Neutron matter at $n_0$: $k_{Fn}\approx330$\,MeV, so $Q\approx k_F/\Lambda_b\approx0.5$--$0.6$, growing as $n^{1/3}$. Truncation error at order $\nu$: $\sim X\,Q^{\nu+1}$, so results are trusted up to about $1$--$2\,n_0$.\\[.3em]
+      Soft regulators ($\Lambda\approx400$--$500$\,MeV) make many-body perturbation theory converge.
+    \end{column}
+    \begin{column}{.46\textwidth}
+      \begin{block}{Why it is here}
+        \footnotesize None of our six EOSs uses it, but it provides
+        \begin{itemize}
+          \item a \textbf{neutron-matter band} that EDF and RMF fits are tested against;
+          \item \textbf{consistent weak currents}: $c_D$ enters both the 3N force and the two-body axial current.
+        \end{itemize}
+      \end{block}
     \end{column}
   \end{columns}
-  \vspace{.4em}
-  {\scriptsize Epelbaum, Hammer \& Mei\ss ner, RMP 81, 1773 (2009). Without explicit $\Delta$, 3N forces start at N$^2$LO.}
+  \vfill
+  {\scriptsize Epelbaum, Hammer \& Mei\ss ner, RMP 81, 1773 (2009); Epelbaum, Krebs \& Mei\ss ner 2015 (truncation errors).}
 \end{frame}
 
 \begin{frame}{From a Hamiltonian to $E/A$: many-body methods}
@@ -385,20 +389,20 @@
     \frac EA(n,\delta)\simeq E_0+\frac K2x^2+\delta^2\Big(J+Lx+\frac{K_{\rm sym}}2x^2\Big),\qquad x=\frac{n-n_0}{3n_0}
   \]
   \footnotesize\centering
-  \begin{tabular}{@{}llrrrrrl@{}}
+  \begin{tabular}{@{}llrrrrrrrr@{}}
     \toprule
-    model & family & $n_0$ & $E_0$ & $K$ & $J$ & $L$ & eff.\ mass \\
-    & & fm$^{-3}$ & MeV & MeV & MeV & MeV & \\ \midrule
-    SLy4 & Skyrme & 0.160 & $-15.97$ & 230 & 32.0 & 46.0 & $m_L/m=0.69$ \\
-    BSk22 & Skyrme (HFB) & 0.158 & $-16.09$ & 246 & 32.0 & 68.5 & $m_L/m=0.80$ \\
-    LS220 & bulk & 0.155 & $-16.0$ & 220 & 28.6 & 73.8 & $m_L/m=1$ \\
-    SFHo & NL-RMF & 0.158 & $-16.19$ & 245 & 31.6 & 47.1 & $m_D/m=0.76$ \\
-    DD2 & DD-RMF & 0.149 & $-16.02$ & 243 & 32.7 & 57.9 & $m_D/m=0.56$ \\
-    BCP & NL-RMF & 0.150 & $-16.0$ & 240 & 32 & 60 & $m_D/m=0.65$ \\ \bottomrule
+    model & family & $n_0$ & $E_0$ & $K$ & $J$ & $L$ & $K_{\rm sym}$ & $m_L/m$ & $m_D/m$ \\
+    & & fm$^{-3}$ & MeV & MeV & MeV & MeV & MeV & & \\ \midrule
+    SLy4 & Skyrme & 0.160 & $-15.97$ & 230 & 32.0 & 46.0 & $-120$ & 0.69 & --- \\
+    BSk22 & Skyrme (HFB) & 0.158 & $-16.09$ & 246 & 32.0 & 68.5 & $+13$ & 0.80 & --- \\
+    LS220 & bulk & 0.155 & $-16.0$ & 220 & 28.6 & 73.8 & $-24$ & 1 & --- \\
+    SFHo & NL-RMF & 0.158 & $-16.19$ & 245 & 31.6 & 47.1 & --- & 0.81 & 0.76 \\
+    DD2 & DD-RMF & 0.149 & $-16.02$ & 243 & 32.7 & 57.9 & $-93$ & 0.63 & 0.56 \\
+    BCP & NL-RMF & 0.150 & $-16.0$ & 240 & 32 & 60 & --- & 0.71 & 0.65 \\ \bottomrule
   \end{tabular}\\[.4em]
   \raggedright\scriptsize
-  Sources: CompOSE data sheets; Steiner, Hempel \& Fischer 2013 (LS220, SFHo); Typel et al.\ 2010 (DD2; CompOSE lists $J=32.67$, $L=55.04$); Barman et al.\ 2025 (BCP); Schneider et al.\ 2017 (SLy4 $m_L$). LS220: $J=28.6$ as a derivative; L\&S quote 29.3. Our analytic SLy4 check: $n_0=0.1595$, $E_0=-15.97$, $K=229.9$, $J=32.00$, $L=45.96$.\\[.2em]
-  \alert{Landau and Dirac masses are different quantities: do not compare the last column across families.}
+  Sources: CompOSE data sheets; Steiner, Hempel \& Fischer 2013 (LS220, SFHo); Typel et al.\ 2010 (DD2; CompOSE lists $J=32.67$, $L=55.04$); Barman et al.\ 2025 (BCP). LS220: $J=28.6$ as a derivative (L\&S quote 29.3); $K_{\rm sym}$ computed here. ---: $K_{\rm sym}$ not published, $m_D$ not defined. RMF $m_L=\sqrt{k_F^2+m_D^2}$ at $n_0$. Published $J$, $L$ for one model can differ by 1--3\,MeV between sources.\\[.2em]
+  \alert{Compare $m_L$ across all six; $m_D$ only within RMF.}
 \end{frame}
 
 \begin{frame}{Skyrme: from a pseudopotential to an energy functional}
@@ -420,9 +424,9 @@
     \begin{column}{.45\textwidth}
       \small
       \begin{itemize}
-        \item $t_0<0$: attraction; $t_3n^\alpha$: density-dependent repulsion standing in for 3N forces and correlations.
-        \item $t_1,t_2$: momentum dependence $\Rightarrow$ effective mass.
-        \item HF with an \emph{effective} force: correlations are hidden in the fitted parameters.
+        \item $t_0<0$: attraction; $t_3n^\alpha$: density-dependent repulsion standing in for 3N forces and correlations. Not two-body (next slide).
+        \item $t_1,t_2$: momentum dependence $\Rightarrow$ effective mass, $m/m^*=1+m\Theta_sn/8$ in SNM (SLy4: $m^*/m=0.695$).
+        \item HF with an \emph{effective} force: correlations hidden in the fit.
       \end{itemize}
       \begin{block}{SLy4}
         \scriptsize Nine coefficients ($t_{0..3}$, $x_{0..3}$, $W_0$) and the fixed exponent $\alpha=1/6$. Fitted to doubly magic nuclei and to the Wiringa--Fiks--Fabrocini (UV14+UVII) neutron-matter EOS up to $1.5\fm^{-3}$ (Chabanat et al.\ 1998; summary in Douchin \& Haensel 2001).
@@ -430,6 +434,38 @@
     \end{column}
   \end{columns}
 \end{frame}
+
+\begin{frame}{Worked example: the $t_0$ term in Hartree--Fock}
+  \begin{columns}[T]
+    \begin{column}{.54\textwidth}
+      \small
+      $V=t_0(1+x_0P_\sigma)\,\delta(\bm r)$. Contact: $P_r\to1$, so $P_{12}=P_\sigma P_\tau$. With $P_\sigma^2=1$:
+      \[
+        (1+x_0P_\sigma)(1-P_\sigma P_\tau)=1+x_0P_\sigma-P_\sigma P_\tau-x_0P_\tau .
+      \]
+      Diagonal value between occupied $(\sigma\tau)$, $(\sigma'\tau')$:
+      $1+x_0\delta_{\sigma\sigma'}-\delta_{\sigma\sigma'}\delta_{\tau\tau'}-x_0\delta_{\tau\tau'}$.
+      Unpolarized, $n_{\sigma\tau}=n_\tau/2$:
+      \[
+        \begin{aligned}
+        \mathcal E_0&=\frac{t_0}2\sum_{\tau\tau'}n_\tau n_{\tau'}\Big[1+\frac{x_0}2-\delta_{\tau\tau'}\Big(\frac12+x_0\Big)\Big]\\
+        &=\frac{t_0}4\Big[(2+x_0)n^2-(1+2x_0)\sum_\tau n_\tau^2\Big]
+        \end{aligned}
+      \]
+    \end{column}
+    \begin{column}{.43\textwidth}
+      \small
+      \begin{itemize}
+        \item SNM ($\sum n_\tau^2=\tfrac12n^2$): $E/A=\tfrac38t_0n$: \textbf{$x_0$ drops out}.
+        \item PNM ($\sum n_\tau^2=n^2$): $E/A=\tfrac14t_0(1-x_0)n$. Only the spin singlet acts between identical neutrons, as in the 1D board question.
+      \end{itemize}
+      \begin{alertblock}{$t_3n^\alpha$ is not a two-body force}
+        \footnotesize Same algebra with $n^\alpha$ attached, but the ``force'' depends on all other nucleons: $\partial n^\alpha/\partial n_q$ adds rearrangement to $U_q$. $\alpha=x_3=1$: a zero-range 3N force. $\alpha=\tfrac16$: no Hamiltonian, so ladders or BHF with SLy4 need extra choices.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
 
 \begin{frame}{The Skyrme family in this study: BSk22 and LS220}
   \begin{columns}[T]
@@ -505,7 +541,7 @@
     \end{column}
   \end{columns}
   \vspace{.2em}
-  {\small Nonlinear terms soften $K$; the $\omega$--$\rho$ term controls $L$, hence proton fraction and direct-Urca threshold.}
+  {\small Nonlinear $\sigma$ terms soften $K$. The $\omega$--$\rho$ term gives $m_\rho^{*2}=m_\rho^2+2\Lambda_\omega g_\rho^2g_\omega^2\bar\omega_0^2$, which grows with $n$, so $E_{\rm sym}^{\rm pot}=g_\rho^2n/(8m_\rho^{*2})$ grows more slowly than $n$: smaller $L$ at fixed $J$, hence proton fraction and direct-Urca threshold.}
 \end{frame}
 
 \begin{frame}{Density-dependent RMF: DD2}
@@ -522,12 +558,14 @@
       \[
         f_{\sigma,\omega}=a_i\frac{1+b_i(x+d_i)^2}{1+c_i(x+d_i)^2},\qquad f_\rho=e^{-a_\rho(x-1)}
       \]
-      No meson self-interactions: the density dependence of the vertices does their job. Consistency requires the \emph{rearrangement} self-energy $\Sigma_R$ (Appendix A4).
+      No meson self-interactions: the density dependence of the vertices does their job. $\Gamma$ depends on the density \emph{operator}, so varying $\bar\psi$ also acts on $\Gamma$. With $\mathcal E_\omega=\Gamma_\omega^2n^2/2m_\omega^2$:
+      $\mu_\omega=\partial\mathcal E_\omega/\partial n=\Gamma_\omega\bar\omega_0+\Gamma_\omega'\bar\omega_0\,n=\Sigma^0_\omega+\Sigma_{R,\omega}$.
+      Without $\Sigma_R$, $\eps(k_F)\neq\mu$ (Appendix A4).
     \end{column}
     \begin{column}{.45\textwidth}
       \begin{block}{How it was fixed (Typel et al.\ 2010)}
         \scriptsize 10 independent parameters, fitted to finite nuclei: binding energies, spin--orbit splittings, charge and diffraction radii, surface thicknesses, and the $^{208}$Pb neutron skin (which fixes the small $L$). Experimental $n$, $p$ masses.\\[.2em]
-        $m_D/m=0.5625$ is needed for spin--orbit splittings; $m_L/m=0.6255$.
+        $m_D/m=0.5625$ is needed for spin--orbit splittings: at $n_0$, $\Sigma_S=m_D-m\approx-410$\,MeV and $\Sigma^0\approx+340$\,MeV. Central potential $\Sigma^0+\Sigma_S\approx-70$\,MeV is small; spin--orbit $\propto\nabla(\Sigma^0-\Sigma_S)$ is large. $m_L/m=0.6255$.
       \end{block}
     \end{column}
   \end{columns}
@@ -586,17 +624,19 @@
         \toprule
         ingredient & enters & in a table? \\ \midrule
         $Y_q$, $k_{Fq}$, $\mu_q$ & phase space & yes \\
-        $\eps_q(k)$ near $k_{Fq}$: $\mL$, $U_q$ & phase space & yes (micro) \\
+        $\eps_q(k)$ near $k_{Fq}$: $\mL$, $U_q$ & phase space & if micro file \\
         $\eps_q(k)$ \textcolor{warm}{off the Fermi surface} & virtual line & model form \\
         \textcolor{navy}{$T(\bm k',\bm k;\omega)$} & strong vertex & \textbf{no} \\
         weak vertex, 2-body currents & weak vertex & \textbf{no} \\ \bottomrule
       \end{tabular}\\[.6em]
-      $P(\epsilon)$ alone fixes none of the microscopic inputs. CompOSE \emph{micro} fields depend on the table. DD2 supplies scalar and vector self-energies; $m_D$ and $m_L$ are reconstructed.
+      $P(\mathcal E)$ alone fixes none of the microscopic inputs. CompOSE \emph{micro} fields depend on the table. DD2 supplies scalar and vector self-energies; $m_D$ and $m_L$ are reconstructed.
     \end{column}
   \end{columns}
   \vspace{.6em}
-  \begin{alertblock}{Message}
-    Check that the tabulated fields reproduce the chemical potentials. In BSk22, combining the tabulated proton mass and potential in a parabola fails this check.
+  \begin{alertblock}{Check before use: $\mu_q\overset{?}{=}\eps_q(k_{Fq})$}
+    \small At $T=0$ the Fermi-surface energy of a consistent spectrum equals the chemical potential (Hugenholtz--van Hove). Test
+    $m_q+U_q+k_{Fq}^2/2m_{L,q}$ (Skyrme) or $\sqrt{k_{Fq}^2+m_{D,q}^2}+\Sigma^0_q$ (RMF) against the tabulated $\mu_q$.
+    Passes to $<0.01$\,MeV for SLy4, SFHo, DD2, BCP, and LS220 with kinetic mass $m_n$. \textbf{Fails for BSk22 protons: up to 33\,MeV.} Decide what to trust before using the spectrum in a rate.
   \end{alertblock}
 \end{frame}
 
