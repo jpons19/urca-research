@@ -1,35 +1,35 @@
 # urca-eos
 
-Abre [index.html](index.html) en un navegador para consultar el inventario, las curvas y los resultados de las pruebas. Las ecuaciones de las fichas usan MathML y se pueden consultar sin conexión.
+Open [index.html](index.html) in a browser to explore the EOS inventory, curves, and test results. The equations in the EOS profiles use MathML and can be viewed offline.
 
-El [documento de continuidad del proyecto](urca-eos-handoff.md) recoge los cálculos, las decisiones y las tareas abiertas para retomar el trabajo en otra sesión.
+The [project handoff document](urca-eos-handoff.md) records the calculations, decisions, and outstanding tasks needed to resume work in a subsequent session.
 
-## Redacción de notas y artículos científicos
+## Writing scientific notes and papers
 
-Cuando la tarea consista en escribir o revisar notas científicas, un artículo o un manuscrito, leer primero [WRITING_STYLE.md](WRITING_STYLE.md) y seguir sus pautas de estilo, organización, rigor y revisión, preservando la terminología y la notación del proyecto.
+Before writing or revising scientific notes, a paper, or a manuscript, read [WRITING_STYLE.md](WRITING_STYLE.md) and follow its guidelines on style, organization, rigor, and revision, while preserving the project's terminology and notation.
 
-## Charla de posgrado
+## Graduate lectures
 
-El material está pensado para dos sesiones. La primera explica cómo se construyen las EOS (potenciales realistas y fuerzas de tres cuerpos, EFT quiral, funcionales de Skyrme, lagrangianos RMF), qué se deriva y qué se ajusta, y qué necesita una tasa de reacción. La segunda trata la dispersión en el medio y el Urca modificado.
+The material is intended for two sessions. The first explains how equations of state are constructed (realistic potentials and three-body forces, chiral EFT, Skyrme functionals, RMF Lagrangians), which quantities are derived or fitted, and what inputs a reaction rate requires. The second discusses in-medium scattering and modified Urca.
 
-- `talk/urca-lecture1.tex` y `talk/urca-lecture2.tex`: transparencias Beamer, un archivo por lección (38 y 28 páginas, cada una con el apéndice). Comparten `talk/urca-preamble.tex` (preámbulo) y `talk/urca-appendix.tex` (apéndice y referencias).
-- `talk/lecture_notes.tex`: notas de clase en LaTeX que acompañan a las transparencias, con las derivaciones y la procedencia de cada modelo (35 páginas).
-- [graduate-talk.html](graduate-talk.html): notas HTML de las dos lecciones (en inglés). Siguen la estructura de las diapositivas: Lección 1 (Partes 0 y I) y Lección 2 (Partes II y III), con apéndices.
+- `talk/urca-lecture1.tex` and `talk/urca-lecture2.tex`: Beamer slides, one file per lecture (38 and 28 pages, each with an appendix). They share `talk/urca-preamble.tex` (preamble) and `talk/urca-appendix.tex` (appendix and references).
+- `talk/lecture_notes.tex`: accompanying LaTeX lecture notes, including derivations and the origin of each model (35 pages).
+- [graduate-talk.html](graduate-talk.html): HTML notes for both lectures (in English), following the slide structure: Lecture 1 (Parts 0 and I) and Lecture 2 (Parts II and III), with appendices.
 
-`python3 talk/make_figures.py` regenera `talk/figures/` a partir de los CSV versionados y escribe `talk/saturation-pgf.tex` (figura pgfplots de E/A). Para compilar en Overleaf (pdfLaTeX), subir los `.tex` de `talk/` y la carpeta `figures/`. Para compilar cada pieza, elegir como documento principal `urca-lecture1.tex`, `urca-lecture2.tex` o `lecture_notes.tex`.
+`python3 talk/make_figures.py` regenerates `talk/figures/` from the version-controlled CSVs and writes `talk/saturation-pgf.tex` (pgfplots figure of E/A). To compile in Overleaf (pdfLaTeX), upload the `.tex` files from `talk/` and the `figures/` directory. Select `urca-lecture1.tex`, `urca-lecture2.tex`, or `lecture_notes.tex` as the main document when compiling each part.
 
-## Reproducción
+## Reproduction
 
-Los CSV dentro de `eos/data/` son las trayectorias versionadas. Las fichas de cada EOS identifican los archivos de CompOSE y el procedimiento de extracción. Los ZIP originales se pueden guardar en `external_eos/`.
+The CSV files in `eos/data/` are the version-controlled trajectories. Each EOS profile identifies the CompOSE files and extraction procedure. Original ZIP archives may be stored in `external_eos/`.
 
-Desde la raíz, con NumPy, SciPy y Matplotlib:
+From the repository root, with NumPy, SciPy, and Matplotlib installed:
 
 ```sh
 python3 tools/plot_trajectories.py
 python3 emisividades/compare_fm79.py
 ```
 
-Las pruebas microscópicas reusan las trazas y parámetros de `urca-dd2-research` (revisión `282ccf1`):
+The microscopic tests reuse the traces and parameters from `urca-dd2-research` (revision `282ccf1`):
 
 ```sh
 python3 emisividades/pruebas_interaccion.py ../urca-dd2-research
@@ -38,21 +38,13 @@ python3 emisividades/reevaluar_beta.py ../urca-dd2-research
 python3 emisividades/resumen_estudio.py ../urca-dd2-research
 ```
 
-## Sincronización con Overleaf
+## Overleaf synchronization
 
-La copia local configurada de `urca-eos` puede publicar en el proyecto de
-Overleaf existente mediante Git. La fuente es la rama `main` de GitHub.
-El comando comprueba los tres archivos LaTeX y los seis PDF que usa el
-proyecto, y se detiene si una edición en Overleaf sería sobrescrita.
+A configured local checkout of `urca-eos` can publish to the existing Overleaf project through Git. GitHub's `main` branch is the source. The command checks the three LaTeX files and six PDFs used by the project and stops if publishing would overwrite edits made in Overleaf.
 
 ```sh
-python3 tools/sync_overleaf.py          # previsualización
-python3 tools/sync_overleaf.py --apply  # publicación
+python3 tools/sync_overleaf.py          # preview
+python3 tools/sync_overleaf.py --apply  # publish
 ```
 
-La URL Git del proyecto y la última revisión verificada de Overleaf se
-guardan en la configuración local (`overleaf.remote` y `overleaf.baseline`).
-La autenticación usa el gestor de credenciales de Git. Al configurar otra
-copia local, verifica el contenido de Overleaf antes de fijar la revisión de
-referencia. Las ediciones de Overleaf se revisan e incorporan a GitHub antes
-de reanudar la publicación si hay diferencias en un archivo compartido.
+The project's Git URL and the last verified Overleaf revision are stored in the local configuration (`overleaf.remote` and `overleaf.baseline`). Authentication uses the Git credential manager. When configuring a different local checkout, verify the Overleaf contents before setting the baseline revision. Review and merge any changes made in Overleaf back into GitHub before resuming publication if shared files differ.
