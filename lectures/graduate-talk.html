@@ -21,16 +21,18 @@
 </head>
 <body>
   <main>
-    <nav><a href="index.html">Urca EOS index</a> · <a href="talk/urca-lecture1.tex">Beamer: Lecture 1</a> · <a href="talk/urca-lecture2.tex">Beamer: Lecture 2</a> · <a href="talk/lecture_notes.tex">lecture notes (LaTeX)</a> · <a href="talk/make_figures.py">figure script</a></nav>
+    <nav><a href="index.html">Urca EOS index</a> · <a href="talk/urca-lecture1.tex">Beamer: Part 1</a> · <a href="talk/urca-lecture2.tex">Beamer: Part 2</a> · <a href="talk/lecture_notes.tex">lecture notes (LaTeX)</a> · <a href="talk/make_figures.py">figure script</a></nav>
     <h1>From nuclear interactions to Urca rates</h1>
-    <p>Companion notes to two lectures · Lecture 1: interactions, EOS and spectrum · Lecture 2: in-medium scattering and Urca</p>
-    <p>Assumed background: a degenerate Fermi gas and first-order perturbation theory (Fermi's golden rule). Units ℏ = c = 1. Lecture 1 first explains how nuclear EOS models are built (Part 0), then asks what a reaction rate needs from them (Part I). Lecture 2 treats in-medium scattering and self-consistency (Part II) and the virtual nucleon in modified Urca (Part III). Two routes run in parallel throughout: nuclear potential/Skyrme (SLy4, BSk22, LS220) and relativistic mean field, RMF (BCP, SFHo, DD2). The sections follow the Beamer slides in <code>talk/urca-lecture1.tex</code> and <code>talk/urca-lecture2.tex</code>; derivations are in <code>talk/lecture_notes.tex</code>. Statements are labelled where needed as <span class="status">[established]</span>, <span class="status">[interpretation]</span> or <span class="status">[pending check]</span>.</p>
+    <p>Companion notes to two lectures · Part 1: interactions, EOS and spectrum · Part 2: in-medium scattering and Urca</p>
+    <p>Assumed background: a degenerate Fermi gas and first-order perturbation theory (Fermi's golden rule). Units ℏ = c = 1. Part 1 first explains how nuclear EOS models are built (Part Ia), then asks what a reaction rate needs from them (Part Ib). Part 2 treats in-medium scattering and self-consistency (Part IIa) and the virtual nucleon in modified Urca (Part IIb). Two routes run in parallel throughout: nuclear potential/Skyrme (SLy4, BSk22, LS220) and relativistic mean field, RMF (BCP, SFHo, DD2). The sections follow the Beamer slides in <code>talk/urca-lecture1.tex</code> and <code>talk/urca-lecture2.tex</code>; derivations are in <code>talk/lecture_notes.tex</code>. Statements are labelled where needed as <span class="status">[established]</span>, <span class="status">[interpretation]</span> or <span class="status">[pending check]</span>.</p>
     <div class="box"><strong>Question to keep in mind.</strong> Given a CompOSE table, which ingredients of a neutrino emissivity are <em>determined</em>, which must be <em>chosen</em>, and which must be <em>calculated</em>?</div>
 
-    <p class="toc-head"><a href="#lecture1">Lecture 1: from nuclear interactions to the EOS and the single-particle spectrum</a></p>
+    <p class="toc-head"><a href="#lecture1">Part 1: from nuclear interactions to the EOS and the single-particle spectrum</a></p>
     <ul class="toc">
-      <li><strong><a href="#part0">0. How nuclear EOS models are built</a></strong></li>
+      <li><strong><a href="#part0">Ia. How nuclear EOS models are built</a></strong></li>
       <li><a href="#p0-spectrum">The spectrum in three steps</a></li>
+      <li><a href="#p0-manybody">The many-body problem; what a<sub>nn</sub> is</a></li>
+      <li><a href="#p0-firstorder">Why first order in a bare V fails</a></li>
       <li><a href="#p0-routes">Two routes; “first principles”</a></li>
       <li><a href="#p0-av18">Argonne v<sub>18</sub> and 3N forces</a></li>
       <li><a href="#p0-chiral">Chiral EFT and many-body methods</a></li>
@@ -39,25 +41,25 @@
       <li><a href="#p0-t0">Worked example: the t₀ term</a></li>
       <li><a href="#p0-rmf">RMF: σ–ω, SFHo, BCP, DD2</a></li>
       <li><a href="#p0-glance">The six EOSs at a glance</a></li>
-      <li><strong><a href="#part1">I. Amplitude and spectrum</a></strong></li>
+      <li><strong><a href="#part1">Ib. Amplitude and spectrum</a></strong></li>
       <li><a href="#s1">What does an EOS supply?</a></li>
       <li><a href="#s2">First Born approximation</a></li>
       <li><a href="#s3">Contact interaction in 1D</a></li>
       <li><a href="#s4">Reference spectra: two routes</a></li>
       <li><a href="#s5">Mean field versus collision kernel</a></li>
       <li><a href="#s5b">Counting: what a spectrum table fixes</a></li>
-      <li><a href="#l1-summary">Lecture 1 in one page</a></li>
+      <li><a href="#l1-summary">Part 1 in one page</a></li>
     </ul>
-    <p class="toc-head"><a href="#lecture2">Lecture 2: in-medium scattering and Urca rates</a></p>
+    <p class="toc-head"><a href="#lecture2">Part 2: in-medium scattering and Urca rates</a></p>
     <ul class="toc">
-      <li><a href="#l2-recap">Recap of Lecture 1</a></li>
-      <li><strong><a href="#part2">II. In-medium scattering</a></strong></li>
+      <li><a href="#l2-recap">Recap of Part 1</a></li>
+      <li><strong><a href="#part2">IIa. In-medium scattering</a></strong></li>
       <li><a href="#s-born-bhf">From Born to a self-consistent EOS</a></li>
       <li><a href="#s6">Pauli projector and Bethe–Goldstone</a></li>
       <li><a href="#s7">The contact ladder</a></li>
       <li><a href="#s8">The BHF loop</a></li>
       <li><a href="#s9">Beyond the original fit</a></li>
-      <li><strong><a href="#part3">III. Neutron-star matter and Urca</a></strong></li>
+      <li><strong><a href="#part3">IIb. Neutron-star matter and Urca</a></strong></li>
       <li><a href="#s10">What a fitted EOS inherits</a></li>
       <li><a href="#s-golden">Golden rule</a></li>
       <li><a href="#s11">The virtual propagator in modified Urca</a></li>
@@ -71,20 +73,20 @@
       <li><a href="#app">Appendices A1–A5</a></li>
     </ul>
 
-    <p class="lecture" id="lecture1">Lecture 1 · From nuclear interactions to the EOS and the single-particle spectrum</p>
+    <p class="lecture" id="lecture1">Part 1 · From nuclear interactions to the EOS and the single-particle spectrum</p>
     <p>How nuclear EOS models are built, what is derived and what is fitted, and what a reaction rate needs from them.</p>
 
-    <h2 id="part0">0. How nuclear EOS models are built</h2>
+    <h2 id="part0">Ia. How nuclear EOS models are built</h2>
 
     <h3 id="p0-deliver">What a nuclear model must deliver</h3>
     <table>
       <thead><tr><th scope="col">Thermodynamics (the EOS table)</th><th scope="col">Microphysics (rates, transport)</th></tr></thead>
       <tbody><tr>
         <td>Energy density ℰ(n<sub>B</sub>, Y<sub>p</sub>, T), pressure, chemical potentials μ<sub>n</sub>, μ<sub>p</sub>. They give the stellar structure, the β-equilibrium composition and the direct-Urca threshold.</td>
-        <td>Single-particle spectra ε<sub>q</sub>(k) (energy versus momentum), in-medium NN scattering and response functions. They give neutrino emissivities, opacities and viscosities.</td>
+        <td>Single-particle spectra ε<sub>q</sub>(k) (energy versus momentum), in-medium NN scattering, response functions and weak currents. They give neutrino emissivities, opacities and viscosities.</td>
       </tr></tbody>
     </table>
-    <p>Ideally one model provides both columns consistently. Most EOS tables were built, and their parameters fitted, for the first column. These lectures ask how much of the second column they actually contain. To answer, we first need to know how each EOS was built: which interaction, which many-body method, and which data fixed the parameters.</p>
+    <p>Ideally one model provides both columns consistently. Most EOS tables were built, and their parameters fitted, for the first column. How much of the second column do they actually contain? To answer, we first need to know how each EOS was built: which interaction, which many-body method, and which data fixed the parameters.</p>
 
     <h3 id="p0-spectrum">The single-particle spectrum in three steps</h3>
     <ol>
@@ -93,10 +95,10 @@
 <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ε</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><msup><mi>k</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo>+</mo><mi>U</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>,</mo><mspace width="2em"/><mi>U</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><msup><mi>σ</mi><mo>′</mo></msup><msup><mi>τ</mi><mo>′</mo></msup></mrow></munder><msub><mo>∫</mo><mrow><msup><mi>k</mi><mo>′</mo></msup><mo>&lt;</mo><msub><mi>k</mi><mrow><mi>F</mi><msup><mi>τ</mi><mo>′</mo></msup></mrow></msub></mrow></msub><mfrac><mrow><msup><mi>d</mi><mn>3</mn></msup><mi>k</mi><mo>′</mo></mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>π</mi><mo>)</mo></mrow><mn>3</mn></msup></mfrac><msub><mrow><mo>⟨</mo><mi mathvariant="bold">k</mi><mi mathvariant="bold">k</mi><mo>′</mo><mo>|</mo><mi>V</mi><mo>|</mo><mi mathvariant="bold">k</mi><mi mathvariant="bold">k</mi><mo>′</mo><mo>⟩</mo></mrow><mi>A</mi></msub></math></div>
       Near k<sub>F</sub> the spectrum is linear, ε(k) ≃ ε(k<sub>F</sub>) + v<sub>F</sub>(k − k<sub>F</sub>) with v<sub>F</sub> = k<sub>F</sub>/m*, and differentiating ε(k) gives
 <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><msup><mi>m</mi><mo>*</mo></msup><mi>m</mi></mfrac><mo>=</mo><msup><mrow><mo>[</mo><mn>1</mn><mo>+</mo><mfrac><mi>m</mi><msub><mi>k</mi><mi>F</mi></msub></mfrac><mfrac><mrow><mi>d</mi><mi>U</mi></mrow><mrow><mi>d</mi><mi>k</mi></mrow></mfrac><msub><mo>|</mo><msub><mi>k</mi><mi>F</mi></msub></msub><mo>]</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></math></div>
-      <strong>The value of U shifts the curve; its slope dU/dk changes m*.</strong> A momentum-independent field leaves m* = m. Skyrme: U = U₀ + βk² exactly, so m/m* = 1 + 2mβ; in symmetric matter β = [3t₁ + t₂(5 + 4x₂)]n/16, which gives m*/m = 0.695 for SLy4 at 0.16 fm⁻³.</li>
+      <strong>The value of U shifts the curve; its slope dU/dk changes m*.</strong> A momentum-independent field leaves m* = m. Skyrme, at fixed n: U = U₀ + βk² exactly, so m/m* = 1 + 2mβ; in symmetric matter β = [3t₁ + t₂(5 + 4x₂)]n/16, which gives m*/m = 0.695 for SLy4 at 0.16 fm⁻³.</li>
       <li><strong>Brueckner–Hartree–Fock (BHF).</strong> Replace V by the in-medium amplitude G(ε<sub>k</sub> + ε<sub>k′</sub>), which sums repeated pair scattering with Pauli blocking. G depends on ε and U on G: iterate G → U → ε → G to convergence.</li>
     </ol>
-    <p>At fixed density k<sub>F</sub> is fixed; the field changes ε(k<sub>F</sub>) and the slope there. Density-dependent forces (Skyrme t₃n<sup>α</sup>) add a rearrangement term, so the field becomes U<sub>q</sub> = ∂ℰ/∂n<sub>q</sub> rather than the diagonal average alone (Part I).</p>
+    <p>At fixed density k<sub>F</sub> is fixed; the field changes ε(k<sub>F</sub>) and the slope there. Density-dependent forces (Skyrme t₃n<sup>α</sup>) add a rearrangement term, so the field becomes U<sub>q</sub> = ∂ℰ/∂n<sub>q</sub> rather than the diagonal average alone (Part Ib).</p>
 
     <h3 id="p0-manybody">The nuclear many-body problem</h3>
     <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msub><mi>V</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>&lt;</mo><mi>k</mi></mrow></munder><msub><mi>V</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow></msub><mo>+</mo><mo>⋯</mo></math></div>
@@ -105,16 +107,25 @@
     <table>
       <thead><tr><th scope="col">Ratio</th><th scope="col">Value at n₀</th><th scope="col">Meaning</th></tr></thead>
       <tbody>
-        <tr><td>k<sub>F</sub>r<sub>c</sub></td><td>≃ 0.7</td><td>The core is not small on the scale of the nucleon wavelength</td></tr>
-        <tr><td>n₀ (4π/3) r<sub>c</sub>³</td><td>≃ 0.08</td><td>The cores fill little volume: this is not a dense packing</td></tr>
+        <tr><td>k<sub>F</sub>r<sub>c</sub></td><td>≃ 0.7</td><td>The core is comparable to the nucleon wavelength</td></tr>
+        <tr><td>n₀ (4π/3) r<sub>c</sub>³</td><td>≃ 0.08</td><td>The cores fill a small volume fraction: not a dense packing</td></tr>
         <tr><td>k<sub>Fn</sub>|a<sub>nn</sub>|</td><td>≃ 30</td><td>Neutron matter is far from the dilute limit</td></tr>
       </tbody>
     </table>
     <p>An expansion in k<sub>F</sub>|a| needs k<sub>F</sub>|a<sub>nn</sub>| &lt; 1, that is n ≲ 5 × 10⁻⁶ fm⁻³ ≈ 3 × 10⁻⁵ n₀.</p>
-    <p><strong>Why first-order perturbation theory in a bare V fails.</strong> Two independent reasons, one from short and one from long distances:</p>
+    <div class="box"><strong>What is a<sub>nn</sub>?</strong> The nn (¹S₀) <em>scattering length</em>, a vacuum two-body number defined by the effective-range expansion k cot δ₀ = −1/a + ½r<sub>e</sub>k² + ⋯, with r<sub>e</sub> ≃ 2.7 fm.
+      <ul>
+        <li>Outside the force the zero-energy wave function is u(r) ∝ r − a. For a hard sphere a = r<sub>c</sub>; an attraction close to binding pushes the zero far out to r &lt; 0.</li>
+        <li>|a| much larger than the range signals a state near threshold. a &lt; 0: a <em>virtual</em> dineutron, about ħ²/(ma²) ≈ 0.12 MeV above threshold. a &gt; 0: a bound state (the deuteron, a<sub>t</sub> = 5.4 fm).</li>
+        <li>It is <em>not</em> a mean free path. σ ≃ 4πa²/(1 + k²a²) equals 4πa² ≈ 45 b only for k|a| ≪ 1. At k<sub>F</sub>|a| ≈ 30, σ → 4π/k² (the unitarity limit): a drops out and the interaction is as strong as quantum mechanics allows.</li>
+      </ul>
+    </div>
+
+    <h3 id="p0-firstorder">Why first-order perturbation theory in a bare V fails</h3>
+    <p>Two independent reasons, one from short and one from long distances:</p>
     <ol>
-      <li><strong>The hard core.</strong> For a hard sphere ⟨<b>k</b>′|V|<b>k</b>⟩ = ∞, yet the phase shift δ₀ = −kr<sub>c</sub> is finite: the wave function simply vanishes inside the core, which first order in V cannot see.</li>
-      <li><strong>Near-bound states.</strong> The deuteron and the nn virtual state are poles of T; a power series in V cannot produce a pole.</li>
+      <li><strong>The hard core.</strong> For a square core V₀θ(r<sub>c</sub> − r), with κ₀² = mV₀ and x = κ₀r<sub>c</sub>, a<sub>Born</sub> = κ₀²r<sub>c</sub>³/3 while the exact a = r<sub>c</sub>[1 − tanh x/x]. Born is the first term of the expansion of tanh x/x, and the series converges only for x &lt; π/2, i.e. V₀ ≲ 410 MeV at r<sub>c</sub> = 0.5 fm. For V₀ = 1 GeV, a<sub>Born</sub> = 1.0 fm against the exact 0.3 fm. As V₀ → ∞, a<sub>Born</sub> → ∞ while a → r<sub>c</sub> and δ₀ = −kr<sub>c</sub>: the wave function vanishes inside the core, and first order uses a plane wave that does not.</li>
+      <li><strong>Near-bound states.</strong> The deuteron and the nn virtual state are poles of T. At low energy f = −a/(1 + ika) = −a∑(−ika)<sup>n</sup>; each power is one more rescattering, so this is the Born series, and it converges only for k|a| &lt; 1. For nn that means k &lt; 0.053 fm⁻¹ (E &lt; 0.12 MeV); in matter k<sub>F</sub>|a<sub>nn</sub>| ≈ 25–30.</li>
     </ol>
     <details>
       <summary>Step-by-step derivation (lecture notes, Section 1.3)</summary>
@@ -126,13 +137,13 @@
       <p>which converges only for k|a| &lt; 1. For nn (¹S₀, a<sub>nn</sub> = −18.9 fm, a virtual state) that means k &lt; 0.053 fm⁻¹, a relative energy below 0.12 MeV. For np (³S₁, a<sub>t</sub> = 5.42 fm) the pole at k = i/a<sub>t</sub> is the deuteron (1.4 MeV in this zero-range estimate; 2.2 MeV measured). In matter k ∼ k<sub>F</sub> ≃ 1.3 fm⁻¹, so k|a<sub>nn</sub>| ≈ 25.</p>
       <p><strong>Aside: the unitary gas.</strong> For k<sub>F</sub>|a<sub>nn</sub>| ≫ 1 but k<sub>F</sub>r<sub>e</sub> ≲ 1 (r<sub>e</sub> ≃ 2.7 fm), roughly 10⁻⁵ ≲ n ≲ 2 × 10⁻³ fm⁻³ (the inner-crust neutron gas), neutron matter is close to the unitary Fermi gas, E = ξE<sub>FG</sub> with ξ ≃ 0.37 from cold atoms; QMC gives E/E<sub>FG</sub> ≈ 0.5–0.6 at k<sub>F</sub>|a| ∼ 10 because of the effective range (Gezerlis &amp; Carlson). <span class="status">[pending check: QMC values]</span></p>
     </details>
-    <p><strong>Remedies.</strong> Correlations (the G-matrix, which sums in-medium rescattering, Lecture 2; Jastrow factors ∏f(r<sub>ij</sub>) with f → 0 inside the core, as in the variational method of APR) or a softer interaction (low-momentum renormalization-group potentials, chiral EFT with low cutoffs, or an EDF whose fitted parameters absorb the correlations). The expectation value of a realistic bare potential in a Slater determinant does not bind nuclear matter.</p>
+    <p><strong>Remedies.</strong> Correlations (the G-matrix, which sums in-medium rescattering, Part 2; Jastrow factors ∏f(r<sub>ij</sub>) with f → 0 inside the core, as in the variational method of APR) or a softer interaction (low-momentum renormalization-group potentials, chiral EFT with low cutoffs, or an EDF whose fitted parameters absorb the correlations). The expectation value of a realistic bare potential in a Slater determinant does not bind nuclear matter.</p>
 
     <h3 id="p0-routes">Two routes, and what “first principles” means</h3>
     <table>
       <thead><tr><th scope="col"></th><th scope="col">Ab initio route</th><th scope="col">EDF / RMF route</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Starting point</th><td>NN (+3N) potential: AV18 + UIX, chiral EFT</td><td>Ansatz: energy functional or Lagrangian (Skyrme, RMF)</td></tr>
+        <tr><th scope="row">Starting point</th><td>NN (+3N) potential: AV18 + UIX, chiral EFT; inherits pion exchange and the symmetries of QCD</td><td>Ansatz: energy functional or Lagrangian (Skyrme, RMF); inherits only the symmetries</td></tr>
         <tr><th scope="row">Calibration</th><td>Mostly few-body data: NN scattering, ²H, ³H. UIX also uses the saturation density.</td><td>Many-body data: nuclei, saturation, sometimes neutron stars</td></tr>
         <tr><th scope="row">Many-body step</th><td>Solved separately: BHF, variational, QMC</td><td>Merged into the functional (HF or Hartree)</td></tr>
         <tr><th scope="row">Examples</th><td>APR, Li–Schulze BHF</td><td>SLy4, BSk22, LS220, SFHo, DD2, BCP</td></tr>
@@ -143,28 +154,33 @@
       <thead><tr><th scope="col">Level</th><th scope="col">Examples</th><th scope="col">How it is fixed</th></tr></thead>
       <tbody>
         <tr><th scope="row">Derived from symmetry and measured couplings</th><td>One-pion-exchange tail; chiral two-pion exchange</td><td>m<sub>π</sub>, f<sub>πNN</sub>; πN scattering</td></tr>
-        <tr><th scope="row">Fitted to few-body data</th><td>Short-range part of AV18; chiral contact terms; 3N strengths</td><td>NN phase shifts, deuteron, ³H, ⁴He</td></tr>
+        <tr><th scope="row">Fitted to few-body data</th><td>Short-range part of AV18; chiral contact terms; 3N strengths (sometimes also the saturation density n₀)</td><td>NN phase shifts, deuteron, ³H, ⁴He</td></tr>
         <tr><th scope="row">Fitted to many-body data</th><td>Skyrme t<sub>i</sub>, x<sub>i</sub>; RMF couplings; LS220 bulk constants</td><td>Nuclear masses, radii, saturation point, (neutron stars)</td></tr>
       </tbody>
     </table>
-    <p>Two different distinctions are easy to blur: <em>what fixes the parameters</em> (symmetry and measured couplings, few-body data, or many-body data) and <em>how the many-body problem is solved</em>. In the ab initio route one chooses the interaction, calibrates it mostly on few-body data, then solves with a controlled many-body method. In the EDF route one fit to many-body data sets the interaction and absorbs the errors of the method (HF, Hartree) at the same time.</p>
-    <div class="box"><strong>Why this matters for rates.</strong> An EDF's parameters are tuned for its own method (HF, Hartree). Using its force in a different calculation (a Born collision kernel, a ladder, BHF) changes the method without refitting, so the result no longer reproduces the data the functional was fitted to. A functional fitted to bulk observables constrains the energies and densities used in the fit; off-diagonal scattering matrix elements need separate input. Lecture 2 returns to this.</div>
+    <p><strong>“First principles” (ab initio) means the first two rows</strong>: nothing is fitted to the many-body system being predicted. It does <em>not</em> mean “from QCD”: no realistic EOS is computed from lattice QCD yet.</p>
+    <p>Two different distinctions are easy to blur: <em>what fixes the parameters</em> (symmetry and measured couplings, few-body data, or many-body data) and <em>how the many-body problem is solved</em>. In the ab initio route one chooses the interaction, calibrates it mostly on few-body data, then solves with a many-body method, systematic at least in principle (BHF, for instance, truncates the hole-line expansion). In the EDF route one fit to many-body data sets the interaction and absorbs the errors of the method (HF, Hartree) at the same time.</p>
+    <div class="box"><strong>Why this matters for rates.</strong> An EDF's parameters are tuned for its own method (HF, Hartree). Using its force in a different calculation (a Born collision kernel, a ladder, BHF) changes the method without refitting, so the result no longer reproduces the data the functional was fitted to. A functional fitted to bulk observables constrains the energies and densities used in the fit; off-diagonal scattering matrix elements need separate input. Part 2 returns to this.</div>
 
     <h3 id="p0-av18">A realistic NN potential: Argonne v<sub>18</sub></h3>
-    <p>V<sub>ij</sub> = V<sub>ij</sub><sup>EM</sup> + Σ<sub>p=1…18</sub> V<sub>p</sub>(r<sub>ij</sub>) O<sup>p</sup><sub>ij</sub>. The operators are central, <b>σ</b><sub>i</sub>·<b>σ</b><sub>j</sub>, tensor S<sub>ij</sub>, <b>L</b>·<b>S</b>, L², …, each multiplied by 1 or <b>τ</b><sub>i</sub>·<b>τ</b><sub>j</sub>, plus four charge-dependent terms (Appendix A5). The long range is one-pion exchange (derived). The short and intermediate ranges are radial shapes with fitted strengths (phenomenological).</p>
+    <p>V<sub>ij</sub> = V<sub>ij</sub><sup>EM</sup> + Σ<sub>p=1…18</sub> V<sub>p</sub>(r<sub>ij</sub>) O<sup>p</sup><sub>ij</sub>. The operators are central, <b>σ</b><sub>i</sub>·<b>σ</b><sub>j</sub>, tensor S<sub>ij</sub>, <b>L</b>·<b>S</b>, L², …, each multiplied by 1 or <b>τ</b><sub>i</sub>·<b>τ</b><sub>j</sub>, plus four charge-dependent terms (Appendix A5). The long range is one-pion exchange (derived). The short and intermediate ranges are radial shapes with strengths fitted to few-body data.</p>
     <p><strong>How it was fixed.</strong> 40 adjustable parameters, fitted to 4301 pp and np scattering data between 0 and 350 MeV (χ²/datum = 1.09), the nn scattering lengths and the deuteron binding energy (Wiringa, Stoks &amp; Schiavilla 1995).</p>
     <p><strong>What scattering data constrain.</strong> Write the amplitude as T(<b>k</b>′, <b>k</b>; E) with reduced mass μ = m/2. It is <em>on shell</em> when k′ = k = √(2μE): that is all the phase shifts fix. It is <em>half off shell</em> when E = k²/2μ is set by the incoming pair while k′ is free. From the Lippmann–Schwinger equation, T(<b>k</b>′, <b>k</b>; E) = (E − k′²/2μ)⟨<b>k</b>′|ψ<sup>+</sup><sub><b>k</b></sub>⟩ for k′ ≠ k: the half-off-shell amplitude is the Fourier transform of the scattering wave function, short-distance part included.</p>
     <div class="box warn">A unitary transformation V → UVU<sup>†</sup> with U → 1 at large distances keeps the S-matrix, hence the on-shell T, but reshapes the short-distance wave function and changes T off shell. AV18, CD-Bonn and Nijmegen agree on shell, yet the deuteron D-state probability is 5.76% (AV18) against 4.85% (CD-Bonn): P<sub>D</sub> is not an observable. Consistent transformations also change induced many-body forces and current operators, so differences from varying only the potential measure the sensitivity of the approximation, not a physical uncertainty.<br>
     <strong>Modified Urca:</strong> the virtual nucleon is off shell by about the lepton energy μ<sub>ℓ</sub> ∼ 100 MeV, so the rate samples the half-off-shell T. U also transforms the weak current: only potential and current together are invariant. Contrast soft-neutrino-pair bremsstrahlung, where the soft-radiation theorem ties the leading rate to on-shell data (Hanhart, Phillips &amp; Reddy 2001). <span class="status">[interpretation]</span></div>
 
     <h3 id="p0-3n">Why three-nucleon forces?</h3>
-    <p>With two-body forces only, light nuclei are underbound and nuclear matter saturates at the wrong density. The physical origin is a nucleon excited to a Δ by one pion and de-excited by another (Fujita–Miyazawa), plus short-range effects. Urbana IX has the form V<sup>UIX</sup><sub>ijk</sub> = A<sub>2π</sub>V<sup>2π</sup><sub>ijk</sub> + U₀V<sup>R</sup><sub>ijk</sub>.</p>
-    <p><strong>Two parameters, two data.</strong> A<sub>2π</sub> = −0.0293 MeV from the ³H binding energy; U₀ = 0.0048 MeV from the saturation density of nuclear matter with AV18 (Pudliner et al. 1995, 1997). APR (1998) use A18 + boost δV(<b>P</b>) + UIX*, refitted to ³H, ⁴He and the saturation density with δV included: V<sup>R</sup> is scaled by 0.63. Even this “ab initio” Hamiltonian uses one bulk datum: n₀ fixes U₀.</p>
+    <p>With two-body forces only, light nuclei are underbound and nuclear matter saturates too dense and too bound (the Coester line). Urbana IX has the form V<sup>UIX</sup><sub>ijk</sub> = A<sub>2π</sub>V<sup>2π</sup><sub>ijk</sub> + U₀V<sup>R</sup><sub>ijk</sub>:</p>
+    <ul>
+      <li>V<sup>2π</sup>: a nucleon excited to a Δ by one pion and de-excited by another (Fujita–Miyazawa); attractive.</li>
+      <li>V<sup>R</sup>: a phenomenological short-range repulsion, which moves saturation back to lower density.</li>
+    </ul>
+    <p><strong>Two parameters, two data.</strong> A<sub>2π</sub> = −0.0293 MeV from the ³H binding energy; U₀ = 0.0048 MeV from the saturation density of nuclear matter with AV18 (Pudliner et al. 1995, 1997). APR (1998) use AV18 + the relativistic boost correction δv(<b>P</b>) for a pair with total momentum <b>P</b> + UIX*, refitted to ³H, ⁴He and the saturation density with δv included: V<sup>R</sup> is scaled by 0.63. Even this “ab initio” Hamiltonian uses one bulk datum: n₀ fixes U₀.</p>
 
     <h3 id="p0-chiral">Chiral effective field theory</h3>
     <p>Chiral EFT organizes nuclear forces as an expansion in Q = max(m<sub>π</sub>, p)/Λ<sub>b</sub>, with p a typical momentum and Λ<sub>b</sub> the breakdown scale (Epelbaum, Hammer &amp; Meißner 2009). Pion exchange follows from chiral symmetry, with couplings fixed in the πN sector; short-range contact terms enter with low-energy constants (LECs) fitted to NN scattering.</p>
     <table>
-      <thead><tr><th scope="col">Order</th><th scope="col">Q<sup>ν</sup></th><th scope="col">NN</th><th scope="col">3N and 4N</th></tr></thead>
+      <thead><tr><th scope="col">Order</th><th scope="col">Q<sup>ν</sup></th><th scope="col">NN (contacts new at each order; 24 by N³LO)</th><th scope="col">3N and 4N</th></tr></thead>
       <tbody>
         <tr><td>LO</td><td>Q⁰</td><td>One-pion exchange + 2 contacts</td><td>—</td></tr>
         <tr><td>NLO</td><td>Q²</td><td>Two-pion exchange + 7 contacts</td><td>—</td></tr>
@@ -173,22 +189,20 @@
       </tbody>
     </table>
     <p>Without explicit Δ; the Q¹ term vanishes by parity and time reversal, so NLO is Q². c<sub>D</sub> and c<sub>E</sub> can be fixed, for example, to A = 3 binding energies and triton β decay (Gazit et al. 2009).</p>
-    <p><strong>How good is the expansion?</strong> Estimates give Λ<sub>b</sub> ≈ 500–600 MeV (Epelbaum, Krebs &amp; Meißner 2015). In neutron matter at n₀, k<sub>Fn</sub> ≈ 330 MeV, so Q ≈ k<sub>F</sub>/Λ<sub>b</sub> ≈ 0.5–0.6, growing as n<sup>1/3</sup>. The truncation error at order ν is estimated as ΔX ≈ X<sub>ref</sub> max(Q<sup>ν+1</sup>, Q|X<sup>(ν)</sup> − X<sup>(ν−1)</sup>|/X<sub>ref</sub>, …), with Bayesian versions now standard. After N³LO this is a few percent at n₀ and grows quickly beyond, so matter results are typically trusted up to about 1–2 n₀. <span class="status">[representative values; pending check]</span></p>
-    <p><strong>Soft interactions.</strong> With cutoffs Λ ≈ 400–500 MeV, many-body perturbation theory around HF converges for neutron matter and, with care, for symmetric matter: the short-range physics moves from the wave function into the LECs and the 3N force.</p>
+    <p><strong>How good is the expansion?</strong> Estimates give Λ<sub>b</sub> ≈ 500–600 MeV (Epelbaum, Krebs &amp; Meißner 2015). In neutron matter at n₀, k<sub>Fn</sub> ≈ 330 MeV, so Q ≈ k<sub>F</sub>/Λ<sub>b</sub> ≈ 0.55–0.65, growing as n<sup>1/3</sup>. The truncation error at order ν is estimated as ΔX ≈ X<sub>ref</sub> max(Q<sup>ν+1</sup>, Q|X<sup>(ν)</sup> − X<sup>(ν−1)</sup>|/X<sub>ref</sub>, …), where X<sub>ref</sub> is the observable's typical size; Bayesian versions are now standard. After N³LO this is a few percent at n₀ and grows quickly beyond, so matter results are typically trusted up to about 1–2 n₀. <span class="status">[representative values; pending check]</span></p>
+    <p><strong>Soft interactions.</strong> With regulator cutoffs Λ ≈ 400–500 MeV (a different scale from the breakdown scale Λ<sub>b</sub>), many-body perturbation theory around HF becomes usable for neutron matter and, with care, for symmetric matter: the short-range physics moves from the wave function into the LECs and the 3N force.</p>
     <div class="box"><strong>Why it is here.</strong> None of our six EOSs uses it, but it provides (1) a <strong>neutron-matter band</strong> with quantified uncertainties that EDF and RMF fits are tested against (Hebeler et al. 2013; Drischler et al.), and (2) <strong>consistent weak currents</strong>: the same LECs appear in the force and in the two-body axial current; c<sub>D</sub> enters both the 3N force and the leading two-body current, which is why triton β decay can fix it. Since only potential and current together are invariant, chiral EFT is where both come from one theory.</div>
 
     <h3 id="p0-methods">From a Hamiltonian to E/A: many-body methods</h3>
     <ul>
-      <li><strong>Brueckner–Hartree–Fock</strong> resums ladders into G (Lecture 2). Li–Schulze use AV18 with a microscopic 3N force; their AV18 neutron-matter curve (“LS2”) constrains BSk22.</li>
-      <li><strong>Variational</strong> (FHNC): a correlated trial wave function. APR.</li>
+      <li><strong>Brueckner–Hartree–Fock</strong> resums ladders into G (Part 2). Li–Schulze use AV18 with a microscopic 3N force; their neutron-matter curve (LS2: AV18 + 3N) constrains BSk22.</li>
+      <li><strong>Variational</strong> (FHNC): a correlated trial wave function Ψ = ∏<sub>i&lt;j</sub> f(r<sub>ij</sub>) Φ (Jastrow, as in the remedies above). APR.</li>
       <li><strong>Quantum Monte Carlo</strong>, <strong>coupled cluster</strong> and <strong>many-body perturbation theory</strong> with soft chiral interactions.</li>
     </ul>
-    <p>The output is E/A(n<sub>B</sub>, δ), with δ = (n<sub>n</sub> − n<sub>p</sub>)/n<sub>B</sub>.</p>
-    <figure><img src="talk/figures/saturation.png" alt="Energy per nucleon of uniform matter for SLy4 and the linear sigma-omega model">
-      <figcaption>Energy per nucleon computed here from published parameters: SLy4 in symmetric and pure neutron matter, and the linear σ–ω model with C<sub>s</sub>² = 357.4 and C<sub>v</sub>² = 273.8, in symmetric matter. The shaded box marks the empirical saturation region.</figcaption></figure>
+    <p>The output is E/A(n<sub>B</sub>, δ), with δ = (n<sub>n</sub> − n<sub>p</sub>)/n<sub>B</sub>. Near saturation it is summarized by a few numbers:</p>
+    <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>E</mi><mi>A</mi></mfrac><mo>(</mo><mi>n</mi><mo>,</mo><mi>δ</mi><mo>)</mo><mo>≃</mo><msub><mi>E</mi><mn>0</mn></msub><mo>+</mo><mfrac><mi>K</mi><mn>2</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>δ</mi><mn>2</mn></msup><mrow><mo>(</mo><mi>J</mi><mo>+</mo><mi>L</mi><mi>x</mi><mo>+</mo><mfrac><msub><mi>K</mi><mtext>sym</mtext></msub><mn>2</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>,</mo><mspace width="2em"/><mi>x</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo>−</mo><msub><mi>n</mi><mn>0</mn></msub></mrow><mrow><mn>3</mn><msub><mi>n</mi><mn>0</mn></msub></mrow></mfrac></math></div>
 
     <h3 id="p0-saturation">Characterizing an EOS near saturation</h3>
-    <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>E</mi><mi>A</mi></mfrac><mo>(</mo><mi>n</mi><mo>,</mo><mi>δ</mi><mo>)</mo><mo>≃</mo><msub><mi>E</mi><mn>0</mn></msub><mo>+</mo><mfrac><mi>K</mi><mn>2</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>δ</mi><mn>2</mn></msup><mrow><mo>(</mo><mi>J</mi><mo>+</mo><mi>L</mi><mi>x</mi><mo>+</mo><mfrac><msub><mi>K</mi><mtext>sym</mtext></msub><mn>2</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>,</mo><mspace width="2em"/><mi>x</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo>−</mo><msub><mi>n</mi><mn>0</mn></msub></mrow><mrow><mn>3</mn><msub><mi>n</mi><mn>0</mn></msub></mrow></mfrac></math></div>
     <table>
       <thead><tr><th scope="col">Model</th><th scope="col">Family</th><th scope="col">n₀ (fm⁻³)</th><th scope="col">E₀ (MeV)</th><th scope="col">K (MeV)</th><th scope="col">J (MeV)</th><th scope="col">L (MeV)</th><th scope="col">K<sub>sym</sub> (MeV)</th><th scope="col">m<sub>L</sub>/m</th><th scope="col">m<sub>D</sub>/m</th></tr></thead>
       <tbody>
@@ -200,31 +214,35 @@
         <tr><td>BCP</td><td>Nonlinear RMF</td><td>0.150</td><td>−16.0</td><td>240</td><td>32</td><td>60</td><td>—</td><td>0.71</td><td>0.65</td></tr>
       </tbody>
     </table>
+    <figure><img src="talk/figures/saturation.png" alt="Energy per nucleon of uniform matter for SLy4 and the linear sigma-omega model">
+      <figcaption>Energy per nucleon computed here from published parameters: SLy4 in symmetric and pure neutron matter, and the linear σ–ω model with C<sub>s</sub>² = 357.4 and C<sub>v</sub>² = 273.8 (C² = g²m²/m<sub>meson</sub>²), in symmetric matter. The σ–ω model gets the saturation point right but is far too stiff, K ≈ 550 MeV. The shaded box marks the empirical saturation region.</figcaption></figure>
     <p>Sources: CompOSE data sheets (SLy4, BSk22, BCP; K<sub>sym</sub> for SLy4 and DD2); Steiner, Hempel &amp; Fischer 2013 (LS220, SFHo); Typel et al. 2010 (DD2; CompOSE lists J = 32.67 and L = 55.04 MeV); Barman et al. 2025 (BCP m<sub>D</sub>); Schneider et al. 2017 (SLy4 m<sub>L</sub>). —: K<sub>sym</sub> not published; m<sub>D</sub> not defined. RMF m<sub>L</sub> = √(k<sub>F</sub>² + m<sub>D</sub>²) at n₀ (DD2: 0.626, against Typel's 0.6255). For LS220, J = 28.6 MeV is the second δ-derivative (Lattimer and Swesty quote 29.3 MeV); its K<sub>sym</sub> is computed here. Published J and L for one model can differ by 1–3 MeV between sources. K<sub>sym</sub> matters because the symmetry energy above n₀ sets the proton fraction and the direct-Urca threshold; it is also the least constrained number in the table.</p>
     <p><strong>Checks.</strong> SLy4 from its parameters: n₀ = 0.1595 fm⁻³, E₀ = −15.97, K = 229.9, J = 32.00, L = 45.96 and K<sub>sym</sub> = −118.8 MeV (CompOSE −119.7), with m<sub>L</sub>/m = 0.695. LS220 in closed form: 4b n<sub>n</sub>n<sub>p</sub> = b n²(1 − δ²) is linear in n, so it adds to J and L but not to K<sub>sym</sub>; the bare-mass kinetic part J<sub>kin</sub> = E<sub>F</sub>/3 ∝ n<sup>2/3</sup> gives L<sub>kin</sub> = 2J<sub>kin</sub> and K<sub>sym</sub> = −2J<sub>kin</sub>. With E<sub>F</sub> = 36.0 MeV at 0.155 fm⁻³: J<sub>kin</sub> = 12.0, J<sub>pot</sub> = 16.6, L = 24.0 + 49.8 = 73.8 MeV (as published) and K<sub>sym</sub> = −24.0 MeV. <span class="status">[established]</span></p>
     <div class="box warn">Compare m<sub>L</sub> across all six; m<sub>D</sub> only within RMF. Once both are listed, SLy4, DD2 and BCP cluster at m<sub>L</sub>/m ≈ 0.63–0.71, while BSk22 and SFHo lie near 0.8.</div>
 
     <h3 id="p0-skyrme">Skyrme functionals: SLy4, BSk22 and LS220</h3>
-    <p>The Skyrme interaction is a zero-range pseudopotential with a low-momentum expansion (Appendix A1). Its HF expectation value in a Slater determinant is a local functional ℰ(n<sub>q</sub>, τ<sub>q</sub>, …). In symmetric matter</p>
+    <p>The Skyrme interaction is a zero-range pseudopotential with a low-momentum expansion (Appendix A1):</p>
+    <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi><mo>=</mo><mrow><mo>[</mo><msub><mi>t</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>P</mi><mi>σ</mi></msub><mo>)</mo><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>t</mi><mn>1</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>P</mi><mi>σ</mi></msub><mo>)</mo><mo>(</mo><msup><mi mathvariant="bold">k</mi><mrow><mo>′</mo><mn>2</mn></mrow></msup><mo>+</mo><msup><mi mathvariant="bold">k</mi><mn>2</mn></msup><mo>)</mo><mo>+</mo><msub><mi>t</mi><mn>2</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><msub><mi>P</mi><mi>σ</mi></msub><mo>)</mo><msup><mi mathvariant="bold">k</mi><mo>′</mo></msup><mo>·</mo><mi mathvariant="bold">k</mi><mo>+</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><msub><mi>t</mi><mn>3</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>x</mi><mn>3</mn></msub><msub><mi>P</mi><mi>σ</mi></msub><mo>)</mo><msup><mi>n</mi><mi>α</mi></msup><mo>]</mo></mrow><mi>δ</mi><mo>(</mo><mi mathvariant="bold">r</mi><mo>)</mo><mo>+</mo><mo>…</mo></math></div>
+    <p>Here <b>k</b> = (∇₁ − ∇₂)/2i acts to the right, <b>k</b>′ is its adjoint acting to the left, and the dots stand for the spin–orbit term W₀. Its HF expectation value in a Slater determinant is a local functional ℰ(n<sub>q</sub>, τ<sub>q</sub>, …). In symmetric matter</p>
     <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>E</mi><mi>A</mi></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>5</mn></mfrac><mfrac><msubsup><mi>k</mi><mi>F</mi><mn>2</mn></msubsup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo>+</mo><mfrac><mn>3</mn><mn>8</mn></mfrac><msub><mi>t</mi><mn>0</mn></msub><mi>n</mi><mo>+</mo><mfrac><mn>1</mn><mn>16</mn></mfrac><msub><mi>t</mi><mn>3</mn></msub><msup><mi>n</mi><mrow><mi>α</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>+</mo><mfrac><mn>3</mn><mn>80</mn></mfrac><mo>[</mo><mn>3</mn><msub><mi>t</mi><mn>1</mn></msub><mo>+</mo><msub><mi>t</mi><mn>2</mn></msub><mo>(</mo><mn>5</mn><mo>+</mo><mn>4</mn><msub><mi>x</mi><mn>2</mn></msub><mo>)</mo><mo>]</mo><msubsup><mi>k</mi><mi>F</mi><mn>2</mn></msubsup><mi>n</mi></math></div>
-    <p>t₀ &lt; 0 gives attraction; the density-dependent t₃n<sup>α</sup> term gives the repulsion that, in the ab initio route, comes from 3N forces and correlations; t₁ and t₂ give the momentum dependence that appears as an effective mass, 1/2m*<sub>q</sub> = ∂ℰ/∂τ<sub>q</sub> = 1/2m + (An + Bn<sub>q</sub>)/8, so m/m* = 1 + mΘ<sub>s</sub>n/8 in symmetric matter with Θ<sub>s</sub> = 3t₁ + t₂(5 + 4x₂) (SLy4: m*/m = 0.695). The t₃n<sup>α</sup> term is not a two-body force (see the worked example below). The force is used in HF as an <em>effective</em> interaction: correlations are hidden in the fitted parameters. The pure-neutron-matter formula and the derivation are in <code>talk/lecture_notes.tex</code>.</p>
+    <p>t₀ &lt; 0 gives attraction; the density-dependent t₃n<sup>α</sup> term gives the repulsion that, in the ab initio route, comes from 3N forces and correlations; t₁ and t₂ give the momentum dependence that appears as an effective mass, 1/2m*<sub>q</sub> = ∂ℰ/∂τ<sub>q</sub> = 1/2m + (An + Bn<sub>q</sub>)/8, so m/m* = 1 + mΘ<sub>s</sub>n/8 in symmetric matter with Θ<sub>s</sub> = 3t₁ + t₂(5 + 4x₂) (SLy4: m*/m = 0.695). Only t₀, t₃, α and Θ<sub>s</sub> survive in symmetric matter: x₀, x₁ and x₃ need isospin asymmetry, and W₀ acts only in nuclei. The t₃n<sup>α</sup> term is not a two-body force (see the worked example below). The force is used in HF as an <em>effective</em> interaction: correlations are hidden in the fitted parameters. The pure-neutron-matter formula and the derivation are in <code>talk/lecture_notes.tex</code>.</p>
     <table>
       <thead><tr><th scope="col">Model</th><th scope="col">Form</th><th scope="col">How it was fixed</th></tr></thead>
       <tbody>
         <tr><th scope="row">SLy4</th><td>Standard Skyrme: nine coefficients (t₀…t₃, x₀…x₃, W₀) and the fixed exponent α = 1/6</td><td>Doubly magic nuclei and the Wiringa–Fiks–Fabrocini (UV14+UVII) neutron-matter EOS up to 1.5 fm⁻³ (Chabanat et al. 1998; Douchin &amp; Haensel 2001).</td></tr>
-        <tr><th scope="row">BSk22</th><td>Generalized Skyrme with extra terms t₄n<sup>β</sup>(k′² + k²) and t₅n<sup>γ</sup><b>k</b>′·<b>k</b></td><td>HFB fit to the 2353 measured masses with N, Z ≥ 8 (AME2012), rms ≃ 0.63 MeV, with Wigner and collective corrections. Constraints: J = 32 MeV and the Li–Schulze AV18 BHF neutron-matter EOS (LS2). Microscopic information enters as a constraint on the bulk curve.</td></tr>
-        <tr><th scope="row">LS220</th><td>Bulk form ℰ<sub>int</sub> = an² + 4b n<sub>n</sub>n<sub>p</sub> + c n<sup>1+δ</sup>, no momentum dependence, so m<sub>L</sub> = m</td><td>A few constants fixed by chosen saturation properties (n₀ = 0.155 fm⁻³, E₀ = −16 MeV, K = 220 MeV, symmetry energy). Nuclei enter through a compressible liquid-drop model, not through a fit to individual nuclei.</td></tr>
+        <tr><th scope="row">BSk22</th><td>Generalized Skyrme with extra terms t₄n<sup>β</sup>(k′² + k²) and t₅n<sup>γ</sup><b>k</b>′·<b>k</b></td><td>HFB fit to the 2353 measured masses with N, Z ≥ 8 (AME2012), rms ≃ 0.63 MeV, with Wigner and collective corrections. Constraints: J = 32 MeV and the Li–Schulze BHF neutron-matter EOS (LS2: AV18 + 3N). Microscopic information enters as a constraint on the bulk curve.</td></tr>
+        <tr><th scope="row">LS220</th><td>Bulk form ℰ<sub>int</sub> = an² + 4b n<sub>n</sub>n<sub>p</sub> + c n<sup>1+δ</sup> (δ here is an exponent, not the asymmetry), no momentum dependence, so m<sub>L</sub> = m</td><td>A few constants fixed by chosen saturation properties (n₀ = 0.155 fm⁻³, E₀ = −16 MeV, K = 220 MeV, symmetry energy). Nuclei enter through a compressible liquid-drop model, not through a fit to individual nuclei.</td></tr>
       </tbody>
     </table>
 
     <h3 id="p0-t0">Worked example: the t₀ term in Hartree–Fock</h3>
-    <p>Take V = t₀(1 + x₀P<sub>σ</sub>)δ(<b>r</b>). At contact P<sub>r</sub> → 1, so the antisymmetrizer reduces to 1 − P<sub>σ</sub>P<sub>τ</sub>, and with P<sub>σ</sub>² = 1</p>
+    <p>Take V = t₀(1 + x₀P<sub>σ</sub>)δ(<b>r</b>). A contact force acts only at r = 0, so only even-L pairs feel it and P<sub>r</sub> → 1; so the antisymmetrizer reduces to 1 − P<sub>σ</sub>P<sub>τ</sub>, and with P<sub>σ</sub>² = 1</p>
     <p style="text-align:center">(1 + x₀P<sub>σ</sub>)(1 − P<sub>σ</sub>P<sub>τ</sub>) = 1 + x₀P<sub>σ</sub> (direct) − P<sub>σ</sub>P<sub>τ</sub> − x₀P<sub>τ</sub> (exchange).</p>
-    <p>Between occupied plane waves (στ) and (σ′τ′) the diagonal value is 1 + x₀δ<sub>σσ′</sub> − δ<sub>σσ′</sub>δ<sub>ττ′</sub> − x₀δ<sub>ττ′</sub>. The energy density is half the sum over pairs; in unpolarized matter n<sub>στ</sub> = n<sub>τ</sub>/2, and the spin sums give</p>
+    <p>Between occupied plane waves (στ) and (σ′τ′) the diagonal value is 1 + x₀δ<sub>σσ′</sub> − δ<sub>σσ′</sub>δ<sub>ττ′</sub> − x₀δ<sub>ττ′</sub>. The energy density is half the sum over pairs; in unpolarized matter n<sub>στ</sub> = n<sub>τ</sub>/2, so each pair carries n<sub>τ</sub>n<sub>τ′</sub>/4, and the spin sums of 1 and δ<sub>σσ′</sub> give 4 and 2:</p>
     <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>ℰ</mi><mn>0</mn></msub><mo>=</mo><mfrac><msub><mi>t</mi><mn>0</mn></msub><mn>2</mn></mfrac><munder><mo>∑</mo><mrow><mi>τ</mi><msup><mi>τ</mi><mo>′</mo></msup></mrow></munder><msub><mi>n</mi><mi>τ</mi></msub><msub><mi>n</mi><msup><mi>τ</mi><mo>′</mo></msup></msub><mrow><mo>[</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>x</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo>−</mo><msub><mi>δ</mi><mrow><mi>τ</mi><msup><mi>τ</mi><mo>′</mo></msup></mrow></msub><mrow><mo>(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></mrow><mo>]</mo></mrow><mo>=</mo><mfrac><msub><mi>t</mi><mn>0</mn></msub><mn>4</mn></mfrac><mrow><mo>[</mo><mo>(</mo><mn>2</mn><mo>+</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><munder><mo>∑</mo><mi>τ</mi></munder><msubsup><mi>n</mi><mi>τ</mi><mn>2</mn></msubsup><mo>]</mo></mrow></math></div>
     <ul>
       <li>Symmetric matter (Σn<sub>τ</sub>² = n²/2): E/A = (3/8)t₀n, and <strong>x₀ drops out</strong>.</li>
-      <li>Pure neutron matter (Σn<sub>τ</sub>² = n²): E/A = (1/4)t₀(1 − x₀)n. Identical neutrons in the same spin state cannot feel a contact force, so only the spin singlet acts, as in the 1D board question of Part I. Thus x₀ is fixed by neutron-rich matter.</li>
+      <li>Pure neutron matter (Σn<sub>τ</sub>² = n²): E/A = (1/4)t₀(1 − x₀)n. Identical neutrons in the same spin state cannot feel a contact force, so only the spin singlet acts (we return to this in the 1D contact model of Part Ib). Thus x₀ is fixed by neutron-rich matter.</li>
     </ul>
     <div class="box warn"><strong>t₃n<sup>α</sup> is not a two-body force.</strong> The same algebra with n<sup>α</sup> attached gives ℰ₃ = (t₃/24)n<sup>α</sup>[(2 + x₃)n² − (1 + 2x₃)Σn<sub>j</sub>²], but the “interaction” between two nucleons now depends on all the others. Differentiating with respect to n<sub>q</sub> adds a rearrangement term from ∂n<sup>α</sup>/∂n<sub>q</sub> (in symmetric matter U<sup>R</sup> = αt₃n<sup>α+1</sup>/16), which is why the field is U<sub>q</sub> = ∂ℰ/∂n<sub>q</sub>. For α = x₃ = 1 the term is the HF energy of a zero-range 3N force; for SLy4's α = 1/6 there is no underlying Hamiltonian, so a ladder sum or BHF with SLy4 needs extra choices.</div>
 
@@ -233,7 +251,7 @@
     <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℒ</mi><mo>=</mo><mover><mi>ψ</mi><mo>¯</mo></mover><mo>[</mo><msub><mi>γ</mi><mi>μ</mi></msub><mo>(</mo><mi>i</mi><msup><mo>∂</mo><mi>μ</mi></msup><mo>−</mo><msub><mi>g</mi><mi>ω</mi></msub><msup><mi>ω</mi><mi>μ</mi></msup><mo>)</mo><mo>−</mo><mo>(</mo><mi>m</mi><mo>−</mo><msub><mi>g</mi><mi>σ</mi></msub><mi>σ</mi><mo>)</mo><mo>]</mo><mi>ψ</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mo>∂</mo><mi>μ</mi></msub><mi>σ</mi><msup><mo>∂</mo><mi>μ</mi></msup><mi>σ</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mi>m</mi><mi>σ</mi><mn>2</mn></msubsup><msup><mi>σ</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msub><mi>ω</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><msup><mi>ω</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mi>m</mi><mi>ω</mi><mn>2</mn></msubsup><msub><mi>ω</mi><mi>μ</mi></msub><msup><mi>ω</mi><mi>μ</mi></msup></math></div>
     <p>In the mean field the mesons are replaced by uniform classical values σ̄ and ω̄₀, so m<sub>D</sub> = m − g<sub>σ</sub>σ̄ and Σ⁰ = g<sub>ω</sub>ω̄₀ = g<sub>ω</sub>²n<sub>B</sub>/m<sub>ω</sub>². The energy density is</p>
     <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℰ</mi><mo>=</mo><mfrac><mrow><msubsup><mi>g</mi><mi>ω</mi><mn>2</mn></msubsup><msubsup><mi>n</mi><mi>B</mi><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><msubsup><mi>m</mi><mi>ω</mi><mn>2</mn></msubsup></mrow></mfrac><mo>+</mo><mfrac><mrow><msubsup><mi>m</mi><mi>σ</mi><mn>2</mn></msubsup><msup><mover><mi>σ</mi><mo>¯</mo></mover><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>+</mo><mfrac><mi>γ</mi><mrow><mn>2</mn><msup><mi>π</mi><mn>2</mn></msup></mrow></mfrac><msubsup><mo>∫</mo><mn>0</mn><msub><mi>k</mi><mi>F</mi></msub></msubsup><mi>d</mi><mi>k</mi><mspace width=".2em"/><msup><mi>k</mi><mn>2</mn></msup><msqrt><mrow><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><msubsup><mi>m</mi><mi>D</mi><mn>2</mn></msubsup></mrow></msqrt></math></div>
-    <p>The scalar attraction is sourced by n<sub>s</sub>, which grows more slowly than n<sub>B</sub>, while the vector repulsion grows as n<sub>B</sub>²: saturation is a relativistic effect. Only C<sub>s</sub>² = g<sub>σ</sub>²m²/m<sub>σ</sub>² and C<sub>v</sub>² = g<sub>ω</sub>²m²/m<sub>ω</sub>² enter, so two parameters are fixed by (n₀, E₀). With C<sub>s</sub>² = 357.4 and C<sub>v</sub>² = 273.8 we find saturation at k<sub>F</sub> = 1.30 fm⁻¹ (n<sub>B</sub> = 0.148 fm⁻³), E/A − m = −15.8 MeV, m<sub>D</sub>/m ≃ 0.54 and K ≃ 546 MeV. K and m<sub>D</sub> are predictions, and K is far too large. <span class="status">[established: recomputed here]</span></p>
+    <p>Here γ = 4 is the spin–isospin degeneracy of symmetric matter. The scalar attraction is sourced by n<sub>s</sub>, which is smaller than n<sub>B</sub> and grows more slowly (each state is weighted by m<sub>D</sub>/E*), while the vector repulsion grows as n<sub>B</sub>²: saturation is a relativistic effect. Only C<sub>s</sub>² = g<sub>σ</sub>²m²/m<sub>σ</sub>² and C<sub>v</sub>² = g<sub>ω</sub>²m²/m<sub>ω</sub>² enter, so two parameters are fixed by (n₀, E₀). With C<sub>s</sub>² = 357.4 and C<sub>v</sub>² = 273.8 we find saturation at k<sub>F</sub> = 1.30 fm⁻¹ (n<sub>B</sub> = 0.148 fm⁻³), E/A − m = −15.8 MeV, m<sub>D</sub>/m ≃ 0.54 and K ≃ 546 MeV. K and m<sub>D</sub> are predictions, and K is far too large. <span class="status">[established: recomputed here]</span></p>
     <p><strong>Nonlinear RMF.</strong> Self-interactions and isovector terms are added (schematically; normalizations differ between papers): −⅓b m(g<sub>σ</sub>σ)³ − ¼c(g<sub>σ</sub>σ)⁴ + (ζ/24)g<sub>ω</sub>⁴(ω<sub>μ</sub>ω<sup>μ</sup>)² + ½m<sub>ρ</sub>²<b>ρ</b><sub>μ</sub>·<b>ρ</b><sup>μ</sup> + Λ<sub>ω</sub>g<sub>ρ</sub>²g<sub>ω</sub>²(<b>ρ</b><sub>μ</sub>·<b>ρ</b><sup>μ</sup>)(ω<sub>ν</sub>ω<sup>ν</sup>) + ⋯. The nonlinear scalar terms soften K. The ω–ρ term controls L, and hence the proton fraction and the direct-Urca threshold.</p>
     <p><strong>How the ω–ρ term controls L.</strong> In uniform asymmetric matter only ρ̄₀₃ survives, and the Λ<sub>ω</sub> term acts as a density-dependent ρ mass, m<sub>ρ</sub>*² = m<sub>ρ</sub>² + 2Λ<sub>ω</sub>g<sub>ρ</sub>²g<sub>ω</sub>²ω̄₀². The symmetry energy is E<sub>sym</sub> = k<sub>F</sub>²/(6√(k<sub>F</sub>² + m<sub>D</sub>²)) + g<sub>ρ</sub>²n/(8m<sub>ρ</sub>*²). Without Λ<sub>ω</sub> the potential part is linear in n and L<sub>pot</sub> = 3E<sub>sym</sub><sup>pot</sup>; since ω̄₀ grows with n, m<sub>ρ</sub>*² grows too, and L<sub>pot</sub> = 3E<sub>sym</sub><sup>pot</sup>(1 − d ln m<sub>ρ</sub>*²/d ln n) is smaller. At fixed J (refitting g<sub>ρ</sub>), increasing Λ<sub>ω</sub> lowers L: this is how BCP fixes (g<sub>ρ</sub>, Λ<sub>ω</sub>) from (J, L). SFHo's ρ²f(σ, ω²) is a more flexible version of the same idea.</p>
     <p><strong>Density-dependent RMF.</strong> Instead of self-interactions, the meson–nucleon vertices depend on density, Γ<sub>i</sub>(n) = Γ<sub>i</sub>(n<sub>sat</sub>)f<sub>i</sub>(n/n<sub>sat</sub>), with f<sub>σ,ω</sub>(x) = a<sub>i</sub>[1 + b<sub>i</sub>(x + d<sub>i</sub>)²]/[1 + c<sub>i</sub>(x + d<sub>i</sub>)²] and f<sub>ρ</sub>(x) = e<sup>−a<sub>ρ</sub>(x−1)</sup>. Because Γ depends on the density <em>operator</em>, varying ψ̄ also acts on Γ, which adds a rearrangement self-energy Σ<sub>R</sub>. For the isoscalar vector part, ℰ<sub>ω</sub> = Γ<sub>ω</sub>²n²/2m<sub>ω</sub>² and ω̄₀ = Γ<sub>ω</sub>n/m<sub>ω</sub>², so μ<sub>ω</sub> = ∂ℰ<sub>ω</sub>/∂n = Γ<sub>ω</sub>ω̄₀ + Γ′<sub>ω</sub>ω̄₀n = Σ⁰<sub>ω</sub> + Σ<sub>R,ω</sub>. Without Σ<sub>R</sub>, ε(k<sub>F</sub>) ≠ μ, the Hugenholtz–van Hove theorem ε(k<sub>F</sub>) = E/A + P/n fails and the pressure is inconsistent. With couplings depending only on n<sub>B</sub>, Σ<sub>R</sub> is common to n and p: it cancels in ε<sub>q</sub>(k) − ε<sub>q</sub>(k<sub>Fq</sub>) but enters the pressure and absolute energies (Appendix A4).</p>
@@ -260,10 +278,10 @@
         <tr><td>BCP</td><td>Nonlinear RMF</td><td>Six saturation numbers, analytically</td><td>None</td><td>m<sub>D</sub>, Σ⁰</td></tr>
       </tbody>
     </table>
-    <p>All six reproduce saturation within a few percent, by construction. They differ where they were not constrained: the symmetry energy at high density (and with it Y<sub>p</sub> and the direct-Urca threshold), the effective masses and the momentum dependence. The operator or Lagrangian can motivate a candidate interaction kernel, but a scattering calculation still needs a specified channel, approximation and treatment of medium effects. Ab initio interactions (AV18 + 3N) do define a kernel, but their EOS is a different model. Before using any reconstructed spectrum, check it against the tabulated chemical potentials (<a href="#s1">Part I</a>); BSk22 fails this check for protons.</p>
+    <p>All six reproduce saturation within a few percent, by construction. They differ where they were not constrained: the symmetry energy at high density (and with it Y<sub>p</sub> and the direct-Urca threshold), the effective masses and the momentum dependence. The operator or Lagrangian can motivate a candidate interaction kernel, but a scattering calculation still needs a specified channel, approximation and treatment of medium effects. Ab initio interactions (AV18 + 3N) do define a kernel, but their EOS is a different model. Before using any reconstructed spectrum, check it against the tabulated chemical potentials (<a href="#s1">Part Ib</a>); BSk22 fails this check for protons.</p>
     <div class="box">Next: make this precise for one reaction. Which ingredients of a modified-Urca rate come from the table, and which must be chosen or calculated?</div>
 
-    <h2 id="part1">I. The scattering amplitude and the single-particle spectrum</h2>
+    <h2 id="part1">Ib. The scattering amplitude and the single-particle spectrum</h2>
 
     <h3 id="s1">What does an EOS supply for a reaction rate?</h3>
     <figure>
@@ -309,7 +327,7 @@
         <tr><td>Weak vertex, two-body weak currents</td><td>Weak vertex</td><td>No</td></tr>
       </tbody>
     </table>
-    <p>P(ℰ) alone fixes none of the microscopic inputs. The CompOSE micro fields depend on the table: DD2 supplies scalar and vector self-energies, from which m<sub>D</sub> and m<sub>L</sub> are reconstructed. Where each ingredient sits in the golden-rule emissivity is shown in <a href="#s-golden">Part III</a>.</p>
+    <p>P(ℰ) alone fixes none of the microscopic inputs. The CompOSE micro fields depend on the table: DD2 supplies scalar and vector self-energies, from which m<sub>D</sub> and m<sub>L</sub> are reconstructed. Where each ingredient sits in the golden-rule emissivity is shown in <a href="#s-golden">Part IIb</a>.</p>
     <p><strong>Check before use: μ<sub>q</sub> ≟ ε<sub>q</sub>(k<sub>Fq</sub>).</strong> At T = 0 the Fermi-surface energy of a consistent spectrum equals the chemical potential (Hugenholtz–van Hove). Test m<sub>q</sub> + U<sub>q</sub> + k<sub>Fq</sub>²/2m<sub>L,q</sub> (Skyrme-type) or √(k<sub>Fq</sub>² + m<sub>D,q</sub>²) + Σ⁰<sub>q</sub> (RMF) against the tabulated μ<sub>q</sub> along the cold β-equilibrium trajectories:</p>
     <table>
       <thead><tr><th scope="col">EOS</th><th scope="col">max |μ<sub>q</sub> − ε<sub>q</sub>(k<sub>Fq</sub>)|</th></tr></thead>
@@ -328,9 +346,9 @@
     <p>The direct term samples the transfer <b>q</b> = <b>k</b>′ − <b>k</b> and the exchange term samples <b>k</b>′ + <b>k</b>. Example: one-pion exchange, Ṽ<sub>π</sub>(<b>q</b>) = −(f²/m<sub>π</sub>²)(<b>σ</b>₁·<b>q</b>)(<b>σ</b>₂·<b>q</b>)<b>τ</b>₁·<b>τ</b>₂/(q² + m<sub>π</sub>²), with f²/4π ≃ 0.075. The Skyrme operator contains explicit products of the relative momenta (Appendix A1). In the RMF route, tree-level meson exchange is a two-body kernel constructed from a Lagrangian. An expression V(r, k) needs an operator-ordering prescription. Throughout, <b>k</b> and <b>k</b>′ at the NN vertex are relative momenta, distinct from <b>P</b> and from the momentum of a virtual single nucleon.</p>
     <div class="box warn"><strong>Born of which V?</strong>
       <ul>
-        <li><em>Not bare AV18.</em> The hard core (for a 1 GeV, 0.5 fm core a<sub>Born</sub> = 1.0 fm against the exact 0.3 fm, and the series diverges for κ₀r<sub>c</sub> &gt; π/2) and near-bound states (the series needs k|a| &lt; 1, while k<sub>F</sub>|a<sub>nn</sub>| ≈ 25) rule it out; see <a href="#p0-manybody">Part 0</a>.</li>
+        <li><em>Not bare AV18.</em> The hard core (for a 1 GeV, 0.5 fm core a<sub>Born</sub> = 1.0 fm against the exact 0.3 fm, and the series diverges for κ₀r<sub>c</sub> &gt; π/2) and near-bound states (the series needs k|a| &lt; 1, while k<sub>F</sub>|a<sub>nn</sub>| ≈ 25) rule it out; see <a href="#p0-manybody">Part Ia</a>.</li>
         <li><em>A soft or effective kernel.</em> OPE + ρ + contacts (Bottaro et al.) or a chiral V<sub>Λ</sub> with a low cutoff: fitted short-range parameters absorb the correlations, so Born becomes a model. Peripheral partial waves, where the centrifugal barrier keeps the pair outside the core, are also safe.</li>
-        <li><em>Or G instead of V.</em> Keep the realistic V and resum the in-medium ladder (<a href="#part2">Lecture 2</a>).</li>
+        <li><em>Or G instead of V.</em> Keep the realistic V and resum the in-medium ladder (<a href="#part2">Part 2</a>).</li>
       </ul>
       FM79 met the same problem: β<sub>n</sub> ≃ 0.68 (OPE cut off at d = 0.7 fm against no cutoff) is a hand-made correction for using Born with a bare OPE. Two soft kernels can fit the same phase shifts and still differ off shell, where modified Urca probes them, so the spread of their Born rates measures the choice of kernel, not a physical uncertainty.</div>
 
@@ -395,7 +413,7 @@
     </table>
     <div class="box warn"><strong>3 of 10 directions are invisible in any table.</strong> Two combinations of a<sub>±</sub>, b<sub>±</sub> and W₀ change the collision kernel while leaving every tabulated quantity unchanged. The published SLy4 does fix them, through finite nuclei (gradient terms, surface properties, spin–orbit splittings), but a uniform-matter EOS table does not contain that information. RMF parallel: in the linear σ–ω model the field depends only on g<sub>σ</sub>²/m<sub>σ</sub>² and g<sub>ω</sub>²/m<sub>ω</sub>²; the kernel also needs the range 1/m<sub>σ</sub>, a fit parameter (DD2: 546 MeV, from nuclear surfaces).</div>
 
-    <h3 id="l1-summary">Lecture 1 in one page</h3>
+    <h3 id="l1-summary">Part 1 in one page</h3>
     <ul>
       <li>An EDF is fitted together with its own method (HF, Hartree): using its force in another calculation changes the method without refitting.</li>
       <li>Our six EOSs are Skyrme (SLy4, BSk22), bulk (LS220), nonlinear RMF (SFHo, BCP) and density-dependent RMF (DD2), with very different fitting strategies.</li>
@@ -410,10 +428,10 @@
       <li>In the 1D contact model, why do field and kernel coincide?</li>
     </ol>
 
-    <p class="lecture" id="lecture2">Lecture 2 · In-medium scattering and Urca rates</p>
+    <p class="lecture" id="lecture2">Part 2 · In-medium scattering and Urca rates</p>
     <p>Pauli blocking and ladders, self-consistency, and the virtual nucleon in modified Urca.</p>
 
-    <h3 id="l2-recap">Recap of Lecture 1</h3>
+    <h3 id="l2-recap">Recap of Part 1</h3>
     <ul>
       <li>EOS models: ab initio (AV18 + 3N, BHF or variational) versus fitted functionals (Skyrme, RMF).</li>
       <li>Born: T = ⟨<b>k</b>′|V|<b>k</b>⟩<sub>A</sub>. HF: U is the average of V over the Fermi sea.</li>
@@ -421,7 +439,7 @@
       <li>Now: what happens when the pair scatters <em>repeatedly</em> inside the medium, and how the virtual nucleon makes modified Urca sensitive to all of this.</li>
     </ul>
 
-    <h2 id="part2">II. In-medium scattering and a self-consistent EOS</h2>
+    <h2 id="part2">IIa. In-medium scattering and a self-consistent EOS</h2>
 
     <h3 id="s-born-bhf">From Born to a self-consistent EOS</h3>
     <table>
@@ -472,7 +490,7 @@
     </table>
     <div class="box">A fitted functional is an effective interaction for its own approximation: HF for Skyrme, Hartree for RMF.</div>
 
-    <h2 id="part3">III. Application to neutron-star matter and Urca</h2>
+    <h2 id="part3">IIb. Application to neutron-star matter and Urca</h2>
 
     <h3 id="s10">What is inherited when an EOS is fitted?</h3>
     <p>Start with Argonne v<sub>18</sub> (Appendix A5). Li–Schulze (2008) use it with a compatible microscopic three-body force in BHF. APR (1998) use A18 + δV + UIX* in a variational calculation. The Li–Schulze neutron-matter curve constrains BSk22 and BSk24, and the APR curve constrains BSk26. The adopted constraint is the bulk energy curve. The single-particle field and the Born kernel of each BSk model are those of its fitted Skyrme operator.</p>
