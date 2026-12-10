@@ -71,19 +71,19 @@ def plot_trajectories(data_dir, output_dir):
     mass_figure.legend(handles=colors, loc="outside upper center", ncols=3, frameon=False)
     for axis, keys, styles in (
         (fractions, ("Protones", "Electrones", "Muones"), ("-", "--", ":")),
-        (gaps, ("Canal electrónico", "Canal muónico"), ("-", "--")),
+        (gaps, ("Electron channel", "Muon channel"), ("-", "--")),
         (mass_ax, ("Neutrones", "Protones"), ("-", "--")),
     ):
         axis.grid(alpha=0.22)
         handles = [Line2D([], [], color="#25332d", linestyle=style, label=key)
                    for key, style in zip(keys, styles, strict=True)]
         axis.legend(handles=handles, frameon=False, loc="upper left" if axis is fractions else "lower left")
-    fractions.set_ylabel("Fracción por barión")
+    fractions.set_ylabel("Fraction per baryon")
     gaps.axhline(0, color="#5f6d67", linewidth=1)
     gaps.set_ylabel("Δpℓ (MeV/c)")
-    mass_ax.set_ylabel(r"Masa de Landau (MeV/$c^2$)")
+    mass_ax.set_ylabel(r"Landau mass (MeV/$c^2$)")
     for axis in (gaps, mass_ax):
-        axis.set_xlabel(r"Densidad bariónica (fm$^{-3}$)")
+        axis.set_xlabel(r"Baryon density (fm$^{-3}$)")
     output_dir.mkdir(parents=True, exist_ok=True)
     figure.savefig(output_dir / "composicion-y-umbrales.png", dpi=160)
     mass_figure.savefig(output_dir / "masas-de-landau.png", dpi=160)
