@@ -266,6 +266,44 @@
   {\small\color{ink!70} Even this ``ab initio'' Hamiltonian uses one bulk datum: $n_0$ fixes $U_0$.}
 \end{frame}
 
+\begin{frame}{How three-nucleon forces enter Hartree--Fock}
+  \small
+  Let $V_{3N}$ be a genuine three-body potential. The sums run over
+  occupied states of the reference Fermi sea.
+  \begin{columns}[T]
+    \begin{column}{.48\textwidth}
+      \begin{block}{Energy and single-particle field}
+        \[
+          E_{3N}^{\rm HF}=\frac16\sum_{ijh}^{\rm occ}
+          \langle ijh|V_{3N}|ijh\rangle_A
+        \]
+        \[
+          U_{3N}(p)=\frac12\sum_{ij}^{\rm occ}
+          \langle pij|V_{3N}|pij\rangle_A
+        \]
+        The energy counts distinct triplets. Its occupation derivative gives
+        the field, which can change the shift and slope of the spectrum.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \begin{block}{Effective two-body vertex}
+        Average over the occupied third nucleon:
+        \[
+          \langle ab|\overline V_{3N}|cd\rangle_A
+          =\sum_h^{\rm occ}\langle abh|V_{3N}|cdh\rangle_A .
+        \]
+        This part of the normal-ordered Hamiltonian depends on the density
+        and composition of the Fermi sea.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{.4em}
+  \footnotesize With this convention the energy uses
+  $\tfrac16\sum_{ij}\overline V_{3N}$, the field uses
+  $\tfrac12\sum_i\overline V_{3N}$, and the two-body vertex uses the full
+  $\overline V_{3N}$. The subscript $A$ denotes antisymmetrization.
+\end{frame}
+
 \begin{frame}{Chiral effective field theory: a systematic expansion}
   \centering\footnotesize
   \begin{tabular}{@{}llll@{}}
