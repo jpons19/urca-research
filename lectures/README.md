@@ -4,6 +4,10 @@ Abre [index.html](index.html) en un navegador para consultar el inventario, las 
 
 El [documento de continuidad del proyecto](urca-eos-handoff.md) recoge los cálculos, las decisiones y las tareas abiertas para retomar el trabajo en otra sesión.
 
+## Redacción de notas y artículos científicos
+
+Cuando la tarea consista en escribir o revisar notas científicas, un artículo o un manuscrito, leer primero [WRITING_STYLE.md](WRITING_STYLE.md) y seguir sus pautas de estilo, organización, rigor y revisión, preservando la terminología y la notación del proyecto.
+
 ## Charla de posgrado
 
 El material está pensado para dos sesiones. La primera explica cómo se construyen las EOS (potenciales realistas y fuerzas de tres cuerpos, EFT quiral, funcionales de Skyrme, lagrangianos RMF), qué se deriva y qué se ajusta, y qué necesita una tasa de reacción. La segunda trata la dispersión en el medio y el Urca modificado.
