@@ -74,14 +74,14 @@ def main():
                header="nB_fm-3,BCP_e,BCP_mu,RG_e,RG_mu,RG_over_BCP_e,RG_over_BCP_mu,LS220_e,LS220_mu,SFHo_e,SFHo_mu,DD2_e,DD2_mu,BSk22_e,BSk22_mu")
     figure, axes = plt.subplots(1, 2, figsize=(8.6, 3.9), sharex=True, sharey=True, layout="constrained")
     display_unit = 1e20  # erg cm^-3 s^-1
-    for channel, (axis, title) in enumerate(zip(axes, ("Canal electrónico", "Canal muónico"), strict=True)):
+    for channel, (axis, title) in enumerate(zip(axes, ("Electron channel", "Muon channel"), strict=True)):
         for (_, label, _, _, color, style), q in zip(MODELS, values, strict=True):
             axis.plot(densities, q[:, channel] / display_unit, color=color, linestyle=style, label=label)
         axis.set(title=title, yscale="log")
         axis.spines[["top", "right"]].set_visible(False)
         axis.grid(alpha=0.22)
     axes[0].set_ylabel(r"$Q/T_9^8$ ($10^{20}$ erg cm$^{-3}$ s$^{-1}$)")
-    figure.supxlabel(r"Densidad bariónica (fm$^{-3}$)")
+    figure.supxlabel(r"Baryon density (fm$^{-3}$)")
     handles, labels = axes[0].get_legend_handles_labels()
     figure.legend(handles, labels, loc="outside upper center", ncols=3, frameon=False)
     figure.savefig(args.output_dir / "fm79.png", dpi=160)
