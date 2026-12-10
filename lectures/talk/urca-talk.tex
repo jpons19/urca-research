@@ -184,60 +184,61 @@
 \begin{frame}{The single-particle spectrum in three steps}
   \small
   \begin{enumerate}
-    \setlength{\itemsep}{.45em}
-    \item \textbf{Free Fermi gas.} Fill the lowest momentum states up to $k_F$.
-      Each nucleon has the bare mass $m$ and kinetic energy $\eps(k)=k^2/(2m)$.
-    \item \textbf{Mean field.} Each nucleon feels the average effect of its neighbours.
-      Hartree uses the direct interaction. Hartree--Fock (HF) adds exchange, which
-      comes from the antisymmetry of the fermion states. The HF field averages
-      $V$ over the occupied partners; near $k_F$ a simple nonrelativistic form
-      of the spectrum is
+    \setlength{\itemsep}{.3em}
+    \item \textbf{Free Fermi gas.} Fill momentum states up to $k_F$ with the bare mass: $\eps(k)=k^2/(2m)$.
+    \item \textbf{Mean field.} Each nucleon feels the average of its neighbours: Hartree (direct)
+      or Hartree--Fock (HF), which adds exchange from the antisymmetry of the fermion states.
+      The HF field averages $V$ over the occupied partners:
       \[
-        U(k)=\sum_{k'<k_F}\bra{\bm k\bm k'}V\ket{\bm k\bm k'}_A,\qquad
-        \eps(k)\simeq U+\frac{k^2}{2m^*}.
+        \eps(k)=\frac{k^2}{2m}+U(k),\qquad
+        U(k)=\sum_{\sigma'\tau'}\int_{k'<k_{F\tau'}}\!\frac{\dd^3k'}{(2\pi)^3}\,\bra{\bm k\bm k'}V\ket{\bm k\bm k'}_A .
       \]
-      \textbf{$U$ shifts the curve.} \textbf{$m^*$ sets its slope near $k_F$.}
-      Both effects can come from the same field.
-    \item \textbf{Brueckner--Hartree--Fock (BHF).} Replace $V$ by the in-medium
-      amplitude $G$, which sums repeated scattering of the pair with Pauli
-      blocking. $G$ depends on the energies $\eps$, and the field $U$ built
-      from $G$ changes $\eps$:
-      \[
-        U(k)=\sum_{k'<k_F}\bra{\bm k\bm k'}G(\eps_k+\eps_{k'})\ket{\bm k\bm k'}_A .
-      \]
-      Iterate $G\to U\to\eps\to G$ until nothing changes.
+      Near $k_F$: $\eps(k)\simeq\eps(k_F)+v_F(k-k_F)$, with
+      $\displaystyle\frac{m^*}{m}=\Big[1+\frac{m}{k_F}\frac{\dd U}{\dd k}\Big|_{k_F}\Big]^{-1}$.\\
+      \textbf{The value of $U$ shifts the curve; its slope $\dd U/\dd k$ changes $m^*$.}
+      Skyrme: $U=U_0+\beta k^2$ exactly, so $m/m^*=1+2m\beta$.
+    \item \textbf{Brueckner--Hartree--Fock (BHF).} Replace $V$ by the in-medium amplitude
+      $G(\eps_k+\eps_{k'})$, which sums repeated pair scattering with Pauli blocking.
+      $G$ depends on $\eps$ and $U$ on $G$: iterate $G\to U\to\eps\to G$ to convergence.
   \end{enumerate}
-  \vspace{.3em}
-  \footnotesize At fixed density, $k_F$ stays fixed. The field can change both
-  $\eps(k_F)$ and the slope there.
+  \footnotesize At fixed density $k_F$ is fixed; the field changes $\eps(k_F)$ and the slope there.
+  Density-dependent forces (Skyrme $t_3n^\alpha$) add rearrangement: $U_q=\partial\mathcal E/\partial n_q$ (Part I).
 \end{frame}
 
 \begin{frame}{The nuclear many-body problem}
-  \[
-    H=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}V_{ij}+\sum_{i<j<k}V_{ijk}+\cdots
-  \]
   \begin{columns}[T]
-    \begin{column}{.5\textwidth}
-      An EOS needs \textbf{two independent choices}:
-      \begin{enumerate}
+    \begin{column}{.44\textwidth}
+      \footnotesize
+      \abovedisplayskip=2pt\belowdisplayskip=4pt
+      \[
+        H=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}V_{ij}+\sum_{i<j<k}V_{ijk}+\cdots
+      \]
+      An EOS needs \textbf{two choices}:
+      \begin{enumerate}\setlength{\itemsep}{0pt}
         \item the \textbf{interaction} ($V_{ij}$, $V_{ijk}$, or an effective one);
         \item the \textbf{many-body method} (HF, Brueckner, variational, Monte Carlo, \ldots).
       \end{enumerate}
-      \vspace{.3em}
-      {\small Different EOS families make these choices very differently. Keep the two apart when you compare models.}
+      \textbf{Scales at} $n_0\simeq0.16\fm^{-3}$: $k_F\simeq1.33\fm^{-1}$, spacing $n_0^{-1/3}\simeq1.8\fm$, pion range $1/m_\pi\simeq1.4\fm$, core $r_c\sim0.5\fm$, $a_{nn}\simeq-18.9\fm$.
     \end{column}
-    \begin{column}{.47\textwidth}
-      \small
-      \textbf{Scales at saturation} $n_0\simeq0.16\fm^{-3}$:
-      \begin{itemize}
-        \item $k_F=(3\pi^2n_0/2)^{1/3}\simeq1.33\fm^{-1}$
-        \item mean spacing $n_0^{-1/3}\simeq1.8\fm$
-        \item pion range $1/m_\pi\simeq1.4\fm$
-        \item repulsive core $\sim0.5\fm$
-      \end{itemize}
-      Nucleons sample the strong short-range repulsion: first-order perturbation theory in a bare $V$ fails. One needs correlations ($G$-matrix, Jastrow) or a softer, effective interaction.
+    \begin{column}{.53\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}lll@{}}
+        \toprule
+        ratio & value & meaning \\ \midrule
+        $k_Fr_c$ & $\simeq0.7$ & core not small vs.\ wavelength \\
+        $n_0\,\tfrac{4\pi}3r_c^3$ & $\simeq0.08$ & little volume: not dense packing \\
+        $k_{Fn}|a_{nn}|$ & $\simeq30$ & neutron matter far from dilute \\ \bottomrule
+      \end{tabular}\\[.2em]
+      {\scriptsize Neutron matter at $n_0$: $k_{Fn}=1.68\fm^{-1}$. Dilute ($k_F|a|<1$) only for $n\lesssim10^{-5}\fm^{-3}$.}\\[.4em]
+      \small\textbf{Why first order in a bare $V$ fails}
+      \begin{enumerate}
+        \item \textbf{Hard core.} For a hard sphere $\bra{\bm k'}V\ket{\bm k}=\infty$, yet $\delta_0=-kr_c$ is finite: the wave function must vanish inside the core.
+        \item \textbf{Near-bound states.} The deuteron and the $nn$ virtual state are poles of $T$; a power series in $V$ cannot produce a pole.
+      \end{enumerate}
     \end{column}
   \end{columns}
+  \vspace{.2em}
+  {\small\textbf{Remedies}: correlations ($G$-matrix: summed in-medium rescattering, Lecture 2; Jastrow: $\prod f(r_{ij})$ with $f\to0$ in the core) or a softer interaction (low-momentum RG, chiral EFT, EDF).}
 \end{frame}
 
 \begin{frame}{Two routes to a nuclear EOS}
@@ -257,8 +258,8 @@
   \vspace{.3em}
   \small
   \begin{itemize}
-    \item Left: specify a Hamiltonian and its calibration data, then solve the many-body problem. Few-body data often set the interaction; UIX also uses saturation density.
-    \item Right: interaction and many-body approximation are merged into one functional fitted to \emph{many-body} data.
+    \item Left: choose the interaction, calibrate it mostly on few-body data, then solve with a controlled many-body method.
+    \item Right: one fit to \emph{many-body} data sets the interaction and absorbs the errors of the method (HF, Hartree) at the same time.
   \end{itemize}
 \end{frame}
 
@@ -273,7 +274,7 @@
   \end{tabular}
   \vspace{.8em}
   \begin{block}{Take-away}
-    \small Distinguish two choices: the data used to calibrate the Hamiltonian and the approximation used to solve it. In an ab initio calculation the many-body calculation starts from a specified Hamiltonian. Qualify the calibration when it includes bulk data, as in UIX.
+    \small An EDF's parameters are tuned for its own method (HF, Hartree). Using its force in a different calculation (a Born collision kernel, a ladder, BHF) changes the method without refitting. Lecture 2 returns to this.
   \end{block}
 \end{frame}
 
@@ -299,7 +300,10 @@
   \end{columns}
   \vspace{.4em}
   \begin{alertblock}{What scattering data constrain}
-    \small AV18, CD-Bonn and Nijmegen reproduce similar on-shell scattering observables. Off-shell matrix elements depend on the representation. A consistent transformation also changes induced many-body forces and current operators.
+    \footnotesize
+    $T(\bm k',\bm k;E)$ is \emph{on shell} for $k'=k=\sqrt{2\mu E}$: that is all phase shifts fix. \emph{Half off shell}: $E$ set by the incoming pair, $k'$ free.
+    A unitary $V\to UVU^\dagger$ keeps the on-shell $T$ but changes it off shell. AV18, CD-Bonn, Nijmegen agree on shell, yet the deuteron D-state probability is $5.76\%$ (AV18) vs $4.85\%$ (CD-Bonn): not an observable.\\
+    \textbf{Modified Urca}: the virtual nucleon is off shell by $\sim\mu_\ell\sim100$\,MeV, so the rate samples the half-off-shell $T$. $U$ also transforms the weak current: only potential + current together are invariant.
   \end{alertblock}
 \end{frame}
 
@@ -327,7 +331,7 @@
     \end{column}
   \end{columns}
   \vspace{.4em}
-  {\small\color{ink!70} Note the mixed character: the 3N force uses one many-body datum (saturation density) in its fit.}
+  {\small\color{ink!70} Even this ``ab initio'' Hamiltonian uses one bulk datum: $n_0$ fixes $U_0$.}
 \end{frame}
 
 \begin{frame}{Chiral effective field theory: a systematic expansion}
@@ -768,7 +772,7 @@
   \begin{columns}[T]
     \begin{column}{.55\textwidth}
       \begin{itemize}\small
-        \item Identify the calibration data and the many-body approximation separately. Bulk data can enter either route, as in UIX or an EDF fit.
+        \item An EDF is fitted together with its own method (HF, Hartree): using its force in another calculation changes the method without refitting.
         \item Our six EOSs: Skyrme (SLy4, BSk22), bulk (LS220), nonlinear RMF (SFHo, BCP), density-dependent RMF (DD2), with very different fitting strategies.
         \item A rate needs the spectrum (phase space, virtual line) \emph{and} the collision kernel. A table gives the first near $k_F$ only.
         \item A Hartree--Fock field sums diagonal matrix elements over occupied states. Finite-angle scattering probes other matrix elements.
@@ -933,7 +937,7 @@
       \small
       \begin{itemize}
         \item \emph{On shell}: $\omega$ equals the incoming pair energy.
-        \item \emph{Half on shell}: $\omega$ fixed by the incoming pair, $k'$ free. This is what a virtual leg in modified Urca probes.
+        \item \emph{Half on shell}: $\omega$ fixed by the incoming pair, $k'$ free. This is what a virtual leg in modified Urca probes (see the AV18 slide).
         \item $P\neq0$: $Q$ depends on $\bm P$ (angle-averaged in practice).
       \end{itemize}
     \end{column}
@@ -1080,7 +1084,7 @@
   \begin{itemize}
     \item $\bm q$: lepton momentum. Below direct Urca $G_A<0<G_B$, so $|A+B|^2$ has a \emph{destructive} interference term.
     \item FM79 reference: $G_{A,B}=\mp1/\mu_\ell$ (virtual nucleon off shell by the lepton energy). FM79 Eqs.~(28a,b).
-    \item A virtual leg at the strong vertex: the reaction probes a \emph{half-on-shell} $T$.
+    \item A virtual leg at the strong vertex: the reaction probes a \emph{half-on-shell} $T$ (AV18 slide).
   \end{itemize}
 \end{frame}
 

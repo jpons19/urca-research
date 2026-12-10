@@ -61,20 +61,24 @@ Consider one nucleon species at fixed density and omit its rest energy. The Ferm
 \begin{enumerate}
   \item \textbf{Free Fermi gas.} The particles fill the lowest momentum states up to $k_F$, with $\eps(k)=k^2/(2m)$ in our natural units. The mass $m$ is the bare mass. At $T=0$, the chemical potential of the free gas is $\eps(k_F)$, the energy at the Fermi surface.
 
-  \item \textbf{Mean field.} Replace the interactions with the other nucleons by an average field. Hartree keeps the direct contribution. Hartree--Fock (HF) is a mean-field approximation that also includes exchange, which follows from antisymmetry of the many-fermion state. The HF field averages the antisymmetrized two-body matrix elements of $V$ over the occupied partners,
+  \item \textbf{Mean field.} Replace the interactions with the other nucleons by an average field. Hartree keeps the direct contribution. Hartree--Fock (HF) is a mean-field approximation that also includes exchange, which follows from antisymmetry of the many-fermion state. The HF field averages the antisymmetrized two-body matrix elements of $V$ over the occupied partners of every spin $\sigma'$ and isospin $\tau'$, and the nonrelativistic spectrum is
   \[
-    U_{\rm MF}(k)=\sum_{k'<k_F}\langle\bm k\bm k'|V|\bm k\bm k'\rangle_A .
+    \eps(k)=\frac{k^2}{2m}+U(k),\qquad
+    U(k)=\sum_{\sigma'\tau'}\int_{k'<k_{F\tau'}}\frac{\dd^3k'}{(2\pi)^3}\,\langle\bm k\bm k'|V|\bm k\bm k'\rangle_A .
   \]
-  In a nonrelativistic illustration, the spectrum $\eps(k)=k^2/(2m)+U_{\rm MF}(k)$ can be approximated near the Fermi surface by
+  Near the Fermi surface the spectrum is linear in $k-k_F$, with the Fermi velocity defining the effective mass:
   \[
-    \eps(k)\simeq U+\frac{k^2}{2m^*},\qquad
-    \left.\frac{\partial\eps}{\partial k}\right|_{k_F}=\frac{k_F}{m^*}.
+    \eps(k)\simeq\eps(k_F)+v_F(k-k_F),\qquad
+    v_F=\left.\frac{\partial\eps}{\partial k}\right|_{k_F}\equiv\frac{k_F}{m^*},\qquad
+    \frac{m^*}{m}=\Big[1+\frac{m}{k_F}\left.\frac{\dd U}{\dd k}\right|_{k_F}\Big]^{-1}.
   \]
-  The constant $U$ is the vertical offset of this parabola and changes the energy at the Fermi surface. The effective mass $m^*$ describes the slope there. Direct and exchange are contributions to the field, whereas $U$ and $m^*$ describe the resulting spectrum. They have no one-to-one pairing. The contact model below illustrates a constant field that shifts the energies while leaving $m^*=m$. Momentum dependence of $U_{\rm MF}(k)$ can change the slope as well.
+  The value of $U$ at $k_F$ shifts the energy at the Fermi surface; its slope $\dd U/\dd k$ changes $m^*$. A momentum-independent field leaves $m^*=m$, as in the contact model below. Direct and exchange are contributions to the field, whereas the shift and $m^*$ describe the resulting spectrum; there is no one-to-one pairing between them. When the field is quadratic, $U(k)=U_0+\beta k^2$, the parabola $\eps(k)=U_0+k^2/(2m^*)$ is exact with $m/m^*=1+2m\beta$. This is the Skyrme case: in symmetric matter $\beta=[3t_1+t_2(5+4x_2)]\,n/16$, so $m/m^*=1+m[3t_1+t_2(5+4x_2)]\,n/8$, which gives $m^*/m=0.695$ for SLy4 at $n=0.16\fm^{-3}$ (Section~\ref{sec:skyrme}).
+
+  For a density-dependent effective force, such as the Skyrme term $t_3n^\alpha$, the diagonal average above is not the whole field. Differentiating the energy density with respect to the occupations adds a rearrangement term from the density dependence of the force, and the field becomes $U_q=\partial\mathcal E/\partial n_q$ (Section~\ref{sec:spectra}).
 
   \item \textbf{Brueckner--Hartree--Fock (BHF).} Allow the same pair of nucleons to scatter repeatedly in the medium and collect these scatterings in an amplitude $G$. Use $G$ in place of $V$ to update the field that determines the single-particle energies,
   \[
-    U_{\rm MF}(k)=\sum_{k'<k_F}\langle\bm k\bm k'|G(\eps_k+\eps_{k'})|\bm k\bm k'\rangle_A .
+    U(k)=\sum_{\sigma'\tau'}\int_{k'<k_{F\tau'}}\frac{\dd^3k'}{(2\pi)^3}\,\langle\bm k\bm k'|G(\eps_k+\eps_{k'})|\bm k\bm k'\rangle_A .
   \]
   Those energies enter the propagation between collisions, so recalculate $G$ and repeat. Section~\ref{sec:medium} explains how to do this and why convergence of the iteration and thermodynamic consistency require separate checks.
 \end{enumerate}
@@ -86,12 +90,34 @@ The starting point is a nonrelativistic Hamiltonian with two- and three-body int
 \begin{equation}
   H=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}V_{ij}+\sum_{i<j<k}V_{ijk}+\cdots .
 \end{equation}
-Building an EOS requires two independent choices: the \emph{interaction} ($V_{ij}$, $V_{ijk}$, or an effective interaction), and the \emph{many-body method} used to compute the ground-state energy of uniform matter (Hartree--Fock, Brueckner, variational, Monte Carlo, coupled cluster, perturbation theory). Different EOS families make these choices very differently, and comparisons are clearer when the two are kept apart.
+Building an EOS requires two independent choices: the \emph{interaction} ($V_{ij}$, $V_{ijk}$, or an effective interaction), and the \emph{many-body method} used to compute the ground-state energy of uniform matter (Hartree--Fock, Brueckner, variational, Monte Carlo, coupled cluster, perturbation theory). The two choices are independent in principle; the EOS families below differ in how they make them (Section~\ref{sec:routes}).
 
-The relevant scales at the saturation density $n_0\simeq0.16\fm^{-3}$ are: the Fermi momentum of symmetric matter $k_F=(3\pi^2n_0/2)^{1/3}\simeq1.33\fm^{-1}$; the mean interparticle spacing $n_0^{-1/3}\simeq1.8\fm$; the range of one-pion exchange $1/m_\pi\simeq1.4\fm$; and the radius of the repulsive core, about $0.5\fm$. Nucleons therefore probe the strong short-range repulsion. The expectation value of a realistic bare potential in a Slater determinant does not bind nuclear matter: short-range correlations must be built in, through a resummation ($G$-matrix, Section~\ref{sec:medium}), a correlated wave function, or by working with a softer effective interaction.
+The relevant scales at the saturation density $n_0\simeq0.16\fm^{-3}$ are: the Fermi momentum of symmetric matter $k_F=(3\pi^2n_0/2)^{1/3}\simeq1.33\fm^{-1}$ (in pure neutron matter $k_{Fn}=(3\pi^2n_0)^{1/3}\simeq1.68\fm^{-1}$); the mean interparticle spacing $n_0^{-1/3}\simeq1.8\fm$; the range of one-pion exchange $1/m_\pi\simeq1.4\fm$; the radius of the repulsive core, $r_c\sim0.5\fm$; and the neutron--neutron scattering length $a_{nn}\simeq-18.9\fm$. On their own these lengths suggest a dilute system, since the core is smaller than the spacing. The dimensionless ratios tell a different story:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ratio & value at $n_0$ & meaning \\ \midrule
+$k_Fr_c$ & $\simeq0.7$ & the core is not small on the scale of the nucleon wavelength \\
+$n_0\,\frac{4\pi}{3}r_c^3$ & $\simeq0.08$ & the cores fill little volume: this is not a dense packing \\
+$k_{Fn}|a_{nn}|$ & $\simeq30$ & neutron matter is far from the dilute limit \\ \bottomrule
+\end{tabular}
+\end{center}
+A low-density expansion in $k_F|a|$ would require $n\lesssim(3\pi^2|a_{nn}|^3)^{-1}\simeq5\times10^{-6}\fm^{-3}$, about $3\times10^{-5}n_0$.
 
-\subsection{Two routes, and what ``first principles'' means}
-Figure~\ref{fig:routes} summarizes two routes. In the \emph{ab initio} route the many-body calculation starts from a specified Hamiltonian. NN scattering and light nuclei commonly constrain the interaction. Some Hamiltonians also use bulk inputs; UIX uses the saturation density. In the \emph{energy-density functional} (EDF) route, which includes Skyrme functionals and RMF Lagrangians, an ansatz merges interaction and many-body approximation into a functional whose parameters are fitted to many-body data: nuclear masses and radii, the empirical saturation point, sometimes neutron-star observations. Ab initio neutron-matter calculations frequently enter EDF fits as constraints.
+\paragraph{Why first-order perturbation theory in a bare $V$ fails.} There are two independent reasons, one from short and one from long distances.
+
+\emph{(i) The hard core.} Take a square barrier $V(r)=V_0\,\theta(r_c-r)$ and let $V_0\to\infty$. Its Fourier transform, $\tilde V(0)=\frac{4\pi}{3}r_c^3V_0$, diverges, and so does the Born scattering length $a_{\rm Born}=(2\mu)\int_0^\infty\dd r\,r^2V(r)=mV_0r_c^3/3$, with reduced mass $\mu=m/2$. The exact problem is harmless. Outside the core the s-wave radial function is $u(r)\propto\sin(kr+\delta_0)$, and $u(r_c)=0$ gives $\delta_0=-kr_c$ and $a=r_c$. The physics is that the pair wave function vanishes inside the core, and first order in $V$ cannot describe it. The cure is to build that correlation into the state or the amplitude.
+
+\emph{(ii) Near-bound states.} The deuteron ($^3S_1$) and the virtual state in the $^1S_0$ channel, signalled by the large $a_{nn}$, are poles of the scattering amplitude $T$ at or near threshold. The Born series $T=V+VG_0V+\cdots$ converges only if every eigenvalue of $G_0(E)V$ has modulus less than one (Weinberg). A bound state at $E=-E_B$ is an eigenvalue equal to one, so near threshold the series diverges in these channels, independently of the core.
+
+The remedies are correlations, built in through a resummation ($G$-matrix: the summed in-medium rescattering of a pair, Section~\ref{sec:medium}) or a correlated wave function (Jastrow: a Slater determinant multiplied by $\prod_{i<j}f(r_{ij})$ with $f\to0$ inside the core, as in the variational method used by APR), or a softer interaction: low-momentum renormalization-group-evolved potentials, chiral EFT with low cutoffs, or an EDF whose fitted parameters absorb the correlations. The expectation value of a realistic bare potential in a Slater determinant does not bind nuclear matter.
+
+\paragraph{Aside: dilute neutron matter and the unitary gas.} In the window $k_F|a_{nn}|\gg1$ but $k_Fr_e\lesssim1$, with effective range $r_e\simeq2.7\fm$, neutron matter is close to the unitary Fermi gas, whose only scale is $k_F$; its energy is $E=\xi E_{\rm FG}$ with $\xi\simeq0.37$, as measured in cold atomic gases. The window is roughly $10^{-5}\lesssim n\lesssim2\times10^{-3}\fm^{-3}$, the density of the neutron gas in the inner crust. Quantum Monte Carlo for neutron matter at $k_F|a|\sim10$ gives $E/E_{\rm FG}\approx0.5$--$0.6$, above $\xi$ because of the finite effective range \cite{gezerlis}. \status{pending check: QMC values} This regime is off the main line of these lectures but shows how universal few-body parameters control neutron matter at low density.
+
+\subsection{Two routes, and what ``first principles'' means}\label{sec:routes}
+Two different distinctions are easy to blur. One is \emph{what fixes the parameters}: symmetry and measured couplings, few-body data, or many-body data. The other is \emph{how the many-body problem is solved}: the method of the previous subsection. Figure~\ref{fig:routes} shows how the two routes combine them.
+
+In the \emph{ab initio} route one chooses the interaction, calibrates it mostly on few-body data (NN scattering and light nuclei), and then solves the many-body problem with a controlled method. The calibration is not always purely few-body: UIX uses the saturation density (Section~\ref{sec:3n}). In the \emph{energy-density functional} (EDF) route, which includes Skyrme functionals and RMF Lagrangians, a single fit to many-body data (nuclear masses and radii, the empirical saturation point, sometimes neutron-star observations) fixes the interaction and, at the same time, absorbs the errors of the many-body method used in the fit, usually HF or Hartree. Ab initio neutron-matter calculations frequently enter EDF fits as constraints.
 
 \begin{figure}[t]
 \centering
@@ -113,7 +139,11 @@ Figure~\ref{fig:routes} summarizes two routes. In the \emph{ab initio} route the
 \label{fig:routes}
 \end{figure}
 
-It is useful to distinguish three levels of input (Table~\ref{tab:levels}). Only the first is ``derived'' in a strict sense. No nuclear EOS is derived from QCD. Distinguish the calibration data from the approximation used to solve the many-body problem. A functional fitted to bulk observables constrains the energies and densities used in the fit; the off-diagonal scattering matrix elements require separate input.
+Table~\ref{tab:levels} lists three levels of input to the parameters. Only the first is ``derived'' in a strict sense; no nuclear EOS is derived from QCD.
+
+\begin{keypoint}
+\textbf{Why this matters for rates.} An EDF's parameters are tuned for its own method. Using its force in a different calculation (a Born collision kernel, a ladder sum, a BHF loop) changes the method without refitting, so the result no longer reproduces the data the functional was fitted to. A functional fitted to bulk observables constrains the energies and densities used in the fit; the off-diagonal scattering matrix elements require separate input. Section~\ref{sec:medium} returns to this.
+\end{keypoint}
 
 \begin{table}[htbp]
 \centering\small
@@ -128,7 +158,7 @@ fitted to many-body data & Skyrme $t_i,x_i$; RMF couplings; LS220 bulk constants
 \label{tab:levels}
 \end{table}
 
-\subsection{A realistic NN potential: Argonne \texorpdfstring{$v_{18}$}{v18}}
+\subsection{A realistic NN potential: Argonne \texorpdfstring{$v_{18}$}{v18}}\label{sec:av18}
 Argonne $v_{18}$ (AV18) writes the NN interaction as an electromagnetic part plus eighteen operators with radial functions,
 \begin{equation}
   V_{ij}=V^{\rm EM}_{ij}+\sum_{p=1}^{18}V_p(r_{ij})\,O^p_{ij}.
@@ -139,9 +169,17 @@ The fourteen charge-independent operators are the seven structures $\{1,\ \bm\si
 \end{equation}
 The intermediate and short-range parts are phenomenological radial shapes. The potential has 40 adjustable parameters fitted to 4301 $pp$ and $np$ scattering data between 0 and 350\,MeV, with $\chi^2/\text{datum}=1.09$, and to the $nn$ scattering lengths and the deuteron binding energy \cite{av18}. \status{established}
 
-Other high-precision potentials, such as CD-Bonn and the Nijmegen potentials, reproduce similar two-nucleon scattering observables. Strict phase equivalence refers to equality of the on-shell scattering matrix. Off-shell matrix elements depend on the representation. Consistent transformations also change induced many-body forces and current operators. Differences obtained by varying only the two-body potential measure the sensitivity of the chosen approximation \cite{fieldredefinitions}.
+\paragraph{What scattering data constrain.} Write the two-body amplitude as $T(\bm k',\bm k;E)$, with relative momenta $\bm k,\bm k'$, energy $E$ and reduced mass $\mu=m/2$. It is \emph{on shell} when $k'=k=\sqrt{2\mu E}$, and \emph{half off shell} when $E=k^2/2\mu$ is set by the incoming pair while $k'$ is free. From the Lippmann--Schwinger equation, $\langle\bm k'|\psi^+_{\bm k}\rangle=\delta(\bm k'-\bm k)+T(\bm k',\bm k;E)/(E-k'^2/2\mu+i0^+)$, so for $k'\neq k$
+\begin{equation}
+  T(\bm k',\bm k;E)=\Big(E-\frac{k'^2}{2\mu}\Big)\langle\bm k'|\psi^+_{\bm k}\rangle :
+\end{equation}
+the half-off-shell amplitude is the Fourier transform of the scattering wave function, including its short-distance part. On shell only the asymptotic part survives, which the phase shifts encode. A unitary transformation $V\to UVU^\dagger$ with $U\to1$ at large distances leaves the $S$-matrix, and hence the on-shell $T$, unchanged, but it reshapes the wave function at short distances and therefore changes $T$ off shell.
 
-\subsection{Three-nucleon forces}
+High-precision potentials such as AV18, CD-Bonn and the Nijmegen potentials reproduce the NN data with similar quality and behave, to good approximation, as such phase-equivalent alternatives. They differ off shell. A familiar example is the deuteron D-state probability: $P_D=5.76\%$ for AV18 and $4.85\%$ for CD-Bonn, although both reproduce the deuteron's measured properties; $P_D$ is not an observable. Consistent transformations also change induced many-body forces and current operators. Differences obtained by varying only the two-body potential therefore measure the sensitivity of the chosen approximation, not a physical uncertainty \cite{fieldredefinitions}.
+
+\paragraph{Why it matters for modified Urca.} The virtual nucleon in modified Urca is off its mass shell by about the lepton energy, $\mu_\ell\sim100$\,MeV, so the strong vertex is probed half off shell (Sections~\ref{sec:medium} and~\ref{sec:urca}). The same transformation $U$ also acts on the weak current: only the potential and the current together are invariant, so pairing different potentials with the same one-body current does not give a clean uncertainty estimate. A contrast is NN bremsstrahlung of soft neutrino pairs: there the emitted energy is small compared with nuclear scales, and the soft-radiation theorem ties the leading rate to on-shell NN data \cite{hpr}. In modified Urca the offset $\mu_\ell$ is not soft, so the off-shell dependence does not drop out. \status{interpretation}
+
+\subsection{Three-nucleon forces}\label{sec:3n}
 With two-body forces only, light nuclei are underbound and nuclear matter saturates at the wrong density. The leading physical mechanism for a three-body force is the excitation of a nucleon to a $\Delta$ by one pion and its de-excitation by another (Fujita--Miyazawa). The Urbana IX force has the form
 \begin{equation}
   V^{\rm UIX}_{ijk}=A_{2\pi}V^{2\pi}_{ijk}+U_0V^{R}_{ijk},
@@ -405,7 +443,7 @@ the equation stays scalar and the form factor acts as a regulator. A general $V(
 \begin{equation}
   G_{ij}=V_{ij}+\sum_lV_{il}\,\frac{w_lQ_l}{\omega-e_l}\,G_{lj}\quad\Longleftrightarrow\quad(1-VW)\,G=V,
 \end{equation}
-a linear solve. \emph{On shell}, $\omega$ equals the energy of the incoming pair. \emph{Half on shell}, $\omega$ is fixed by the incoming pair while $k'$ is free; this is the object probed by a virtual leg in modified Urca. For $P\neq0$ the projector depends on $\bm P$ and is usually angle-averaged.
+a linear solve. \emph{On shell}, $\omega$ equals the energy of the incoming pair and $|\bm k'|=|\bm k|$. \emph{Half on shell}, $\omega$ is fixed by the incoming pair while $k'$ is free (Section~\ref{sec:av18}); this is the object probed by a virtual leg in modified Urca. For $P\neq0$ the projector depends on $\bm P$ and is usually angle-averaged.
 
 \subsection{The Brueckner--Hartree--Fock loop}
 Starting from a reference spectrum, solve for $G$ and average its antisymmetrized diagonal elements over the occupied partners,
@@ -604,11 +642,13 @@ where only the leading term of the boost correction is shown. Li and Schulze use
 \bibitem{sedrakian} A.~Sedrakian, Phys.\ Rev.\ Lett.\ \textbf{133}, 171401 (2024), arXiv:2406.16183.
 \bibitem{vosk} D.~N.~Voskresensky, Lect.\ Notes Phys.\ (Springer, 2001), astro-ph/0101514.
 \bibitem{fieldredefinitions} R.~J.~Furnstahl, H.-W.~Hammer and N.~Tirfessa, Nucl.\ Phys.\ A \textbf{689}, 846 (2001), nucl-th/0010078.
+\bibitem{hpr} C.~Hanhart, D.~R.~Phillips and S.~Reddy, Phys.\ Lett.\ B \textbf{499}, 9 (2001), astro-ph/0003445. \status{pending check}
 \bibitem{av18} R.~B.~Wiringa, V.~G.~J.~Stoks and R.~Schiavilla, Phys.\ Rev.\ C \textbf{51}, 38 (1995), nucl-th/9408016.
 \bibitem{uix} B.~S.~Pudliner et al., Phys.\ Rev.\ Lett.\ \textbf{74}, 4396 (1995), nucl-th/9502031; Phys.\ Rev.\ C \textbf{56}, 1720 (1997), nucl-th/9705009.
 \bibitem{apr} A.~Akmal, V.~R.~Pandharipande and D.~G.~Ravenhall, Phys.\ Rev.\ C \textbf{58}, 1804 (1998), nucl-th/9804027.
 \bibitem{epelbaum} E.~Epelbaum, H.-W.~Hammer and U.-G.~Mei\ss ner, Rev.\ Mod.\ Phys.\ \textbf{81}, 1773 (2009), arXiv:0811.1338.
 \bibitem{gazit} D.~Gazit, S.~Quaglioni and P.~Navr\'atil, Phys.\ Rev.\ Lett.\ \textbf{103}, 102502 (2009), arXiv:0812.4444.
+\bibitem{gezerlis} A.~Gezerlis and J.~Carlson, Phys.\ Rev.\ C \textbf{77}, 032801(R) (2008), arXiv:0711.3006.
 \bibitem{lischulze} Z.~H.~Li and H.-J.~Schulze, Phys.\ Rev.\ C \textbf{78}, 028801 (2008).
 \bibitem{sly4} E.~Chabanat, P.~Bonche, P.~Haensel, J.~Meyer and R.~Schaeffer, Nucl.\ Phys.\ A \textbf{635}, 231 (1998).
 \bibitem{douchin} F.~Douchin and P.~Haensel, Astron.\ Astrophys.\ \textbf{380}, 151 (2001), astro-ph/0111092.
