@@ -43,7 +43,7 @@
 \begin{abstract}
 These notes accompany two lectures. The first explains how nuclear equations of state (EOS) are built: realistic nucleon--nucleon (NN) potentials and three-nucleon forces, chiral effective field theory, Skyrme energy-density functionals and relativistic mean-field (RMF) Lagrangians. It stresses what is derived from symmetry and few-body data and what is fitted to many-body data.
 
-It then identifies what a neutrino reaction rate needs from a nuclear model: the single-particle spectrum (energy versus momentum) and the in-medium two-body amplitude. Section~\ref{sec:spectrum-levels} introduces the free gas, mean field and Brueckner--Hartree--Fock descriptions of the spectrum.
+It then identifies what a neutrino reaction rate needs from a nuclear model: the single-particle spectrum (energy versus momentum) and the in-medium two-body amplitude.
 
 The second lecture treats repeated scattering in the medium (Pauli blocking, Bethe--Goldstone, Brueckner--Hartree--Fock) with an exactly solvable example, and applies these ideas to the modified Urca process, where the calculation combines virtual propagation and an in-medium scattering amplitude.
 
@@ -53,7 +53,24 @@ Six EOSs used in our comparisons serve as examples throughout: SLy4, BSk22, LS22
 \tableofcontents
 
 \section*{How to use these notes}
-Section numbers follow the slides: Sections~\ref{sec:approaches}--\ref{sec:amplitude} correspond to Part~1 and Sections~\ref{sec:medium}--\ref{sec:urca} to Part~2. The notes add the intermediate algebra and the provenance of every model. Units are $\hbar=c=1$ unless a value is quoted in MeV and fm. Statements are labelled, where useful, as \status{established}, \status{interpretation} or \status{pending check}. Numerical results quoted from our six-EOS comparison are zero-width Born calculations with a fixed interaction; they illustrate sensitivities, not predictions.
+The four sections follow the slides:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+notes & slides & topic \\ \midrule
+Section~\ref{sec:approaches} & Part~1, Ia & how nuclear EOS models are built \\
+Section~\ref{sec:amplitude} & Part~1, Ib & what a reaction rate needs: amplitude and spectrum \\
+Section~\ref{sec:medium} & Part~2, IIa & in-medium scattering and a self-consistent EOS \\
+Section~\ref{sec:urca} & Part~2, IIb & neutron-star matter and modified Urca \\ \bottomrule
+\end{tabular}
+\end{center}
+The notes add the intermediate algebra and the provenance of every model. Each section ends with a short summary of its key points.
+
+\emph{Conventions.} Units are $\hbar=c=1$ unless a value is quoted in MeV and fm. The index $q=n,p$ labels the nucleon species. Statements are labelled, where useful, as \status{established}, \status{interpretation} or \status{pending check}. Numerical results from our six-EOS comparison are zero-width Born calculations with a fixed interaction: they illustrate sensitivities, not predictions.
+
+\begin{keypoint}
+\textbf{Question to keep in mind.} Given an EOS table, which ingredients of a neutrino emissivity are \emph{determined} by it, which must be \emph{chosen}, and which must be \emph{calculated}?
+\end{keypoint}
 
 % =====================================================================
 \section{How nuclear EOS models are built}\label{sec:approaches}
@@ -90,7 +107,7 @@ At $T=0$ the chemical potential of the free gas is $\eps(k_F)$, the energy at th
   \eps(k)=\frac{k^2}{2m}+U(k),\qquad
   U(k)=\sum_{\sigma'\tau'}\int_{k'<k_{F\tau'}}\frac{\dd^3k'}{(2\pi)^3}\,\langle\bm k\bm k'|V|\bm k\bm k'\rangle_A .
 \end{equation}
-Near the Fermi surface the spectrum is linear in $k-k_F$:
+Near the Fermi surface the spectrum is linear in $k-k_F$, and its slope defines the effective mass $m^*$:
 \begin{equation}
   \eps(k)\simeq\eps(k_F)+v_F(k-k_F),\qquad
   v_F=\left.\frac{\partial\eps}{\partial k}\right|_{k_F}\equiv\frac{k_F}{m^*}.
@@ -99,29 +116,35 @@ Differentiating $\eps(k)$ gives the effective mass in terms of the slope of the 
 \begin{equation}
   \frac{m^*}{m}=\Big[1+\frac{m}{k_F}\left.\frac{\dd U}{\dd k}\right|_{k_F}\Big]^{-1}.
 \end{equation}
-So the value of $U$ at $k_F$ shifts the energy at the Fermi surface, and its slope $\dd U/\dd k$ changes $m^*$. A momentum-independent field leaves $m^*=m$, as in the contact model of Section~\ref{sec:contact}. Note that direct and exchange are contributions to the field, whereas the shift and $m^*$ describe the resulting spectrum; there is no one-to-one pairing between them.
+So the value of $U$ at $k_F$ shifts the energy at the Fermi surface, and its slope $\dd U/\dd k$ changes $m^*$. A momentum-independent field leaves $m^*=m$, as in the contact model of Section~\ref{sec:contact}.
 
-When the field is quadratic, $U(k)=U_0+\beta k^2$, the parabola is exact:
+Two remarks:
+\begin{itemize}
+  \item This $m^*$, defined by the slope at $k_F$, is the \emph{Landau mass}. Later sections write it $m_L$ (Section~\ref{sec:spectra}); the two symbols mean the same thing.
+  \item Direct and exchange are contributions to the field, whereas the shift and $m^*$ describe the resulting spectrum. There is no one-to-one pairing between them.
+\end{itemize}
+
+When the field is quadratic, $U(k)=\bar U+w\,k^2$, the parabola is exact:
 \begin{equation}
-  \eps(k)=U_0+\frac{k^2}{2m^*},\qquad \frac{m}{m^*}=1+2m\beta .
+  \eps(k)=\bar U+\frac{k^2}{2m^*},\qquad \frac{m}{m^*}=1+2mw .
 \end{equation}
-This is the Skyrme case. In symmetric matter $\beta=[3t_1+t_2(5+4x_2)]\,n/16$, so
+This is the Skyrme case. In symmetric matter $w=[3t_1+t_2(5+4x_2)]\,n/16$, so
 \begin{equation}
   \frac{m}{m^*}=1+\frac{m}{8}\big[3t_1+t_2(5+4x_2)\big]n ,
 \end{equation}
 which gives $m^*/m=0.695$ for SLy4 at $n=0.16\fm^{-3}$ (Section~\ref{sec:skyrme}).
 
-For a density-dependent effective force, such as the Skyrme term $t_3n^\alpha$, the diagonal average above is not the whole field. Differentiating the energy density with respect to the occupations adds a rearrangement term from the density dependence of the force, and the field becomes $U_q=\partial\mathcal E/\partial n_q$ (Section~\ref{sec:spectra}).
+For a density-dependent effective force, such as the Skyrme term $t_3n^\alpha$, the diagonal average above is not the whole field. Differentiating the energy density with respect to the occupations adds a \emph{rearrangement} term from the density dependence of the force, and the field becomes $U_q=\partial\mathcal E/\partial n_q$ (Section~\ref{sec:skyrme}).
 
 \paragraph{3. Brueckner--Hartree--Fock (BHF).} Allow the same pair of nucleons to scatter repeatedly in the medium, and collect these scatterings in an amplitude $G$. Use $G$ in place of $V$ to update the field:
 \begin{equation}
   U(k)=\sum_{\sigma'\tau'}\int_{k'<k_{F\tau'}}\frac{\dd^3k'}{(2\pi)^3}\,\langle\bm k\bm k'|G(\eps_k+\eps_{k'})|\bm k\bm k'\rangle_A .
 \end{equation}
-The new energies enter the propagation between collisions, so recalculate $G$ and repeat. Section~\ref{sec:medium} explains how, and why convergence of the iteration and thermodynamic consistency require separate checks.
+The amplitude $G$ depends on the energies of the intermediate states, and the new field changes those energies. So recalculate $G$ with the new spectrum and repeat, $G\to U\to\eps\to G$, until nothing changes. Section~\ref{sec:medium} explains how, and why convergence of the iteration and thermodynamic consistency require separate checks.
 
 \paragraph{What stays fixed.} At fixed species density the Fermi momentum stays fixed, while the slope and the energy at $k_F$ can change. In the parabolic example the constant shift cancels in $\eps(k)-\eps(k_F)$ for the same species, but the effective mass still changes this difference. That matters for the virtual nucleon in modified Urca. The shift can also change the composition if beta equilibrium is recalculated.
 
-\subsection{The nuclear many-body problem}
+\subsection{The nuclear many-body problem}\label{sec:manybody}
 The starting point is a nonrelativistic Hamiltonian with two- and three-body interactions,
 \begin{equation}
   H=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}V_{ij}+\sum_{i<j<k}V_{ijk}+\cdots .
@@ -148,7 +171,7 @@ On their own these lengths suggest a dilute system, since the core is smaller th
 ratio & value at $n_0$ & meaning \\ \midrule
 $k_Fr_c$ & $\simeq0.7$ & the core is not small on the scale of the nucleon wavelength \\
 $n_0\,\frac{4\pi}{3}r_c^3$ & $\simeq0.08$ & the cores fill little volume: this is not a dense packing \\
-$k_{Fn}|a_{nn}|$ & $\simeq30$ & neutron matter is far from the dilute limit \\ \bottomrule
+$k_{F}|a_{nn}|$ & $\simeq25$--$30$ & far from the dilute limit (25 with the symmetric-matter $k_F$, 30 in neutron matter) \\ \bottomrule
 \end{tabular}
 \end{center}
 A low-density expansion in $k_F|a|$ would require $k_F|a_{nn}|<1$, that is
@@ -249,7 +272,7 @@ Each power of $a$ is one more rescattering, so this is the Born series of the pr
   \item $nn$, $^1S_0$: $a_{nn}=-18.9\fm$ (a virtual state). Convergence needs $k<0.053\fm^{-1}$, a relative energy $k^2/m<0.12$\,MeV.
   \item $np$, $^3S_1$: $a_t=5.42\fm$. The amplitude has a pole at $k=i/a_t$, a bound state with $E_B=1/(ma_t^2)\simeq1.4$\,MeV in this zero-range estimate (the deuteron has 2.2\,MeV). Convergence needs $k<0.18\fm^{-1}$.
 \end{itemize}
-In matter the relevant momenta are of order $k_F\simeq1.3\fm^{-1}$, where $k|a_{nn}|\approx25$.
+In matter the relevant momenta are of order $k_F\simeq1.3$--$1.7\fm^{-1}$, where $k|a_{nn}|\approx25$--$30$.
 
 \paragraph{Remedies.} Both failures require correlations or a softer interaction:
 \begin{itemize}
@@ -427,7 +450,7 @@ It uses both the expected size of the next term and the observed order-by-order 
 
 With $Q\approx0.5$ the error after N$^3$LO is a few percent of the reference scale at $n_0$, and it grows quickly beyond. This is why chiral EFT results for matter are typically trusted up to about $1$--$2\,n_0$, with uncertainties that widen with density. The useful range also depends on the observable, the regulator and the many-body approximation. The power counting for the singular tensor part of one-pion exchange in some partial waves is still debated. \status{representative values; pending check}
 
-\paragraph{Soft interactions.} Chiral interactions are regulated. With cutoffs $\Lambda\approx400$--$500$\,MeV they are soft enough that many-body perturbation theory around Hartree--Fock converges for neutron matter and, with care, for symmetric matter. This is one realization of the ``softer interaction'' remedy of Section~\ref{sec:approaches}: the short-range physics is moved from the wave function into the LECs and the three-body force.
+\paragraph{Soft interactions.} Chiral interactions are regulated. With cutoffs $\Lambda\approx400$--$500$\,MeV they are soft enough that many-body perturbation theory around Hartree--Fock converges for neutron matter and, with care, for symmetric matter. This is one realization of the ``softer interaction'' remedy of Section~\ref{sec:manybody}: the short-range physics is moved from the wave function into the LECs and the three-body force.
 
 \paragraph{Why chiral EFT appears in these lectures.} None of our six EOSs is built from it, but it plays two roles.
 \begin{enumerate}
@@ -513,7 +536,7 @@ and $m_L/m=0.695$, in agreement with the published values (CompOSE: $K_{\rm sym}
 \begin{equation}
   4b\,n_nn_p=b\,n^2(1-\delta^2)\quad\Longrightarrow\quad \frac{E}{A}\supset-b\,n\,\delta^2 .
 \end{equation}
-This contribution is linear in $n$, so it adds to $J$ and $L$ but not to $K_{\rm sym}$. The kinetic term with the bare mass gives, with $E_F=k_F^2/2m$ in symmetric matter,
+This contribution is linear in $n$, so it adds to $J$ and $L$ but not to $K_{\rm sym}$. The $c\,n^{1+s}$ term does not depend on $\delta$ and drops out of all three. The kinetic term with the bare mass gives, with $E_F=k_F^2/2m$ in symmetric matter,
 \begin{equation}
   J_{\rm kin}(n)=\frac13E_F(n)\propto n^{2/3}.
 \end{equation}
@@ -595,7 +618,7 @@ In symmetric matter, with $\Theta_s=3t_1+t_2(5+4x_2)$,
 \begin{equation}
   \frac{m}{m^*}=1+\frac{m\,\Theta_s\,n}{8}.
 \end{equation}
-$\Theta_s>0$ gives $m^*<m$; for SLy4 at $n=0.16\fm^{-3}$, $m^*/m=0.695$.
+$\Theta_s>0$ gives $m^*<m$; for SLy4 at $n=0.16\fm^{-3}$, $m^*/m=0.695$. Because the Skyrme spectrum is an exact parabola, this $m^*$ is also the Landau mass $m_L$.
 
 \paragraph{The $t_3n^\alpha$ term is not a two-body force.} The same algebra with $n^\alpha$ attached gives
 \begin{equation}
@@ -628,9 +651,9 @@ Microscopic information thus enters as a constraint on the bulk curve, not on th
 
 \paragraph{LS220.} The Lattimer--Swesty functional is a bulk Skyrme-like form without momentum dependence:
 \begin{equation}
-  \mathcal E_{\rm int}=an^2+4b\,n_nn_p+c\,n^{1+\delta},\qquad U_q=2an+4bn_{\bar q}+(1+\delta)cn^\delta ,
+  \mathcal E_{\rm int}=an^2+4b\,n_nn_p+c\,n^{1+s},\qquad U_q=2an+4bn_{\bar q}+(1+s)cn^s ,
 \end{equation}
-with $m_L=m$. Its few constants are fixed by chosen saturation properties: $n_0=0.155\fm^{-3}$, $E_0=-16$\,MeV, $K=220$\,MeV (hence the name), and the symmetry energy. Nuclei enter through a compressible liquid-drop model rather than a fit to individual nuclei \cite{schneider}. \status{the data behind the original constants were not re-checked in Lattimer \& Swesty 1991}
+with $m_L=m$. (Lattimer and Swesty call the exponent $\delta$; we write $s$ to avoid a clash with the asymmetry $\delta$, and $\bar q$ is the other species.) Its few constants are fixed by chosen saturation properties: $n_0=0.155\fm^{-3}$, $E_0=-16$\,MeV, $K=220$\,MeV (hence the name), and the symmetry energy. Nuclei enter through a compressible liquid-drop model rather than a fit to individual nuclei \cite{schneider}. \status{the data behind the original constants were not re-checked in Lattimer \& Swesty 1991}
 
 \subsection{Relativistic mean field}\label{sec:rmf}
 \paragraph{The $\sigma$--$\omega$ model.} Nucleons interact by exchanging a scalar--isoscalar $\sigma$ and a vector--isoscalar $\omega$:
@@ -734,7 +757,7 @@ so
 \begin{equation}
   \mu_\omega=\frac{\partial\mathcal E_\omega}{\partial n}=\Gamma_\omega\bar\omega_0+\Gamma'_\omega\bar\omega_0\,n=\Sigma^0_\omega+\Sigma_{R,\omega}.
 \end{equation}
-Without $\Sigma_R$, the Fermi-surface energy $\eps(k_F)$ would differ from the chemical potential $\partial\mathcal E/\partial n$. At $T=0$ the Hugenholtz--van Hove theorem,
+Without $\Sigma_R$, the Fermi-surface energy $\eps(k_F)$ would differ from the chemical potential $\partial\mathcal E/\partial n$. At $T=0$ the Hugenholtz--van Hove theorem, with $E/A$ here \emph{including} the rest mass,
 \begin{equation}
   \eps(k_F)=\frac EA+\frac Pn ,
 \end{equation}
@@ -742,16 +765,22 @@ would fail, and the pressure would be inconsistent. When the couplings depend on
 
 \paragraph{How DD2 was fixed.} DD2 has ten independent parameters fitted to finite nuclei \cite{dd2}: binding energies, spin--orbit splittings, charge and diffraction radii, surface thicknesses, and the neutron skin of $^{208}$Pb, which fixes its relatively small $L$. Experimental neutron and proton masses are used. Its Dirac mass $m_D/m=0.5625$ is needed for the spin--orbit splittings; its Landau mass is $m_L/m=0.6255$.
 
-\paragraph{Why spin--orbit splittings fix the Dirac mass.} At saturation DD2 has
+\paragraph{Why spin--orbit splittings fix the Dirac mass.} At saturation DD2 has a large scalar and a large vector self-energy of opposite sign:
 \begin{equation}
   \Sigma_S=m_D-m\approx-410\ \text{MeV},\qquad \Sigma^0\approx+340\ \text{MeV}.
 \end{equation}
-The vector value follows from $\eps(k_F)=m+E_0\approx923$\,MeV and $\sqrt{k_F^2+m_D^2}=m_L\approx587$\,MeV. In the nonrelativistic reduction of the Dirac equation in a nucleus, the central potential is the small \emph{sum}, while the spin--orbit potential is driven by the large \emph{difference}:
+The vector value follows from the Fermi energy at saturation, where $P=0$:
+\begin{equation}
+  \Sigma^0=\eps(k_F)-\sqrt{k_F^2+m_D^2}\approx(m+E_0)-m_L\approx923-587\ \text{MeV}.
+\end{equation}
+In the nonrelativistic reduction of the Dirac equation in a nucleus, the central potential is the small \emph{sum}, while the spin--orbit potential is driven by the large \emph{difference}:
 \begin{equation}
   V_{\rm central}\simeq\Sigma^0+\Sigma_S\approx-70\ \text{MeV},\qquad
   V_{\rm so}\propto\frac1r\frac{\dd}{\dd r}\big[\Sigma^0(r)-\Sigma_S(r)\big],\quad \Sigma^0-\Sigma_S\approx750\ \text{MeV}.
 \end{equation}
-A smaller $m_D$ means a larger $|\Sigma_S|$ and hence a stronger spin--orbit force, so fits to measured splittings push RMF models to $m_D/m\approx0.55$--$0.6$. This is a strength of the relativistic route: the size of the spin--orbit force comes out of the same fields that bind, whereas Skyrme needs a separate parameter $W_0$. \status{established; numbers approximate}
+A smaller $m_D$ means a larger $|\Sigma_S|$ and hence a stronger spin--orbit force, so fits to measured splittings push RMF models to $m_D/m\approx0.55$--$0.6$.
+
+This is a strength of the relativistic route: the size of the spin--orbit force comes out of the same fields that bind, whereas Skyrme needs a separate parameter $W_0$. \status{established; numbers approximate}
 
 \subsection{The six EOSs at a glance}
 Table~\ref{tab:six} summarizes how each EOS was built. All six reproduce saturation within a few percent, by construction. They differ where they were not constrained:
@@ -778,6 +807,16 @@ BCP & nonlinear RMF & six saturation numbers (analytic) & none & $m_D$, $\Sigma^
 \label{tab:six}
 \end{table}
 
+\begin{keypoint}
+\textbf{Summary of Section~\ref{sec:approaches}.}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item An EOS needs two separate choices: the interaction and the many-body method. Keep the calibration data and the approximation apart when comparing models.
+  \item First-order perturbation theory in a bare realistic $V$ fails (hard core, near-bound states). One needs correlations, a resummation, or a softer, fitted interaction.
+  \item Our six EOSs are fitted functionals: Skyrme (SLy4, BSk22), bulk (LS220), nonlinear RMF (SFHo, BCP) and density-dependent RMF (DD2). Ab initio information enters at most as a constraint on the bulk neutron-matter curve.
+  \item They agree near saturation by construction and differ in the symmetry energy at high density, the effective masses and the momentum dependence of the field.
+\end{itemize}
+\end{keypoint}
+
 % =====================================================================
 \section{What a reaction rate needs: amplitude and spectrum}\label{sec:amplitude}
 
@@ -798,7 +837,8 @@ weak vertex, two-body weak currents & weak vertex & no \\ \bottomrule
 \label{tab:ingredients}
 \end{table}
 
-\paragraph{A consistency check before using tabulated fields.}\label{sec:check} At $T=0$ the energy of a quasiparticle at the Fermi surface equals the chemical potential (Hugenholtz--van Hove):
+\subsection{A consistency check before using tabulated fields}\label{sec:check}
+At $T=0$ the energy of a quasiparticle at the Fermi surface equals the chemical potential (Hugenholtz--van Hove):
 \begin{equation}
   \mu_q=\eps_q(k_{Fq}).
 \end{equation}
@@ -853,7 +893,7 @@ Different models supply $V$ differently:
 \end{itemize}
 Throughout, $\bm k,\bm k'$ at the NN vertex are relative momenta, distinct from $\bm P$ and from the momentum of a virtual single nucleon.
 
-\paragraph{Born of which $V$?} The formula above does not say which potential to insert, and Section~\ref{sec:approaches} showed that the answer matters. First order in a bare realistic potential fails for two reasons:
+\paragraph{Born of which $V$?} The formula above does not say which potential to insert, and Section~\ref{sec:manybody} showed that the answer matters. First order in a bare realistic potential fails for two reasons:
 \begin{itemize}
   \item \emph{the hard core}: the Born series for a repulsive core converges only if
   \begin{equation}
@@ -864,7 +904,7 @@ Throughout, $\bm k,\bm k'$ at the NN vertex are relative momenta, distinct from 
   \begin{equation}
     k|a|<1,
   \end{equation}
-  while in matter $k_F|a_{nn}|\approx25$.
+  while in matter $k_F|a_{nn}|\approx25$--$30$.
 \end{itemize}
 First order is a defensible \emph{model} only for kernels in which these problems have been removed:
 \begin{itemize}
@@ -902,7 +942,7 @@ For identical spinless fermions the Hartree term $gn$ and the Fock term $-gn$ ca
 In this model one number, $g$, fixes both the mean field and the collision kernel. This coincidence is special to the model.
 
 \subsection{Reference spectra and the Landau mass}\label{sec:spectra}
-In the Skyrme route, differentiating the energy density with respect to the occupations gives
+This subsection collects the two forms of the spectrum met in Section~\ref{sec:approaches} and defines one mass that can be compared across them. In the Skyrme route, differentiating the energy density with respect to the occupations gives
 \begin{equation}
   \eps_q(k)=m_q+U_q+\frac{k^2}{2m_{L,q}},
 \end{equation}
@@ -999,14 +1039,22 @@ The published SLy4 does fix all ten parameters, through finite nuclei: gradient 
 
 \emph{RMF parallel.} In the linear $\sigma$--$\omega$ model the mean field depends only on $g_\sigma^2/m_\sigma^2$ and $g_\omega^2/m_\omega^2$. The kernel $V(q)$ also needs the range $1/m_\sigma$. The masses $m_\omega$ and $m_\rho$ are physical, but $m_\sigma$ is a fit parameter; DD2's $m_\sigma=546$\,MeV comes from nuclear surfaces, so again a uniform-matter table cannot supply it.
 
+\begin{keypoint}
+\textbf{Summary of Section~\ref{sec:amplitude}.}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item A rate needs the single-particle spectrum (phase space and the virtual nucleon) \emph{and} the two-body collision kernel. An EOS table gives the first only near $k_F$, and not the second.
+  \item Check the tabulated fields against the chemical potentials before using them; BSk22 protons fail this check.
+  \item Compare models through the Landau mass $m_L$ (the slope at $k_F$). The Dirac mass $m_D$ exists only in RMF and shapes the spectrum away from $k_F$.
+  \item A mean field uses only diagonal, forward matrix elements. Scattering also needs off-diagonal ones, which a uniform-matter table does not fix.
+\end{itemize}
+\end{keypoint}
+
 % =====================================================================
 \section{In-medium scattering and a self-consistent EOS}\label{sec:medium}
 
 \subsection{From Born to a self-consistent EOS}
 
-Table~\ref{tab:born-to-bhf} separates the calculation of the single-particle spectrum from that of the collision amplitude. In Hartree--Fock, the mean field $U_i(k)$ is obtained by summing diagonal antisymmetrized matrix elements over occupied states. The input two-body operator is $V_{NN}$, abbreviated as $V$ below.
-
-Two different objects should not be confused: the matrix $G$ describes scattering of a pair in the medium, while the virtual propagator in modified Urca describes a single intermediate nucleon.
+Table~\ref{tab:born-to-bhf} lists the successive approximations of this section. Each row says what is used for the two-body amplitude and what is recalculated in the single-particle spectrum and the composition. The input two-body operator is $V_{NN}$, abbreviated as $V$ below, and $U_i(k)$ is the mean field of species $i$.
 
 \par\medskip\noindent
 \begin{minipage}{\linewidth}
@@ -1025,26 +1073,25 @@ BHF with a recalculated EOS and beta equilibrium & Evaluate $G$ on the new equil
 \end{minipage}
 \par\medskip
 
-At fixed species density $n_i$ the Fermi momentum
-\begin{equation}
-  k_{Fi}=(3\pi^2 n_i)^{1/3}
-\end{equation}
-stays fixed, while the slope $v_{Fi}=\partial\varepsilon_i/\partial k|_{k_{Fi}}$ and the Landau mass $m_{L,i}=k_{Fi}/v_{Fi}$ can change. In cold matter transparent to neutrinos, the composition follows from
-\begin{equation}
-  \mu_n-\mu_p=\mu_e,\qquad n_p=n_e+n_\mu ,
-\end{equation}
-with $\mu_\mu=\mu_e$ when muons are present.
-
-Convergence at fixed composition and thermodynamic consistency are separate checks. Compare the Fermi-surface energies with the chemical potentials from derivatives of the energy density; in BHF their discrepancy can signal missing rearrangement contributions \cite{czerski}. The weak current and its possible two-body terms remain additional inputs to the rate.
+Two things to keep in mind when reading the table:
+\begin{itemize}
+  \item At fixed species density $n_i$ the Fermi momentum $k_{Fi}=(3\pi^2n_i)^{1/3}$ stays fixed. Only the spectrum (its shift and its slope, the Landau mass) changes.
+  \item Only the last row changes the composition. In cold matter transparent to neutrinos it follows from beta equilibrium and charge neutrality,
+  \begin{equation}
+    \mu_n-\mu_p=\mu_e,\qquad n_p=n_e+n_\mu ,
+  \end{equation}
+  with $\mu_\mu=\mu_e$ when muons are present.
+\end{itemize}
+In every row the weak current, including possible two-body terms, remains a separate input to the rate.
 
 \subsection{Bethe--Goldstone equation}
-When the pair scatters repeatedly inside the medium, each intermediate state must lie outside the Fermi seas. Summing the ladder series
+When the pair scatters repeatedly inside the medium, each intermediate state must lie outside the Fermi seas. Between two collisions the pair propagates with the Pauli-blocked two-particle propagator
 \begin{equation}
-  V+VRV+VRVRV+\cdots
+  R(\omega)=\frac{Q}{\omega-\eps_1-\eps_2+i0^+}.
 \end{equation}
-gives the Bethe--Goldstone equation
+Summing the ladder series $V+VRV+VRVRV+\cdots$ gives the Bethe--Goldstone equation
 \begin{equation}
-  G(\omega)=V+V\,\frac{Q}{\omega-\eps_1-\eps_2+i0^+}\,G(\omega).
+  G(\omega)=V+V\,R(\omega)\,G(\omega).
 \end{equation}
 Here:
 \begin{itemize}
@@ -1052,14 +1099,14 @@ Here:
   \item $\eps_{1,2}$ are the intermediate single-particle energies, so the spectrum enters again;
   \item $Q$ projects onto pairs with both nucleons above their Fermi seas.
 \end{itemize}
-Born is the first term. For a general $V(\bm k',\bm k)$ it is an integral equation in the intermediate relative momentum.
+Born is the first term. In vacuum ($Q\to1$, free energies) this is the Lippmann--Schwinger equation of Section~\ref{sec:manybody}. For a general $V(\bm k',\bm k)$ it is an integral equation in the intermediate relative momentum.
 
 \subsection{The contact ladder}
 Return to the model of Section~\ref{sec:contact}, with total momentum $P=0$ and incoming momenta $\pm k$, $0<k<k_F$. The relative motion has reduced mass $m/2$, so
 \begin{equation}
   \omega=\frac{k^2}{m}+2U,\qquad E_{\rm int}(q)=\frac{q^2}{m}+2U
 \end{equation}
-for the starting energy and an intermediate pair $\pm q$: the constant HF shifts cancel. Pauli blocking requires $|q|>k_F$. Because the force is a contact, $G$ does not depend on $k'$, and the equation becomes algebraic,
+for the starting energy and an intermediate pair $\pm q$, where $U=gk_F/\pi$ is the Hartree shift of Section~\ref{sec:contact}. The constant shifts cancel in the denominator. Pauli blocking requires $|q|>k_F$. Because the force is a contact, $G$ does not depend on $k'$, and the equation becomes algebraic,
 \begin{equation}
   G=g+g\,I(k)\,G,
 \end{equation}
@@ -1124,7 +1171,7 @@ A general $V(k',k)$ couples the intermediate momenta. With quadrature points $q_
 \begin{equation}
   G_{ij}=V_{ij}+\sum_lV_{il}\,\frac{w_lQ_l}{\omega-e_l}\,G_{lj}\quad\Longleftrightarrow\quad(1-VW)\,G=V,
 \end{equation}
-a linear solve. Two kinematic cases matter:
+where $e_l$ is the energy of the intermediate pair at $q_l$, and $W$ is the diagonal matrix with entries $w_lQ_l/(\omega-e_l)$. Solving for $G$ is a single linear solve. (Here $i,j,l$ label quadrature points, not particles.) Two kinematic cases matter:
 \begin{itemize}
   \item \emph{on shell}: $\omega$ equals the energy of the incoming pair and $|\bm k'|=|\bm k|$;
   \item \emph{half on shell}: $\omega$ is fixed by the incoming pair while $k'$ is free (Section~\ref{sec:av18}). This is the object probed by a virtual leg in modified Urca.
@@ -1133,8 +1180,9 @@ For $P\neq0$ the projector depends on $\bm P$ and is usually angle-averaged.
 
 \subsection{The Brueckner--Hartree--Fock loop}
 Starting from a reference spectrum, solve for $G$ and average its antisymmetrized diagonal elements over the occupied partners,
+as in Section~\ref{sec:spectrum-levels},
 \begin{equation}
-  U_q(k)=\sum_{k'<k_F}\langle\bm k\bm k'|G(\eps_k+\eps_{k'})|\bm k\bm k'\rangle_A,
+  U_q(k)=\sum_{\sigma'\tau'}\int_{k'<k_{F\tau'}}\frac{\dd^3k'}{(2\pi)^3}\,\langle\bm k\bm k'|G(\eps_k+\eps_{k'})|\bm k\bm k'\rangle_A,
 \end{equation}
 then recompute the spectrum and iterate. Partners have all possible total momenta, so the contact example needs $G$ at $P\neq0$. Dirac--Brueckner--Hartree--Fock additionally treats the relativistic Dirac self-energy and spinors \cite{vandalen}.
 
@@ -1144,7 +1192,7 @@ After convergence, compute the energy density and its derivatives, and compare w
 \end{equation}
 In an exact theory they coincide (Hugenholtz--van Hove theorem). BHF violates the theorem because rearrangement terms from the density dependence of $G$ and of the Pauli operator are missing \cite{czerski}; explicit density-dependent couplings add their own rearrangement.
 
-Convergence of the loop and thermodynamic consistency are different tests. Only after both, solve $\beta$ equilibrium with free electrons and muons and recompute the direct-Urca threshold.
+Convergence of the loop and thermodynamic consistency are different tests: the first says the iteration has settled, the second whether the result is a consistent thermodynamics. Only after both, solve $\beta$ equilibrium with free electrons and muons and recompute the direct-Urca threshold (last row of Table~\ref{tab:born-to-bhf}).
 
 \subsection{What changes beyond the original fit}
 \emph{Skyrme route.} Iterated zero-range terms with derivatives give divergent momentum integrals; Pauli blocking only removes low momenta. The full Skyrme second-order energy diverges as $\Lambda^5$ \cite{moghrabi}. The steps are:
@@ -1157,6 +1205,16 @@ Convergence of the loop and thermodynamic consistency are different tests. Only 
 \emph{RMF route.} Specify a particle--particle kernel and its relativistic reduction (Dirac bilinears, energy transfer, exchange, tensor terms) before iterating it. Reusing Hartree-fitted couplings in a ladder can double-count correlations absorbed in the fit and shift the saturation and symmetry properties. A relativistic Brueckner recalculation yields a new EOS to recalibrate.
 
 In both routes, a fitted functional is an effective interaction for its own approximation.
+
+\begin{keypoint}
+\textbf{Summary of Section~\ref{sec:medium}.}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item In the medium, repeated scattering of a pair is summed into $G=V+VRG$. Pauli blocking removes the low-lying intermediate states, and the spectrum enters through the energy denominators.
+  \item The contact ladder shows the main effects in closed form: $G<g$ for a repulsive force, $G$ is real below $k_F$, and $G\to0$ at the Fermi surface.
+  \item In BHF the same $G$ gives the field, so spectrum and amplitude are consistent. Convergence and thermodynamic consistency must be checked separately.
+  \item Iterating a functional fitted in HF or Hartree changes its approximation: regulate, check the cutoff dependence, and refit.
+\end{itemize}
+\end{keypoint}
 
 % =====================================================================
 \section{Application to neutron-star matter and Urca}\label{sec:urca}
@@ -1201,8 +1259,9 @@ The two factors need different inputs:
   \begin{equation}
     M=\sum_{\rm orderings}(\text{weak vertex})\times G_{\rm virtual}\times T\ \pm\ \text{exchange},\qquad G_{\rm virtual}=\frac{1}{\omega-\eps(k)},
   \end{equation}
-  where $G_{\rm virtual}$ requires the spectrum \emph{off} the Fermi surface and $T$ is the two-body amplitude.
+  where $\omega$ is the energy available to the virtual nucleon, $G_{\rm virtual}$ requires the spectrum \emph{off} the Fermi surface, and $T$ is the two-body amplitude.
 \end{itemize}
+Do not confuse the two uses of the letter $G$: the in-medium amplitude $G$ of Section~\ref{sec:medium} describes the scattering of a \emph{pair}, while the propagator $G_{\rm virtual}$ (below, $G_A$ and $G_B$) describes a \emph{single} intermediate nucleon. In a full calculation $T$ itself can be the half-on-shell $G$.
 
 For orientation, the FM79 neutron branch is usually quoted in the form of Yakovlev et al.\ \cite{yakovlev},
 \begin{equation}
@@ -1304,16 +1363,20 @@ The ratio grows as $\delta p$ decreases. At $0.30\fm^{-3}$ in the electron chann
 \begin{equation}
   \beta_{\rm eff}(d)=\frac{\langle|M[V_{\pi,d}+V_{\rm rest}]|^2\rangle}{\langle|M[V_\pi+V_{\rm rest}]|^2\rangle},
 \end{equation}
-at $0.30\fm^{-3}$ (electron channel, with $\rho$), and switching from fixed to medium denominators, gives:
+at $0.30\fm^{-3}$ (electron channel, $d=0.70\fm$, with $\rho$), and switching from fixed to medium denominators, gives:
 \begin{center}\small
-\begin{tabular}{@{}lcc@{}}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-EOS & fixed denominators & medium denominators \\ \midrule
-BCP & 0.631 & 0.936 \\
-SLy4 & 0.601 & 0.727 \\
-LS220 & 0.628 & 0.895 \\ \bottomrule
+EOS & medium/fixed rate & $\beta_{\rm eff}$, fixed denominators & $\beta_{\rm eff}$, medium denominators \\ \midrule
+BCP & 7.6 & 0.631 & 0.936 \\
+RG(SLy4) & 4.0 & 0.601 & 0.727 \\
+LS220 & 28.7 & 0.628 & 0.895 \\
+SFHo & 5.2 & 0.605 & 0.770 \\
+DD2 & 4.4 & 0.621 & 0.862 \\
+BSk22 & 25.8 & 0.641 & 1.048 \\ \bottomrule
 \end{tabular}
 \end{center}
+With fixed denominators all six give $\beta_{\rm eff}\approx0.60$--$0.64$, close to FM79. With medium denominators the spread is much larger.
 Changing the denominators reweights the angular configurations and their interference. A ratio above one is possible and does not mean that the cutoff strengthens the potential. For BSk22 the propagator test uses a parabola anchored at the Fermi surface, because of an unresolved discrepancy in its tabulated proton potential (up to 33\,MeV). \status{pending check}
 
 \subsection{Relating the published calculations}
@@ -1322,7 +1385,7 @@ Changing the denominators reweights the angular configurations and their interfe
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.26\textwidth}@{}}
 \toprule
 work & strong interaction & virtual nucleon & medium and response \\ \midrule
-FM79 \cite{fm79} & OPE; $\rho$ only for $nn\nu\bar\nu$; correlations via $\beta$ & $\mp1/\omega$ & quasiparticle masses; neutron branch, electrons \\
+FM79 \cite{fm79} & OPE; $\rho$ only for $nn\nu\bar\nu$; correlations via $\beta$ & $\mp1/\mu_\ell$ & quasiparticle masses; neutron branch, electrons \\
 Bottaro et al.\ \cite{bottaro} & Born with $\pi+\rho$ + contacts; direct, exchange, interference; no triangular approximation & keeps $\mp1/\mu_\ell$ & one-body weak current \\
 Shternin et al.\ \cite{shternin} & BHF $G$ from AV18 + effective UIX, half on shell & quasiparticle denominator, BHF $m_L$ parabola & near-threshold enhancement \\
 Alford et al.\ \cite{alford} & no explicit spectator amplitude & --- & nucleon-width approximation \\
@@ -1347,6 +1410,17 @@ Guidelines for the comparison:
 \end{itemize}
 A Bottaro-Born versus Shternin-$G$ comparison changes both interaction and resummation, and is not a clean test of either. The $\sigma\omega\rho$ kernel lacks the pion tensor content of Bottaro; that difference deserves its own interpretation.
 
+\begin{keypoint}
+\textbf{Summary of Section~\ref{sec:urca}.}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item A fitted EOS inherits a bulk energy curve, not an interaction kernel.
+  \item In the FM79-type formula the Landau masses alone change the rate by a factor of about 15 across our six EOSs.
+  \item The virtual nucleon makes modified Urca sensitive to the spectrum off the Fermi surface and to the half-on-shell amplitude. Near the direct-Urca threshold, zero-width denominators give large enhancements that measure sensitivity, not a prediction.
+  \item A correlation factor such as FM79's $\beta_n$ belongs to the calculation it was computed in; it is not transferable.
+  \item Published calculations make different, overlapping approximations. Compare them one change at a time.
+\end{itemize}
+\end{keypoint}
+
 \subsection{Exercises}
 \begin{enumerate}
   \item A DD2 table gives $m_{D,q}$, $\Sigma^0_q$ and $Y_q$. Which parts of the modified-Urca diagram can you compute?\\
@@ -1358,7 +1432,7 @@ A Bottaro-Born versus Shternin-$G$ comparison changes both interaction and resum
   \item Which datum fixed $U_0$ in UIX, and why is it a many-body datum?
   \item Show that the linear $\sigma$--$\omega$ model with two parameters fitted to $(n_0,E_0)$ predicts $K$ and $m_D$. Why is $K$ so large?
   \item Derive Eq.~\eqref{eq:skyrme-pnm} from the energy density of Appendix~\ref{app:skyrme-ed}.
-  \item Derive the square-barrier scattering length $a=r_c[1-\tanh(x)/x]$ of Section~\ref{sec:approaches} and show that its expansion in $V_0$ converges only for $x<\pi/2$.
+  \item Derive the square-barrier scattering length $a=r_c[1-\tanh(x)/x]$ of Section~\ref{sec:manybody} and show that its expansion in $V_0$ converges only for $x<\pi/2$.
 \end{enumerate}
 
 \subsection{Status of the main statements}
