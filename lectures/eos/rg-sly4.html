@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RG(SLy4) with opacities</title>
+  <link rel="stylesheet" href="../notes.css">
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">urca-eos home</a></nav>
+    <h1 id="rgsly4-con-opacidades">RG(SLy4) with opacities</h1>
+<p><a href="https://compose.obspm.fr/eos/148">CompOSE 148</a>, extended edition. The EOS ZIP matches the <a href="https://compose.obspm.fr/download/3D/Raduta/Neutrinos/Extended_version/eos.zip_checksum.txt">published SHA-256</a>. It contains Landau masses and single-particle potentials for neutrons and protons. CompOSE distributes the opacities separately.</p>
+<h2 id="reconstrucción-del-espectro">Spectrum reconstruction</h2>
+<p>We evaluated 720 nodes at 0.1 MeV, from 0.163124 to 1.5 fm⁻³, with no nuclear abundances and with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Y</mi><mi>p</mi></msub><mo>&#x0003D;</mo><msub><mi>Y</mi><mi>q</mi></msub></mrow></math>. We checked the degenerate dispersion relation <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>m</mi><mo>&#x0002B;</mo><msup><mi>p</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><msub><mi>m</mi><mi>L</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>U</mi></mrow></math> against the tabulated chemical potentials.</p>
+<table>
+<thead>
+<tr>
+<th>Maximum error</th>
+<th style="text-align: right;">Neutron</th>
+<th style="text-align: right;">Proton</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absolute chemical potential</td>
+<td style="text-align: right;">0,05258 MeV</td>
+<td style="text-align: right;">0,02985 MeV</td>
+</tr>
+<tr>
+<td>Relative density on inversion of the dispersion relation</td>
+<td style="text-align: right;">4,44 × 10⁻⁵</td>
+<td style="text-align: right;">1,07 × 10⁻³</td>
+</tr>
+</tbody>
+</table>
+<h2 id="equilibrio-beta-frío-y-umbral">Cold beta equilibrium and threshold</h2>
+<p>Charge neutrality was imposed with free electrons and muons. Effective masses and potentials were interpolated in logarithmic density and charge fraction.</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th style="text-align: right;">Cubic interpolation</th>
+<th style="text-align: right;">Linear interpolation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electron</td>
+<td style="text-align: right;">1,41170 fm⁻³</td>
+<td style="text-align: right;">1,45002 fm⁻³</td>
+</tr>
+<tr>
+<td>Muon</td>
+<td style="text-align: right;">1,49671 fm⁻³</td>
+<td style="text-align: right;">1,49823 fm⁻³</td>
+</tr>
+</tbody>
+</table>
+<p>These are kinematic crossings of the table in the degenerate limit. The electron crossing is sensitive to interpolation, and the muon crossing lies close to the last node (1.5 fm⁻³). This evaluation does not establish whether either threshold is reached in a stable star.</p>
+<h2 id="reproducción">Reproduction</h2>
+<p>The <a href="data/rg-sly4-beta.csv">CSV trajectory</a> uses cubic interpolation and retains both crossing points. It requires the <a href="https://compose.obspm.fr/download/3D/Raduta/Neutrinos/Extended_version/eos.zip">CompOSE ZIP</a>, NumPy, SciPy, and the previous project's lepton routines (revision <code>282ccf1</code>).</p>
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_skyrme.py external_eos/rg.zip ../urca-dd2-research eos/data/rg-sly4-beta.csv
+</code></pre>
+  </main>
+</body>
+</html>

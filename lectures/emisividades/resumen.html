@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Initial study of six EOSs</title>
+  <link rel="stylesheet" href="../notes.css">
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">urca-eos home</a></nav>
+    <h1>Initial study of six EOSs</h1>
+    <p>BCP, RG(SLy4), LS220, SFHo, DD2, and BSk22 are compared along their cold trajectories. Born-level and correlation calculations were performed at 0.20, 0.30, and 0.38 fm⁻³ for 35 EOS–density–channel combinations below the direct-Urca threshold.</p>
+
+    <h2>Direct-Urca thresholds</h2>
+    <p>Baryon density in fm⁻³. “Closed” indicates that the channel did not cross the threshold along the evaluated trajectory. These are kinematic thresholds; whether they are accessible in stable stars depends on the stellar model. The RG(SLy4) electron-channel crossing is sensitive to interpolation.</p>
+    <table><thead><tr><th scope="col">EOS</th><th scope="col">Electron</th><th scope="col">Muon</th></tr></thead><tbody>
+<tr><th scope="row"><a href="../eos/bcp-nlrmf-n.html">BCP</a></th><td>0,5065</td><td>Closed</td></tr>
+<tr><th scope="row"><a href="../eos/rg-sly4.html">RG(SLy4)</a></th><td>1,4117</td><td>1,4967</td></tr>
+<tr><th scope="row"><a href="../eos/ls220.html">LS220</a></th><td>0,4074</td><td>0,4990</td></tr>
+<tr><th scope="row"><a href="../eos/sfho.html">SFHo</a></th><td>Closed</td><td>Closed</td></tr>
+<tr><th scope="row"><a href="../eos/dd2.html">DD2</a></th><td>Closed</td><td>Closed</td></tr>
+<tr><th scope="row"><a href="../eos/bsk22.html">BSk22</a></th><td>0,3324</td><td>0,3901</td></tr>
+</tbody></table>
+
+    <h2>Emissivities at 0.30 fm⁻³</h2>
+    <p>The three emissivity columns report
+    <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>Q</mi><msubsup><mi>T</mi><mn>9</mn><mn>8</mn></msubsup></mfrac></math>
+    in units of 10²⁰ erg cm⁻³ s⁻¹. “In-medium/fixed” is the factor arising from changing the Born propagator while keeping the Bottaro interaction unchanged. Both β factors are obtained by cutting off the pion contribution at 0.70 fm, each relative to its own uncut calculation. Fixed-propagator Born starts from the amplitude without the historical β factor. Cutoff in-medium Born combines the propagator change and the in-medium β from the same calculation. FM79 retains its original normalization and historical β.</p>
+    <table><thead><tr><th scope="col">EOS</th><th scope="col">Channel</th><th scope="col">FM79</th><th scope="col">Fixed Born</th><th scope="col">In-medium/fixed</th><th scope="col">Fixed β</th><th scope="col">In-medium β</th><th scope="col">Cutoff in-medium Born</th></tr></thead><tbody>
+<tr><th scope="row">BCP</th><td>e</td><td>3,32</td><td>2,54</td><td>7,641</td><td>0,631</td><td>0,936</td><td>18,13</td></tr>
+<tr><th scope="row">BCP</th><td>μ</td><td>2,59</td><td>1,91</td><td>3,620</td><td>0,629</td><td>0,791</td><td>5,48</td></tr>
+<tr><th scope="row">RG(SLy4)</th><td>e</td><td>2,37</td><td>1,66</td><td>4,003</td><td>0,601</td><td>0,727</td><td>4,82</td></tr>
+<tr><th scope="row">RG(SLy4)</th><td>μ</td><td>1,69</td><td>1,14</td><td>2,590</td><td>0,599</td><td>0,649</td><td>1,92</td></tr>
+<tr><th scope="row">LS220</th><td>e</td><td>38,66</td><td>29,34</td><td>28,674</td><td>0,628</td><td>0,895</td><td>752,99</td></tr>
+<tr><th scope="row">LS220</th><td>μ</td><td>29,99</td><td>22,01</td><td>13,737</td><td>0,627</td><td>0,776</td><td>234,61</td></tr>
+<tr><th scope="row">SFHo</th><td>e</td><td>9,72</td><td>6,86</td><td>5,175</td><td>0,605</td><td>0,770</td><td>27,35</td></tr>
+<tr><th scope="row">SFHo</th><td>μ</td><td>7,03</td><td>4,80</td><td>3,398</td><td>0,603</td><td>0,686</td><td>11,18</td></tr>
+<tr><th scope="row">DD2</th><td>e</td><td>2,88</td><td>2,14</td><td>4,388</td><td>0,621</td><td>0,862</td><td>8,09</td></tr>
+<tr><th scope="row">DD2</th><td>μ</td><td>2,19</td><td>1,57</td><td>2,513</td><td>0,619</td><td>0,746</td><td>2,95</td></tr>
+<tr><th scope="row">BSk22</th><td>e</td><td>5,57</td><td>4,39</td><td>25,766</td><td>0,641</td><td>1,048</td><td>118,69</td></tr>
+<tr><th scope="row">BSk22</th><td>μ</td><td>4,45</td><td>3,40</td><td>7,427</td><td>0,640</td><td>0,870</td><td>21,96</td></tr>
+</tbody></table>
+
+    <h2>Interpreting the differences</h2>
+    <p>The LS220 FM79 curve is particularly sensitive to the use of the bare mass as its Landau mass. For BSk22, FM79 uses the tabulated masses and composition. The BSk22 propagator and β calculations instead use a parabola anchored at the Fermi surface because of the discrepancy in the proton potential. Large Born enhancements near direct Urca arise from zero-width propagators. The Born-level NN interaction is held fixed across models, so the curves do not constitute a self-consistent microscopic response for each EOS.</p>
+    <p><a href="resumen-estudio.csv">CSV of all 35 combinations</a> · <a href="index.html">FM79 curves</a> · <a href="propagador-amplitud.html">Propagator test</a> · <a href="beta-correlaciones.html">β recalculation</a></p>
+    <p>To regenerate the CSV from the study outputs, run <code>python3 emisividades/resumen_estudio.py ../urca-dd2-research</code> from the repository root.</p>
+  </main>
+</body>
+</html>

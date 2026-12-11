@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Separate tests of the virtual propagator and NN interaction</title>
+  <link rel="stylesheet" href="../notes.css">
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">urca-eos home</a></nav>
+    <h1 id="pruebas-separadas-del-propagador-virtual-y-de-la-interacción-nn">Separate tests of the virtual propagator and NN interaction</h1>
+<p>The cold trajectories of all six EOSs were retained. Both lepton channels were evaluated at 0.20, 0.30, and 0.38 fm⁻³, excluding channels above the direct-Urca threshold (the BSk22 electron channel at 0.38 fm⁻³). The two tests quantify different components of the amplitude.</p>
+<h2 id="propagador-virtual">Virtual propagator</h2>
+<p>In the direct diagrams A and B, the constant denominator of magnitude <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mi>&#x02113;</mi></msub></mrow></math> was replaced by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, for the virtual proton (A) or virtual neutron (B). We averaged</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x027E8;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mfrac><mrow><msub><mi>&#x003BC;</mi><mi>&#x02113;</mi></msub></mrow><mrow><msub><mi>&#x003BC;</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">&#x027E9;</mo></mrow><mo>&#x0002E;</mo></mrow></math></div>
+<p>The measures are uniform in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> for A and in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>k</mi><mn>2</mn></msup></mrow></math> for B, following Eqs. (8) and (9) of Shternin et al. We used a relativistic mean-field spectrum for BCP and a parabolic spectrum for RG(SLy4) and LS220. The constant shift for a given species cancels in the energy difference. The medium composition still enters through the Fermi momenta. Quadrature reproduces the analytical parabolic expressions and agrees between 64 and 128 nodes to a relative tolerance of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup></mrow></math>. <a href="https://arxiv.org/html/1807.06569#S2.SS1">Shternin et al., Section 2.1</a></p>
+<h2 id="interacción-nn-con-propagador-fijo">NN interaction with fixed propagator</h2>
+<p>In Bottaro's nontriangular angular integral, one-pion exchange plus contact terms was compared against pion and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> exchange with the same contact terms. The external spectrum, one-body current, fixed denominator, and spin average were retained, including the exchange and interference terms of the reference code. The common integrated squared amplitude was recovered by multiplying each integral by its own triangular reference before taking the ratio. This also accounts for the change in the triangular reference when adding <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math>. When the Sobol sample was increased from <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>14</mn></mrow></msup></mrow></math> to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>16</mn></mrow></msup></mrow></math> points, the ratio changed by less than <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>8</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math> in relative terms. <a href="https://arxiv.org/abs/2406.18640">Bottaro et al., Section 3</a></p>
+<h2 id="resultado-ilustrativo-a-038-fm³">Illustrative result at 0.38 fm⁻³</h2>
+<table>
+<thead>
+<tr>
+<th>EOS, electron channel</th>
+<th style="text-align: right;">Δp (MeV/c)</th>
+<th style="text-align: right;">A, virtual proton</th>
+<th style="text-align: right;">B, virtual neutron</th>
+<th style="text-align: right;">Integrated squared amplitude with ρ / without ρ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BCP</td>
+<td style="text-align: right;">14,88</td>
+<td style="text-align: right;">14,58</td>
+<td style="text-align: right;">15,60</td>
+<td style="text-align: right;">0,539</td>
+</tr>
+<tr>
+<td>RG(SLy4)</td>
+<td style="text-align: right;">84,46</td>
+<td style="text-align: right;">3,60</td>
+<td style="text-align: right;">1,30</td>
+<td style="text-align: right;">0,493</td>
+</tr>
+<tr>
+<td>LS220</td>
+<td style="text-align: right;">8,78</td>
+<td style="text-align: right;">166,87</td>
+<td style="text-align: right;">98,94</td>
+<td style="text-align: right;">0,543</td>
+</tr>
+</tbody>
+</table>
+<p>The A and B values are averages of the <strong>squared propagator</strong> for each direct diagram and show the sensitivity to a nearly on-shell virtual state. The ratio with and without <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> uses the fixed propagator. A combined emissivity calculation requires introducing both denominators, with their signs and momenta, into the direct, exchange, and interference terms <strong>before</strong> the angular average is taken. Nor does this test calculate an in-medium scattering matrix consistent with each EOS.</p>
+<p>The table at 0.38 fm⁻³ retains the example using the original three EOSs. The common comparison of all six EOSs is in the <a href="resumen.html">study summary</a>.</p>
+<h2 id="datos-y-reproducción">Data and reproduction</h2>
+<p>The <a href="pruebas-interaccion.csv">CSV</a> contains all 35 cases. The <a href="pruebas_interaccion.py">script</a> uses the angular traces and parabolic expressions from the previous repository, revision <code>282ccf1</code>. From the urca-eos repository root:</p>
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 emisividades/pruebas_interaccion.py ../urca-dd2-research
+</code></pre>
+    <p><a href="propagador-amplitud.html">Virtual propagators within the amplitude and interference</a></p>
+  </main>
+</body>
+</html>

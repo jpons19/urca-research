@@ -1,0 +1,151 @@
+% Backup slides and references shared by urca-lecture1.tex and urca-lecture2.tex.
+% =====================================================================
+\appendix
+\section{Appendix}
+
+\begin{frame}{A1. Skyrme pseudopotential in momentum space}
+  Before antisymmetrization, total-momentum delta suppressed, $P_\sigma=\tfrac12(1+\bm\sigma_1\!\cdot\bm\sigma_2)$:
+  \[
+  \begin{aligned}
+    V={}&t_0(1+x_0P_\sigma)+\tfrac12t_1(1+x_1P_\sigma)(k'^2+k^2)+t_2(1+x_2P_\sigma)\,\bm k'\!\cdot\bm k\\
+    &+\tfrac16t_3(1+x_3P_\sigma)\,n^\alpha+iW_0(\bm\sigma_1+\bm\sigma_2)\cdot(\bm k'\times\bm k)
+  \end{aligned}
+  \]
+  \small
+  \begin{columns}[T]
+    \begin{column}{.5\textwidth}
+      \textbf{SLy4} (MeV, fm): $t_0=-2488.913$, $t_1=486.818$, $t_2=-546.395$, $t_3=13777$; $x_0=0.834$, $x_1=-0.344$, $x_2=-1$, $x_3=1.354$; $\alpha=1/6$, $W_0=123\MeV\fm^5$. (Chabanat et al.\ 1998)
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \textbf{BSk22} adds $\tfrac12t_4(1+x_4P_\sigma)n^\beta(k'^2+k^2)+t_5(1+x_5P_\sigma)n^\gamma\bm k'\!\cdot\bm k$, with $\beta=\tfrac12$, $\gamma=\tfrac1{12}$, $t_4=-100$, $x_4=2$, $t_5=-150$, $x_5=-11$. Here $t_2\simeq0$ but $t_2x_2=-1396.13\MeV\fm^5$: keep both. \status{verify full set vs Goriely et al.\ 2013}
+    \end{column}
+  \end{columns}
+  \vspace{.3em}
+  {\footnotesize $W_0$ vanishes in the uniform unpolarized mean field but contributes to finite-angle scattering.}
+\end{frame}
+
+\begin{frame}{A2. Skyrme energy density and HF spectrum}
+  Uniform unpolarized matter, $\tau=\tau_n+\tau_p$:
+  \[
+    \mathcal E_{\rm dens}=\tfrac{t_0}{4}\Big[(2+x_0)n^2-(1+2x_0)\sum_jn_j^2\Big]+\tfrac{t_3}{24}n^\alpha\Big[(2+x_3)n^2-(1+2x_3)\sum_jn_j^2\Big]
+  \]
+  \[
+    \mathcal E_{\rm mom}=\tfrac18\Big(A\,n\tau+B\sum_jn_j\tau_j\Big),\quad A=t_1(2+x_1)+t_2(2+x_2),\ B=t_2(1+2x_2)-t_1(1+2x_1)
+  \]
+  \[
+    \frac{1}{2m_{L,q}}=\frac{1}{2m_q}+\frac{An+Bn_q}{8},\qquad
+    U_q=\frac{\partial\mathcal E_{\rm dens}}{\partial n_q}+\frac{A\tau+B\tau_q}{8}+\frac{A'n\tau+B'\sum_jn_j\tau_j}{8}
+  \]
+  \small
+  \begin{itemize}
+    \item $t_3n^\alpha$ gives rearrangement inside $\partial\mathcal E_{\rm dens}/\partial n_q$. For SLy4 $A'=B'=0$; for BSk22 $A,B$ depend on $n$ via $t_4,t_5$.
+    \item Check (symmetric matter, $n=0.16\fm^{-3}$): $A=259.8$, $B=394.5\MeV\fm^5$ give $m_L/m\simeq0.69$, the SLy4 value.
+    \item LS220: $\mathcal E_{\rm int}=an^2+4bn_nn_p+cn^{1+\delta}$, $U_q=2an+4bn_{\bar q}+(1+\delta)cn^\delta$, $m_L=m$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A3. In-medium meson exchange for nonlinear RMF}
+  Linearize $F_i(\phi)=b_i n_i$ about $\bar\phi=(\bar\sigma,\bar\omega_0,\bar\rho_{03})$ at specified source variations.
+  \[
+    \sum_j\Big[q^2\delta_{ij}+\frac{\partial F_i}{\partial\phi_j}\Big|_{\bar\phi}\Big]\delta\phi_j(\bm q)=b_i\,\delta n_i(\bm q)
+    ,\qquad
+    V_{ab}(q)=\sum_{ij}c_i^{a}D_{ij}(q)\,b_j^{b}
+  \]
+  $D$ inverts the linearized field operator. In the static nonrelativistic limit $c^a=(-g_\sigma,g_\omega,t_ag_\rho)$ and $b^b=(g_\sigma,g_\omega,t_bg_\rho)$.
+  \begin{columns}[T]
+    \begin{column}{.5\textwidth}
+      \small
+      \textbf{$\sigma$ self-interaction} $U(\sigma)$:
+      \[
+        V_\sigma(q)=-\frac{g_\sigma^2}{q^2+m_\sigma^2+U''(\bar\sigma)}
+      \]
+      \textbf{$\omega^4$ term} $\tfrac{\zeta}{24}g_\omega^4(\omega_\mu\omega^\mu)^2$:\\
+      $m_{\omega,\rm eff}^2=m_\omega^2+\tfrac{\zeta}{2}g_\omega^4\bar\omega_0^2$
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \small
+      \begin{itemize}
+        \item A self-consistent response also varies the scalar density and includes the chosen polarization.
+        \item SFHo-type $\rho^2f(\sigma,\omega^2)$ mixes the scalar and vector fields with $\rho$ in asymmetric matter.
+        \item Nucleon-loop polarization enters the particle--hole response.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  {\scriptsize Normalization of $\rho$ absorbed into $g_\rho$, as in the repo convention ($t_n=+1$, $t_p=-1$).}
+\end{frame}
+
+\begin{frame}{A4. DD2: rearrangement and particle--hole vs particle--particle}
+  \[
+    m_{D,q}=m_q-\Gamma_\sigma\bar\sigma,\qquad
+    \Sigma^0_q=\Gamma_\omega\bar\omega_0+t_q\Gamma_\rho\bar\rho_{03}+\Sigma_R,
+  \]
+  \vspace{-1.2em}
+  \[
+    \Sigma_R=\Gamma_\omega'\bar\omega_0n_B+\Gamma_\rho'\bar\rho_{03}(n_n-n_p)-\Gamma_\sigma'\bar\sigma n_s
+  \]
+  \small Isoscalar-vector part only: $\mathcal E_\omega=\Gamma_\omega(n)^2n^2/2m_\omega^2$.
+  \[
+    \mu_\omega=\frac{\partial\mathcal E_\omega}{\partial n}=\frac{\Gamma_\omega^2n+\Gamma_\omega\Gamma_\omega'n^2}{m_\omega^2}=\Sigma^0_\omega+\Sigma_{R,\omega},
+    \qquad
+    \frac{\partial^2\mathcal E_\omega}{\partial n^2}=\frac{\Gamma_\omega^2+4\Gamma_\omega\Gamma_\omega'n+(\Gamma_\omega'^2+\Gamma_\omega\Gamma_\omega'')n^2}{m_\omega^2}
+  \]
+  \begin{columns}[T]
+    \begin{column}{.5\textwidth}
+      \begin{block}{$ph$, $q\to0$ (Landau-type)}
+        \small the second derivative: rearrangement terms enter at first and second order in $\Gamma'$.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \begin{block}{$pp$ Born, frozen couplings}
+        \small $\displaystyle V_\omega(q)=\frac{\Gamma_\omega(n_{\rm coll})^2}{q^2+m_\omega^2}$:\\ an explicit choice, not derived from the functional.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{.2em}
+  {\scriptsize $\Gamma_i(n)=\Gamma_i(n_{\rm sat})f_i(n/n_{\rm sat})$ (Typel et al.\ 2010). Primes: density derivatives.}
+\end{frame}
+
+\begin{frame}{A5. Argonne $v_{18}$ and the APR Hamiltonian}
+  \small
+  $V_{ij}=V^{\rm EM}_{ij}+\sum_{p=1}^{18}V_p(r_{ij})O^p_{ij}$. Charge-independent part, $p=1\ldots14$:
+  \[
+    O^{p}=\{1,\ \bm\sigma_i\!\cdot\bm\sigma_j,\ S_{ij},\ \bm L\!\cdot\bm S,\ L^2,\ L^2\,\bm\sigma_i\!\cdot\bm\sigma_j,\ (\bm L\!\cdot\bm S)^2\}\otimes\{1,\ \bm\tau_i\!\cdot\bm\tau_j\}
+  \]
+  $p=15\ldots18$: $T_{ij}$, $(\bm\sigma_i\!\cdot\bm\sigma_j)T_{ij}$, $S_{ij}T_{ij}$, $\tau_{zi}+\tau_{zj}$ (charge dependence and asymmetry). Long range: OPE; intermediate and short range: phenomenological.
+  \[
+    H_{\rm APR}=\sum_i\frac{p_i^2}{2m}+\sum_{i<j}\big[V^{\rm A18}_{ij}+\delta v_{ij}(\bm P_{ij})\big]+\sum_{i<j<k}V^{\rm UIX^*}_{ijk},
+    \qquad
+    \delta v(\bm P)=-\frac{P^2}{8m^2}\,V+\ldots
+  \]
+  \begin{itemize}
+    \item $\delta v$: relativistic boost correction, $\mathcal O(P^2/m^2)$ in the total pair momentum.
+    \item UIX$^*$: two-pion term kept, short-range repulsion scaled by $0.63$.
+    \item Li--Schulze: same A18, microscopic 3NF in BHF. The two differ in 3NF, boost and many-body method.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{References}
+  \scriptsize
+  \begin{itemize}
+    \item B.~Friman, O.~V.~Maxwell, ApJ \textbf{232}, 541 (1979) [FM79].
+    \item D.~G.~Yakovlev, A.~D.~Kaminker, O.~Y.~Gnedin, P.~Haensel, Phys.\ Rep.\ \textbf{354}, 1 (2001).
+    \item S.~Bottaro, A.~Caputo, D.~F.~G.~Fiorillo, JCAP \textbf{11} (2024) 015, arXiv:2406.18640.
+    \item P.~S.~Shternin, M.~Baldo, P.~Haensel, Phys.\ Lett.\ B \textbf{786}, 28 (2018), arXiv:1807.06569.
+    \item M.~G.~Alford, A.~Haber, Z.~Zhang, PRC \textbf{110}, L052801 (2024), arXiv:2406.13717.
+    \item A.~Sedrakian, PRL \textbf{133}, 171401 (2024), arXiv:2406.16183.
+    \item D.~N.~Voskresensky, Lect.\ Notes Phys.\ (Springer, 2001), astro-ph/0101514.
+    \item R.~B.~Wiringa, V.~G.~J.~Stoks, R.~Schiavilla, PRC \textbf{51}, 38 (1995), nucl-th/9408016.
+    \item A.~Akmal, V.~R.~Pandharipande, D.~G.~Ravenhall, PRC \textbf{58}, 1804 (1998), nucl-th/9804027.
+    \item Z.~H.~Li, H.-J.~Schulze, PRC \textbf{78}, 028801 (2008).
+    \item S.~Goriely, N.~Chamel, J.~M.~Pearson, PRC \textbf{88}, 024308 (2013).
+    \item J.~M.~Pearson et al., MNRAS, doi:10.1093/mnras/stz800, arXiv:1903.04981 (Tables 1, 17, 19).
+    \item E.~Chabanat et al., Nucl.\ Phys.\ A \textbf{635}, 231 (1998) [SLy4].
+    \item S.~Typel et al., PRC \textbf{81}, 015803 (2010), arXiv:0908.2344 [DD2].
+    \item A.~W.~Steiner, M.~Hempel, T.~Fischer, ApJ \textbf{774}, 17 (2013) [SFHo].
+    \item A.~S.~Schneider, L.~F.~Roberts, C.~D.~Ott, PRC \textbf{96}, 065802 (2017), arXiv:1707.01527.
+    \item K.~Moghrabi, M.~Grasso, X.~Roca-Maza, G.~Col\`o, PRC \textbf{85}, 044323 (2012), arXiv:1204.1460.
+    \item P.~Czerski et al., nucl-th/0204008 (rearrangement and thermodynamic consistency in BHF).
+    \item E.~N.~E.~van~Dalen et al., nucl-th/0407070 (DBHF for asymmetric matter).
+    \item CompOSE: RG(SLy4) \#148, GRDF2-DD2 \#301, compose.obspm.fr.
+  \end{itemize}
+\end{frame}

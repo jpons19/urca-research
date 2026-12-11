@@ -1,0 +1,4 @@
+/external_eos/
+
+__pycache__/
+*.py[cod]

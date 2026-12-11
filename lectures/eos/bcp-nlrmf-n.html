@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BCP(NLRMF-N)</title>
+  <link rel="stylesheet" href="../notes.css">
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">urca-eos home</a></nav>
+    <h1 id="bcpnlrmf-n">BCP(NLRMF-N)</h1>
+<p><strong>Source.</strong> CompOSE 350, a general-purpose table in baryon density, temperature, and charge fraction. The earlier project documents an extraction at 0.1 MeV using Dirac masses (10041 and 11041) and vector self-energies (10051 and 11051). <a href="https://compose.obspm.fr/download/3D/Barman/Nucleonic/eos.zip">Original download specified by the project</a></p>
+<p><strong>Earlier reference.</strong> <code>docs/NUMERICS.md</code> in <code>urca-dd2-research</code> reports an electron direct-Urca threshold near 0.507 fm⁻³ in cold beta equilibrium with muons. This is used as a reproducibility reference.</p>
+<h2 id="primera-validación">Initial validation</h2>
+<ol>
+<li>Record the origin and checksum of the table. Identify the fields, units, and homogeneous-matter domain.</li>
+<li>Reconstruct the spectrum using the Dirac mass and vector self-energy. Compare the resulting densities and chemical potentials against the table before solving beta equilibrium.</li>
+<li>Solve charge neutrality and beta equilibrium with electrons and muons. Evaluate the Fermi-momentum mismatch separately for each lepton channel and locate any zero crossings.</li>
+<li>If the checks agree, save the trajectory together with the conventions used and the validation residuals.</li>
+</ol>
+<p><strong>Status.</strong> The trajectory and numerical checks were reproduced using the local extract.</p>
+<h2 id="extracto-local-identificado">Identified local extract</h2>
+<p>The earlier repository retains <code>numerics/data/BCP_NLRMF_N_T0.npz</code>. SHA-256 of the available extract:</p>
+<p><code>3111a530cccb92ebd1bd974485a4a5822a80b750ceafff2590c37a151f382069</code></p>
+<p>This checksum identifies the extract. The original CompOSE ZIP has SHA-256 <code>24922729bc299e6db30fbb13c9e509f1fa811b42b99b4013b3abca5cbabfb6eb</code>. The previous project's extractor regenerated all arrays with exact agreement against the version-controlled extract.</p>
+<h2 id="resultados">Results</h2>
+<p>Across 97 density nodes from 0.162959 to 1.125 fm⁻³, the proton fraction agrees with the charge fraction at all 60 charge-fraction nodes. This interval was selected for the homogeneous-matter test. In the original <code>eos.compo</code>, at 0.1 MeV, individual nuclei and group 999 have zero abundance at all these nodes and charge fractions. This check delimits the domain analyzed.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Neutron</th>
+<th style="text-align: right;">Proton</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum absolute chemical-potential error</td>
+<td style="text-align: right;">0,000291 MeV</td>
+<td style="text-align: right;">0,001942 MeV</td>
+</tr>
+<tr>
+<td>Maximum relative density error when inverting the spectrum</td>
+<td style="text-align: right;">0,00000891</td>
+<td style="text-align: right;">0,000676</td>
+</tr>
+</tbody>
+</table>
+<p>We used <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>m</mi><mrow><mi>D</mi><mo>&#x0002C;</mo><mi>i</mi></mrow><mo>&#x0002A;</mo></msubsup><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt><mo>&#x0002B;</mo><msub><mi>V</mi><mi>i</mi></msub></mrow></math>. The inversion uses the degenerate limit with fields tabulated at 0.1 MeV. The trajectory solves beta equilibrium and charge neutrality with cold leptons. Between 0.16 and 1.125 fm⁻³, the electron-channel crossing occurs at 0.506482 fm⁻³ with cubic interpolation and 0.506543 fm⁻³ with linear interpolation. The muon-channel mismatch remains positive at all evaluated points (minimum 13.16 MeV). Row-by-row closure errors are recorded in the CSV.</p>
+<h2 id="reproducción">Reproduction</h2>
+<p>The <a href="data/bcp-beta.csv">CSV</a> uses cubic interpolation. The script requires NumPy, SciPy, and the original project (revision used: <code>282ccf1</code>) with its BCP extract. Run from this repository's root:</p>
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_bcp.py ../urca-dd2-research eos/data/bcp-beta.csv
+</code></pre>
+  </main>
+</body>
+</html>

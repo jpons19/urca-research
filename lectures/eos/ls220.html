@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LS220 without low-density extension</title>
+  <link rel="stylesheet" href="../notes.css">
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html">urca-eos home</a></nav>
+    <h1 id="ls220-sin-extensión-a-bajas-densidades">LS220 without low-density extension</h1>
+<p>We used the <a href="https://compose.obspm.fr/download/3D/Lattimer_Swesty/LS220/no_low_densities/eos.zip">original LS220 table</a> at 0.104713 MeV. The ZIP has SHA-256 <code>1b141243a715a615acc2b1fc72b823fb818461622a03f574935bdffb06c587db</code>. We checked 969 nodes from 0.170125 to 1.425103 fm⁻³, where protons, neutrons, and electrons are the only species with nonzero abundance.</p>
+<h2 id="espectro-y-convención-de-masas">Spectrum and mass convention</h2>
+<p>Fields 10040 and 11040 equal one, consistent with a momentum-independent mean field. To reconstruct the spectrum in this extract, we adopted the neutron mass as a common kinetic mass while retaining each species' rest mass. This convention was inferred by comparison with the tabulated chemical potentials. With distinct kinetic masses, the maximum proton residual was 0.2201 MeV; with the common kinetic mass it decreases to 0.001981 MeV. For neutrons, the residual is 0.003017 MeV. The maximum relative density error from inverting the dispersion relation is 2.81 × 10⁻⁵ for neutrons and 4.15 × 10⁻⁴ for protons. <a href="https://compose.obspm.fr/download/3D/Lattimer_Swesty/LS220/no_low_densities/eos.pdf#page=6">LS220 microscopic-model documentation</a></p>
+<p><strong>How to interpret LS220.</strong> Its high emissivity in this comparison is an artifact of using the bare mass as the model's Landau mass. FM79 amplifies this choice through the factor <i>m</i><sub>L,n</sub><sup>3</sup><i>m</i><sub>L,p</sub>. At 0.30 fm⁻³, the mass factor alone yields an LS220/BCP ratio of 11.75. The full emissivity yields 11.65 for the electron channel and 11.59 for the muon channel. <a href="../emisividades/index.html">FM79 emissivity comparison</a></p>
+<h2 id="equilibrio-beta-y-urca-directa">Beta equilibrium and direct Urca</h2>
+<p>Cold beta equilibrium and charge neutrality were solved using free electrons and muons and the tabulated nucleon fields.</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th style="text-align: right;">Cubic interpolation</th>
+<th style="text-align: right;">Linear interpolation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electron</td>
+<td style="text-align: right;">0,40742 fm⁻³</td>
+<td style="text-align: right;">0,40664 fm⁻³</td>
+</tr>
+<tr>
+<td>Muon</td>
+<td style="text-align: right;">0,49896 fm⁻³</td>
+<td style="text-align: right;">0,49860 fm⁻³</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="data/ls220-beta.csv">CSV</a> uses cubic interpolation and includes the crossing points. The combined figure truncates each LS220 channel at its direct-Urca threshold.</p>
+<h2 id="reproducción">Reproduction</h2>
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_skyrme.py external_eos/ls220.zip ../urca-dd2-research eos/data/ls220-beta.csv --model ls220
+</code></pre>
+  </main>
+</body>
+</html>
