@@ -25,9 +25,22 @@ Keep kinematics, effective masses, isospin/spin algebra and weak-current constra
 
 **Why existing papers are not direct tests.**
 - FM79/Bottaro: explicit conventional OPE/ρ/Landau MU but no full matched intermediate-pion and particle–hole currents.
-- Shternin et al. (2018): explicit BHF G-matrix and near-on-shell intermediate nucleon propagation, but not a full Eq. (24) intermediate-state weak-current calculation.
+- Shternin et al. (2018): explicit BHF G-matrix and near-on-shell intermediate nucleon propagation, but not a full Eq. (24) intermediate-state weak-current calculation. The paper says so itself (checked 11 December 2026 against the [arXiv PDF](https://arxiv.org/pdf/1807.06569)). In Sec. 2, intermediate-state diagrams are of next order in the pair momentum and not considered. In Sec. 3, rescattering diagrams and emission from the two-body axial-vector current are next-order diagrams beyond the soft-bremsstrahlung regime, citing Hanhart, Phillips & Reddy (2001) and Migdal et al. (1990).
 - Dehghan Niri, Moshfegh and Haensel, [PRC 93, 045806 (2016)](https://doi.org/10.1103/PhysRevC.93.045806) and [PRC 98, 025803 (2018)](https://doi.org/10.1103/PhysRevC.98.025803), provide variational/correlation calculations of ordinary modified-Urca branches; these do not quantify every omitted intermediate-pion current.
 - Fischer et al., [arXiv:1608.05004](https://arxiv.org/abs/1608.05004), examine vertex dressing while holding the pion propagator unsoftened for **neutral-current NN bremsstrahlung**. This illustrates a separation of nuclear ingredients, but **not** the requested charged-current modified-Urca amplitudes.
+
+**Literature survey (11 December 2026; arXiv/INSPIRE, not exhaustive).** Details and sources are in the [subproject section](../report/urca_physics_comparison.html#subproject-pions).
+
+- No calculation of charged-current MU or DU with two-body weak currents matched to the NN interaction was found. Every recent MU calculation uses one-body weak vertices, and Voskresensky's MMU remains the only treatment of exchange-current emission.
+- Normal-ordered chiral two-body axial currents exist only for spin–isospin symmetric matter, at P = 0. They include a separate pion-pole term δa^P(q²) (Hoferichter, Menéndez & Schwenk 2020, Sec. III.4, Eqs. 71–76).
+- No neutron-rich, charged-current version with separate Fermi seas was found, nor one at q ≈ p_Fn, nor a normal-ordered vector current.
+- No chiral or ab initio p-wave pion gap for cold β-equilibrated matter exists.
+
+*Inference:* the normal-ordered part renormalizes the external-leg vertex of step A. Step B needs the genuinely two-body remainder. Assessment of the steps:
+
+- A is feasible with existing chiral interactions.
+- B requires a new charged-current derivation in neutron-rich matter.
+- C cannot be built from chiral EFT at present.
 
 **What would resolve Q1:** one fully specified NN interaction and compatible charged weak-current operator, amplitude-level decomposition and interference in A/B/C, quantified theoretical uncertainties and the absence of shared/double-counted diagrams.
 
@@ -55,6 +68,13 @@ Yakovlev et al. (2001), Sec. 3.4, Eq. (140), restate FM79 with α_n=1.13 (FM79 E
 
 A static screening-mass substitution is not the momentum/frequency-dependent collective pion propagator, nor a matched vertex correction. The relative charged/neutral pion gaps, damping and weak-exchange currents require separate assumptions. The dominance of intermediate-state currents without softening is Q1, not a settled subset of this question.
 
+Survey of 11 December 2026: microscopic inputs for the cold pion are scarce.
+
+- **Chiral EFT** gives charged-pion masses in neutron-star matter only in the s-wave, long-wavelength limit (Fore, Kaiser, Reddy & Warrington 2024), and g′ only in symmetric matter (Kaiser 2006; Holt, Kaiser & Weise 2012).
+- **Realistic interactions** yield a pion-condensation transition only in the variational calculation of Akmal & Pandharipande (1997): 0.2 fm⁻³ in neutron matter and 0.32 fm⁻³ in symmetric matter, with Argonne v18 + Urbana IX.
+- **Empirical g′** is ≈ 0.6–0.7, from Gamow–Teller resonances (Sakai & Yako 2004; Yasuda et al. 2018).
+- **Separate π⁰ and π± gaps** with μ_π = μ_e are available only from the Landau–Migdal phenomenology.
+
 ## Editorial protocol
 
-Keep this file, the corresponding HTML cells and explanatory sections, and [docs/ROADMAP.md](ROADMAP.md) synchronized. Tag statements as original-source results, interpretations, or open hypotheses. Do not mix EOS-dependent numerical experiments into the master HTML. Review protocol: [AGENTS.md](../AGENTS.md). Revised 26 November 2026.
+Keep this file, the corresponding HTML cells and explanatory sections, and [docs/ROADMAP.md](ROADMAP.md) synchronized. Tag statements as original-source results, interpretations, or open hypotheses. Do not mix EOS-dependent numerical experiments into the master HTML. Review protocol: [AGENTS.md](../AGENTS.md). Revised 11 December 2026.
