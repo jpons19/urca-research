@@ -2,6 +2,28 @@
 
 Record of primary-source checks behind the theory reference and of input checks for the numerical track. Earlier single-EOS DD2 regeneration records were removed with that pipeline (see git history before commit ba91fca).
 
+## Sec. 5 source checks closed — 11 December 2026
+
+Read in the arXiv LaTeX sources (not stored in the repository). Equation and table numbers were recomputed from the sources; for Hoferichter, Menéndez & Schwenk they match the 109 numbered equations of the arXiv PDF.
+
+- [Shin et al.](https://arxiv.org/abs/2306.05280), arXiv v1 (the only version): Conclusion, Sec. IV, last paragraph. The calculation "neglects two-body currents and correlations beyond one-particle-one-hole RPA"; both are expected to be small at low density, and their importance at neutrinosphere densities is left open. Charged-current absorption is Sec. II.C.2 (II.3.2 in the arXiv HTML). Densities studied include 0.002 and 0.02 fm⁻³.
+- [Hoferichter, Menéndez & Schwenk](https://arxiv.org/abs/2007.08529), arXiv v2, Sec. III.D (III.4 in the arXiv HTML):
+  - Eq. (69): one-body axial current. Eq. (70): two-body current with pion-exchange (c<sub>1,3,4,6</sub>), pion-pole and contact (d<sub>1</sub>, d<sub>2</sub>) terms, all for the τ³ component.
+  - Eq. (71): normal ordering over a spin–isospin symmetric Fermi gas. Eqs. (72)–(73): effective σ and pseudoscalar currents. P = 0 adopted, citing Klos et al. Eq. (74): combined form; Eqs. (75)–(76): δa(q²) and δa<sup>P</sup>(q²).
+  - Density 0.09–0.11 fm⁻³: normal ordering at ρ ≈ 0.10 fm⁻³, "typical … of the nuclear surface", agrees with β-decay calculations beyond normal ordering at q ≈ 0.
+  - Couplings (Table V): c<sub>1,3,4</sub> from the Roy–Steiner πN analysis plus loop shifts, Eq. (77); c<sub>6</sub> = 5.01 GeV⁻¹ from the isovector magnetic moment, Eqs. (78)–(79); c<sub>D</sub> = −6.08 … 0.30 adjusted so that two-body currents reduce the one-body term by 20–30% at q = 0. The paper states that the couplings cannot be made consistent with the shell-model Hamiltonians used.
+  - The earlier survey entry cited δa and δa<sup>P</sup> as Eqs. (74)–(76) and the couplings as Table 5; both agree with this reading.
+- [Klos et al.](https://arxiv.org/abs/1304.7684), arXiv v4, Sec. II.C:
+  - Eq. (8): long-range pion-exchange currents only (c<sub>3</sub>, c<sub>4</sub>, ĉ<sub>6</sub> = 5.83); short-range contact currents neglected. Eqs. (9)–(13): normal-ordered effective currents, including P-dependent pseudoscalar-type terms that are then dropped.
+  - Table I: at q = 0, ρ = 0.10 fm⁻³, the axial term changes by 6–12% between P = 0 and P² = 6k<sub>F</sub>²/5, so P = 0 is set.
+  - Density 0.10–0.12 fm⁻³. c<sub>3</sub>, c<sub>4</sub> from the EM and EGM N³LO potentials and a partial-wave analysis, varied by δc<sub>3</sub> = −δc<sub>4</sub> ≈ 1 GeV⁻¹.
+  - Table II and text: δa reduces the axial current by 14–32% at q = 0 and 16–36% at q = m<sub>π</sub>; δa<sup>P</sup> raises the pseudoscalar part by 23–54% at q = m<sub>π</sub>. Values tabulated up to q = m<sub>π</sub>.
+- Pion-in-flight current versus the ππW vertex:
+  - [Pastore, Schiavilla & Goity](https://arxiv.org/abs/0810.1941), PRC 78, 064002 (2008), Sec. III, Fig. 2: NLO seagull (diagrams b–c) and pion-in-flight (d–i) currents, the latter ∝ (τ<sub>1</sub>×τ<sub>2</sub>)<sub>z</sub>(k<sub>1</sub>−k<sub>2</sub>)(σ<sub>1</sub>·k<sub>1</sub>)(σ<sub>2</sub>·k<sub>2</sub>)/[(k<sub>1</sub>²+m<sub>π</sub>²)(k<sub>2</sub>²+m<sub>π</sub>²)]. Sec. VI: LO and NLO currents satisfy the continuity equation with the kinetic energy and one-pion exchange. Conclusions: seagull and in-flight interfere destructively in the A = 2–3 observables computed.
+  - [Krebs](https://arxiv.org/abs/2008.00974), EPJA 56, 234 (2020), Sec. 5.2: the same order-Q⁻¹ one-pion-exchange vector current; section "External sources in chiral EFT": currents from flavour-matrix vector and axial sources.
+  - [Voskresensky](https://arxiv.org/abs/astro-ph/0101514), Eq. (24) source: the first diagram joins a π⁰ and a π⁺ line at the weak vertex; Eq. (27) text calls it pion decay from intermediate states. The review does not write the vertex out.
+  - Result: the vertex-level identification holds (a W coupling to two pions is pure vector, 0⁻→0⁻; the charged current is the isospin rotation of the isovector current). Not established: the in-flight term is conserved only together with the seagull term, which Voskresensky's three diagrams do not show, and Voskresenskiĭ & Senatorov's vector-current term vanishes with vacuum propagators (Eqs. 4.3–4.5). Comparing the two in Urca kinematics needs a derivation.
+
 ## In-medium pion and chiral-current survey — 11 December 2026
 
 Survey for roadmap theory item 1, covering arXiv and INSPIRE through December 2026. It is not exhaustive, and its level is abstract plus key passages, not the full audit protocol.
@@ -24,7 +46,7 @@ Survey for roadmap theory item 1, covering arXiv and INSPIRE through December 20
 - Crossref confirms the DOIs, titles and authors of all new bibliography entries, and INSPIRE confirms the arXiv identifiers for Kaiser 2006 and Holt, Kaiser & Weise 2012.
 - Taken from the survey without our own reading of the full text:
   - The g′ values of Sakai & Yako and Yasuda et al.
-  - The Klos et al. finite-q results.
+  - The Klos et al. finite-q results (since read in full; see above).
   - The statement that chiral neutron-matter Landau parameters have no isospin-exchange channel. This follows from isospin for pure neutron matter.
 
 ## Reference-state comparison — 3 December 2026

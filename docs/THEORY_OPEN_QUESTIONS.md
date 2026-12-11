@@ -32,9 +32,10 @@ Keep kinematics, effective masses, isospin/spin algebra and weak-current constra
 **Literature survey (11 December 2026; arXiv/INSPIRE, not exhaustive).** Details and sources are in the [subproject section](../report/urca_physics_comparison.html#subproject-pions).
 
 - No calculation of charged-current MU or DU with two-body weak currents matched to the NN interaction was found. Every recent MU calculation uses one-body weak vertices, and Voskresensky's MMU remains the only treatment of exchange-current emission.
-- Normal-ordered chiral two-body axial currents exist only for spin–isospin symmetric matter, at P = 0. They include a separate pion-pole term δa^P(q²) (Hoferichter, Menéndez & Schwenk 2020, Sec. III.4, Eqs. 71–76).
+- Normal-ordered chiral two-body axial currents exist only for spin–isospin symmetric matter, at P = 0, for the neutral-current component, at densities ≈ 0.1 fm⁻³. They include a separate pion-pole term δa^P(q²) (Hoferichter, Menéndez & Schwenk 2020, Sec. III.D, Eqs. 71–76; Klos et al. 2013, Sec. II.C). Their couplings are not matched to the nuclear Hamiltonian, so they are not yet a test of Q1.
 - No neutron-rich, charged-current version with separate Fermi seas was found, nor one at q ≈ p_Fn, nor a normal-ordered vector current.
 - No chiral or ab initio p-wave pion gap for cold β-equilibrated matter exists.
+- The chiral pion-in-flight vector current corresponds to the ππW vertex of Voskresensky's first Eq. (24) diagram at the vertex level (checked 11 December 2026). Whether the vacuum seagull-plus-in-flight current reproduces the cancellation of Voskresenskiĭ & Senatorov's vector-current term with vacuum propagators has not been derived.
 
 *Inference:* the normal-ordered part renormalizes the external-leg vertex of step A. Step B needs the genuinely two-body remainder. Assessment of the steps:
 
