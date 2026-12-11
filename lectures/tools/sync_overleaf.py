@@ -87,7 +87,7 @@ def main():
                 git(target, "add", "--", *changed)
             if removed:
                 git(target, "rm", "--quiet", "--", *removed)
-            git(target, "commit", "--quiet", "-m", f"Sync lecture sources from urca-eos {source[:8]}")
+            git(target, "commit", "--quiet", "-m", f"Sync lecture sources from urca-research {source[:8]}")
             git(target, "push", "--quiet", "origin", "HEAD")
             head = git(target, "rev-parse", "HEAD").decode().strip()
             remote_head = git(target, "ls-remote", "origin", "HEAD").decode().split()[0]

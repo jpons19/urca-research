@@ -40,7 +40,7 @@ python3 emisividades/resumen_estudio.py ..
 
 ## Overleaf synchronization
 
-A configured local checkout can publish to the existing Overleaf project through Git. GitHub's `main` branch is the source. The command checks the three LaTeX files and six PDFs used by the project and stops if publishing would overwrite edits made in Overleaf.
+A configured local checkout can publish to the existing Overleaf project through Git. GitHub's `main` branch is the source. The command checks the six LaTeX files and six PDFs used by the project and stops if publishing would overwrite edits made in Overleaf.
 
 ```sh
 python3 tools/sync_overleaf.py          # preview
