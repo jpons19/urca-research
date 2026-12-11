@@ -12,8 +12,8 @@ Before writing or revising scientific notes, a paper, or a manuscript, read [WRI
 
 The material is intended for two sessions. The first explains how equations of state are constructed (realistic potentials and three-body forces, chiral EFT, Skyrme functionals, RMF Lagrangians), which quantities are derived or fitted, and what inputs a reaction rate requires. The second discusses in-medium scattering and modified Urca.
 
-- `talk/urca-lecture1.tex` and `talk/urca-lecture2.tex`: Beamer slides, one file per lecture (38 and 28 pages, each with an appendix). They share `talk/urca-preamble.tex` (preamble) and `talk/urca-appendix.tex` (appendix and references).
-- `talk/lecture_notes.tex`: accompanying LaTeX lecture notes, including derivations and the origin of each model (35 pages).
+- `talk/urca-lecture1.tex` and `talk/urca-lecture2.tex`: Beamer slides, one file per lecture (40 and 29 pages, each with an appendix). They share `talk/urca-preamble.tex` (preamble) and `talk/urca-appendix.tex` (appendix and references).
+- `talk/lecture_notes.tex`: accompanying LaTeX lecture notes, including derivations and the origin of each model (39 pages).
 - [graduate-talk.html](graduate-talk.html): HTML notes for both lectures (in English), following the slide structure: Lecture 1 (Parts 0 and I) and Lecture 2 (Parts II and III), with appendices.
 
 `python3 talk/make_figures.py` regenerates `talk/figures/` from the version-controlled CSVs and writes `talk/saturation-pgf.tex` (pgfplots figure of E/A). To compile in Overleaf (pdfLaTeX), upload the `.tex` files from `talk/` and the `figures/` directory. Select `urca-lecture1.tex`, `urca-lecture2.tex`, or `lecture_notes.tex` as the main document when compiling each part.

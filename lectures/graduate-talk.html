@@ -177,7 +177,7 @@
       <li>V<sup>2π</sup>: a nucleon excited to a Δ by one pion and de-excited by another (Fujita–Miyazawa); attractive.</li>
       <li>V<sup>R</sup>: a phenomenological short-range repulsion, which moves saturation back to lower density.</li>
     </ul>
-    <p><strong>Two parameters, two data.</strong> A<sub>2π</sub> = −0.0293 MeV from the ³H binding energy; U₀ = 0.0048 MeV from the saturation density of nuclear matter with AV18 (Pudliner et al. 1995, 1997). APR (1998) use AV18 + the relativistic boost correction δV(<b>P</b>) for a pair with total momentum <b>P</b> + UIX*, refitted to ³H, ⁴He and the saturation density with δV included: V<sup>R</sup> is scaled by 0.63. Even this “ab initio” Hamiltonian uses one bulk datum: n₀ fixes U₀.</p>
+    <p><strong>Two parameters, two data.</strong> A<sub>2π</sub> = −0.0293 MeV from the ³H binding energy; U₀ = 0.0048 MeV from the saturation density of nuclear matter with AV18 (Pudliner et al. 1995, 1997). APR (1998) use AV18 + the relativistic boost correction δv(<b>P</b>) for a pair with total momentum <b>P</b> + UIX*, refitted to ³H, ⁴He and the saturation density with δv included: V<sup>R</sup> is scaled by 0.63. Even this “ab initio” Hamiltonian uses one bulk datum: n₀ fixes U₀.</p>
 
     <h3 id="p0-3n-average">How three-nucleon forces enter Hartree–Fock</h3>
     <p>Let V<sub>3N</sub> be a genuine density-independent three-body force. The subscript A denotes fully antisymmetrized matrix elements. The first-order energy counts each occupied triplet once, giving the factor 1/6. Its derivative with respect to one occupation gives three identical terms, hence the factor 1/2 in the field. The spectrum then contains the kinetic energy, the two-body HF field and U<sub>3N</sub>(p). If U<sub>3N</sub> depends on momentum, it changes the slope at k<sub>F</sub> and hence the Landau mass, as well as the shift.</p>
@@ -508,7 +508,7 @@
     <h2 id="part3">IIb. Application to neutron-star matter and Urca</h2>
 
     <h3 id="s10">What is inherited when an EOS is fitted?</h3>
-    <p>Start with Argonne v<sub>18</sub> (Appendix A5). Li–Schulze (2008) use it with a compatible microscopic three-body force in BHF. APR (1998) use A18 + δV + UIX* in a variational calculation. The Li–Schulze neutron-matter curve constrains BSk22 and BSk24, and the APR curve constrains BSk26. The adopted constraint is the bulk energy curve. The single-particle field and the Born kernel of each BSk model are those of its fitted Skyrme operator.</p>
+    <p>Start with Argonne v<sub>18</sub> (Appendix A5). Li–Schulze (2008) use it with a compatible microscopic three-body force in BHF. APR (1998) use AV18 + δv + UIX* in a variational calculation. The Li–Schulze neutron-matter curve constrains BSk22 and BSk24, and the APR curve constrains BSk26. The adopted constraint is the bulk energy curve. The single-particle field and the Born kernel of each BSk model are those of its fitted Skyrme operator.</p>
     <table>
       <thead><tr><th scope="col">Model</th><th scope="col">Neutron-matter fit</th><th scope="col">J (MeV)</th><th scope="col">L (MeV)</th><th scope="col">K<sub>sym</sub> (MeV)</th><th scope="col">Electronic DU density (fm⁻³)</th><th scope="col">Stable DU mass (M<sub>☉</sub>)</th></tr></thead>
       <tbody>
@@ -627,8 +627,8 @@ U_q = ∂ℰ_dens/∂n_q + (Aτ + Bτ_q)/8 + (A′nτ + B′Σⱼnⱼτⱼ)/8</p
 
     <h3>A5. Argonne v<sub>18</sub>, APR and Li–Schulze</h3>
     <p>V<sub>ij</sub> = V<sub>ij</sub><sup>EM</sup> + Σ<sub>p=1…18</sub> V<sub>p</sub>(r<sub>ij</sub>)O<sup>p</sup><sub>ij</sub>. The 14 charge-independent operators are {1, <b>σ</b><sub>i</sub>·<b>σ</b><sub>j</sub>, S<sub>ij</sub>, <b>L</b>·<b>S</b>, L², L²<b>σ</b><sub>i</sub>·<b>σ</b><sub>j</sub>, (<b>L</b>·<b>S</b>)²} ⊗ {1, <b>τ</b><sub>i</sub>·<b>τ</b><sub>j</sub>}. The other four, T<sub>ij</sub>, (<b>σ</b><sub>i</sub>·<b>σ</b><sub>j</sub>)T<sub>ij</sub>, S<sub>ij</sub>T<sub>ij</sub> and τ<sub>zi</sub> + τ<sub>zj</sub>, describe charge dependence and charge asymmetry. The long-range part is one-pion exchange, with phenomenological intermediate and short ranges.</p>
-    <pre>H_APR = Σᵢ pᵢ²/2m + Σᵢ&lt;ⱼ [V^A18_ij + δV_ij(P_ij)] + Σᵢ&lt;ⱼ&lt;ₖ V^UIX*_ijk,   δV(P) = −(P²/8m²) V + …</pre>
-    <p>The boost correction δV depends on the total pair momentum and is of order P²/m²; only its leading term is shown. Urbana IX* keeps the two-pion term and takes 0.63 times the original short-range repulsion. Li–Schulze use the same A18 with a microscopic three-body force in BHF. The two references differ in the three-body force, the boost and the many-body method.</p>
+    <pre>H_APR = Σᵢ pᵢ²/2m + Σᵢ&lt;ⱼ [V^A18_ij + δv_ij(P_ij)] + Σᵢ&lt;ⱼ&lt;ₖ V^UIX*_ijk,   δv(P) = −(P²/8m²) V + …</pre>
+    <p>The boost correction δv depends on the total pair momentum and is of order P²/m²; only its leading term is shown. Urbana IX* keeps the two-pion term and takes 0.63 times the original short-range repulsion. Li–Schulze use the same A18 with a microscopic three-body force in BHF. The two references differ in the three-body force, the boost and the many-body method.</p>
 
     <h3>References</h3>
     <ul>
