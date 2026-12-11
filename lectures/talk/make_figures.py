@@ -1,12 +1,13 @@
-"""Generate the figures of the graduate talk from the committed CSVs of urca-eos.
+"""Generate the lecture figures from the committed beta trajectories and study CSVs.
 
-Run from the repository root:  python3 talk/make_figures.py
-Writes vector PDFs (for Beamer) and PNGs (for the HTML notes) into talk/figures/.
+Run from lectures/:  python3 talk/make_figures.py
+Writes vector PDFs (for Beamer) and PNGs (for the HTML pages) into talk/figures/.
 No figure here involves a new many-body calculation: the trajectories and the
 Born/propagator results are the committed outputs in ../numerics/data/beta and emisividades,
 and the contact-ladder curves are the closed-form 1D result derived in the talk.
 """
 from pathlib import Path
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -16,15 +17,12 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "talk" / "figures"
-HBARC = 197.3269804
-EOS = (  # label, trajectory file, label used in the emissivity CSVs, colour
-    ("BCP(NLRMF-N)", "bcp-beta.csv", "BCP", "#08725d"),
-    ("RG(SLy4)", "rg-sly4-beta.csv", "RG(SLy4)", "#883b76"),
-    ("LS220", "ls220-beta.csv", "LS220", "#a9570c"),
-    ("SFHo", "sfho-beta.csv", "SFHo", "#2450a0"),
-    ("DD2", "dd2-beta.csv", "DD2", "#347925"),
-    ("BSk22", "bsk22-beta.csv", "BSk22", "#474e5b"),
-)
+sys.path.insert(0, str(ROOT.parent))
+from numerics.eos_inputs import HBARC, TRAJECTORIES, kf as fermi, read_beta  # noqa: E402
+
+# label, trajectory file, label used in the emissivity CSVs, colour
+EOS = tuple((label, file, "BCP" if label.startswith("BCP") else label, colour)
+            for label, file, _, colour in TRAJECTORIES)
 
 plt.rcParams.update({
     "font.size": 11, "axes.spines.top": False, "axes.spines.right": False,
@@ -40,14 +38,27 @@ def save(fig, name):
 
 
 def trajectory(file):
-    data = np.genfromtxt(ROOT.parent / "numerics" / "data" / "beta" / file, delimiter=",", names=True)
+    """Density, CSV rows, (k_Fn, k_Fp) [MeV] and Landau masses (RMF: m_L = sqrt(k_F^2 + m_D^2))."""
+    data, mln, mlp = read_beta(file)
     n = data["nB_fm3"]
-    kf = np.cbrt(3*np.pi**2*n*np.array([1 - data["Yp"], data["Yp"]]))*HBARC  # MeV
-    if "mLn_MeV" in data.dtype.names:
-        mL = data["mLn_MeV"], data["mLp_MeV"]
-    else:  # momentum-independent RMF self-energies: m_L = sqrt(k_F^2 + m_D^2)
-        mL = np.hypot(kf[0], data["mDn_MeV"]), np.hypot(kf[1], data["mDp_MeV"])
-    return n, data, kf, mL
+    return n, data, np.array([fermi(n, 1 - data["Yp"]), fermi(n, data["Yp"])]), (mln, mlp)
+
+
+def composition():
+    """Proton, electron and muon fractions along the six trajectories (HTML dashboard)."""
+    fig, ax = plt.subplots(figsize=(6.4, 3.4), layout="constrained")
+    for label, file, _, colour in EOS:
+        n, data, _, _ = trajectory(file)
+        for column, style in (("Yp", "-"), ("Ye", "--"), ("Ymu", ":")):
+            ax.plot(n, data[column], style, color=colour, lw=1.6, label=label if column == "Yp" else None)
+    ax.set_xlabel(r"baryon density $n_B$ (fm$^{-3}$)")
+    ax.set_ylabel("fraction per baryon")
+    first = ax.legend(ncol=2, fontsize=8.5, loc="upper left")
+    ax.add_artist(first)
+    ax.legend([Line2D([], [], color="k", ls=s) for s in ("-", "--", ":")],
+              [r"$Y_p$", r"$Y_e$", r"$Y_\mu$"], fontsize=8.5, ncol=3, loc="upper center",
+              bbox_to_anchor=(0.66, 1.0))
+    save(fig, "composition")
 
 
 def landau_masses():
@@ -250,6 +261,6 @@ def saturation_pgf():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    landau_masses(); du_mismatch(); spectra(); contact_ladder()
+    composition(); landau_masses(); du_mismatch(); spectra(); contact_ladder()
     propagator_enhancement(); interference(); saturation(); saturation_pgf()
     print("figures written to", OUT.relative_to(ROOT))

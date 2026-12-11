@@ -10,11 +10,16 @@ in a 16-dimensional two-nucleon spin-isospin Hilbert space. Checks:
 
 The program checks the matrix-element algebra only; it does not integrate
 phase space, infer in-medium amplitudes, or reproduce the paper's figures.
-Requires: NumPy.
+Eqs. (3.30)-(3.31) are checked in the form used for the rates
+(numerics/bottaro_angular.py). Requires: NumPy.
 """
-
+from pathlib import Path
+import sys
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from numerics.bottaro_angular import direct_squared as eq330, interference as eq331  # noqa: E402
 
 
 I2=np.eye(2,dtype=complex)
@@ -168,32 +173,6 @@ def full_momentum(f=0,fp=0,g=0,gt=0,gkt=0,gl=0,glt=0,ht=0,hkt=0,hl=0,hlt=0,
       T=[vn_t@Q2-Q2@vn_t +vc_t@Q1-Q1@vc_t]
       U=[vn_u@Q1-Q1@vn_u +vc_u@Q2-Q2@vc_u]
     return arr_from(T,True),arr_from(U,False)
-
-
-def eq330(fp,g,gk,gkt,hk,hkt,k,kt,gA=1):
-    d=np.dot(np.asarray(k)/np.linalg.norm(k),np.asarray(kt)/np.linalg.norm(kt))
-    axial=(6*(fp*fp+g*g)-2*(3*fp*gk+3*(fp+2*g)*gkt+fp*hk+(fp+2*g)*hkt)
-           +3*gk*gk+9*gkt*gkt+2*gk*hk+hk*hk+6*gkt*hkt+3*hkt*hkt)
-    vec=3*(gk-gkt)**2+2*(gk-gkt)*(hk-hkt)+(hk-hkt)**2+2*hk*hkt*(1-d*d)
-    return gA*gA*axial+vec
-
-
-def eq331(fp,g,gk,gkt,gl,glt,hk,hkt,hl,hlt,k,kt,l,lt,gA=1):
-    """Corrected Eq. (3.31): quadratic axial terms are not multiplied by 2."""
-    def dsq(a,b):
-      a=np.asarray(a)/np.linalg.norm(a);b=np.asarray(b)/np.linalg.norm(b)
-      return 1-float(np.dot(a,b))**2
-    angular = (hk*hl*dsq(k,l)-2*hkt*hl*dsq(kt,l)-2*hk*hlt*dsq(k,lt)+2*hkt*hlt*dsq(kt,lt))
-    axial = (-24*fp*g+2*(
-        2*fp*(3*(gkt+glt)+hkt+hlt)
-        +3*g*(gk+gkt+gl+glt)+g*(hk+hkt+hl+hlt)
-        -0.5*(gl*(hk+hkt)+glt*(hk+5*hkt)+hk*hl-hkt*hl-hk*hlt+3*hkt*hlt
-        +gk*(3*gl+3*glt+hl+hlt)+gkt*(3*gl+15*glt+hl+5*hlt))
-        +0.5*angular))
-    vector=( (gl-glt)*(hk-hkt)+(gk-gkt)*(hl-hlt)-(hk-hkt)*(hl-hlt)
-            +3*(gl-glt)*(gk-gkt)+2*hk*hl*dsq(k,l)-2*hkt*hl*dsq(kt,l)-2*hk*hlt*dsq(k,lt)+2*hkt*hlt*dsq(kt,lt) )
-    return gA*gA*axial+vector
-
 
 
 def eq331_printed(fp,g,gk,gkt,gl,glt,hk,hkt,hl,hlt,k,kt,l,lt,gA=1):

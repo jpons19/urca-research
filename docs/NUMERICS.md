@@ -1,6 +1,6 @@
 # Numerical track: multi-EOS Urca comparison
 
-**Status:** research prototype, 27 November 2026. EOS-dependent numerical results; they do **not** belong in the theory HTML ([report/urca_physics_comparison.html](../report/urca_physics_comparison.html)). Differences between prescriptions are not an error band.
+EOS-dependent results; they do not belong in the theory HTML. Differences between prescriptions are not an error band.
 
 ## Purpose
 
@@ -99,13 +99,13 @@ Both Bottaro curves keep the historical β<sub>n</sub> = 0.68, as in the paper. 
 * **BCP(NLRMF-N):** CompOSE EOS 350, lowest-temperature slice extracted with `tools/extract_compose_slice.py` into `numerics/data/BCP_NLRMF_N_T0.npz`.
 * **BSk22:** CompOSE EOS 256, homogeneous-core rows in `numerics/data/BSk22_core.npz`.
 * Original CompOSE tables are not redistributed; download them into `external_eos/` (gitignored) to regenerate extracts or the TOV cache `numerics/data/stars.json`.
-* **Shared β-equilibrium trajectories:** `numerics/data/beta/` holds the cold npeμ trajectories of six EOSs: these three plus SFHo, RG(SLy4) and LS220. The lecture scripts and slides read them. They are generated with `lectures/tools/validate_*.py` from the loaders above. `tests/test_trajectories.py` checks the DD2, BCP and BSk22 rows against `eos_inputs` and the lecture FM79 path against `prescriptions.fm`. Until December 2026 they lived in `lectures/eos/data/`.
+* **Shared β-equilibrium trajectories:** `numerics/data/beta/` holds the cold npeμ trajectories of six EOSs: these three plus SFHo, RG(SLy4) and LS220. The lectures read them through `eos_inputs.read_beta`, and `lectures/tools/validate_*.py` generates them. The tests check the DD2, BCP and BSk22 rows against the loaders.
 
 ## Reproduce
 
 ```bash
 python -m numerics.run_compare --points 120     # ~75 s; writes results/
-python -m unittest discover -s tests -v         # 26 tests; the TOV test needs external_eos/
+python -m unittest discover -s tests -v         # the TOV test needs external_eos/
 ```
 
 To regenerate inputs from CompOSE (gitignored `external_eos/`):
@@ -118,9 +118,4 @@ python tools/extract_compose_slice.py --dir external_eos/BCP_NLRMF_N --out numer
 python tools/extract_compose_dd2.py --cold <eos302.zip> --general <eos301.zip> --out numerics/data/
 ```
 
-## Not done / next steps
-
-* Proton-branch MU (Yakovlev et al. 2001 rescaling) for FM/Bottaro/Shternin, now relevant because BSk22 reaches Y<sub>p</sub> > 0.3.
-* Superfluid reduction factors; finite-temperature (non-degenerate) DU kernel near threshold.
-* Voskresensky MMU with separate π⁰/π± gaps (μ<sub>π</sub> = μ<sub>e</sub>), condensate branch, and EOS-consistent pion polarization (see the chiral-EFT / in-medium pion subproject).
-* A third RMF with intermediate L, or a microscopic (BHF/APR-type) EOS, for a Shternin-consistent comparison.
+Next steps for the numerical track are in [ROADMAP.md](ROADMAP.md).

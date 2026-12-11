@@ -1,6 +1,7 @@
 """Bottaro et al. neutron-branch angular integral with finite Fermi momenta.
 
-The direct and interference terms follow the spin-isospin trace in prior_audit.
+The direct and interference terms are checked against an explicit spin-isospin
+trace in validation_bottaro_spin_isospin.py.
 The trace puts the factor of two on the linear axial terms and uses
 1 - (khat dot lhat)**2 for the tensor angular factors.
 """
@@ -14,7 +15,7 @@ SAMPLES = qmc.Sobol(d=4, scramble=True, seed=42).random_base2(14)
 
 
 def dot(a, b):
-    return np.sum(a * b, axis=-1)
+    return np.sum(np.asarray(a, float) * np.asarray(b, float), axis=-1)
 
 
 def cosine(a, b):

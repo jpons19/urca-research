@@ -27,11 +27,33 @@ HBARC = 197.3269804
 ME, MMU = 0.51099895, 105.6583755
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(__file__).resolve().parent / 'data'
+BETA = DATA / 'beta'
 EXTERNAL = ROOT / 'external_eos'
+
+# Cold beta-equilibrium trajectories in data/beta, shared by the lectures and the tests:
+# (label, file, relativistic, plot colour). Relativistic tables give Dirac masses.
+TRAJECTORIES = (
+    ("BCP(NLRMF-N)", "bcp-beta.csv", True, "#08725d"),
+    ("RG(SLy4)", "rg-sly4-beta.csv", False, "#883b76"),
+    ("LS220", "ls220-beta.csv", False, "#a9570c"),
+    ("SFHo", "sfho-beta.csv", True, "#2450a0"),
+    ("DD2", "dd2-beta.csv", True, "#347925"),
+    ("BSk22", "bsk22-beta.csv", False, "#474e5b"),
+)
 
 
 def kf(nb, y):
-    return HBARC * np.cbrt(3 * np.pi**2 * nb * y) if y > 0 else 0.0
+    """Fermi momentum [MeV] of a species with fraction y; zero when y <= 0 (vectorized)."""
+    return HBARC * np.cbrt(3 * np.pi**2 * nb * np.maximum(y, 0))
+
+
+def read_beta(file):
+    """Rows of a beta trajectory (file name in data/beta, or a path) and Landau masses [MeV]."""
+    rows = np.genfromtxt(BETA / file, delimiter=',', names=True)  # an absolute path overrides BETA
+    if 'mLn_MeV' in rows.dtype.names:
+        return rows, rows['mLn_MeV'], rows['mLp_MeV']
+    n, yp = rows['nB_fm3'], rows['Yp']
+    return rows, np.hypot(kf(n, 1 - yp), rows['mDn_MeV']), np.hypot(kf(n, yp), rows['mDp_MeV'])
 
 
 def lepton_fractions(nb, mue):
