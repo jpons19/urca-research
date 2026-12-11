@@ -1,13 +1,22 @@
 # Roadmap
 
-Updated 3 December 2026. Two tracks: the EOS-independent theory reference and the multi-EOS numerics. Open scientific questions are tracked in [THEORY_OPEN_QUESTIONS.md](THEORY_OPEN_QUESTIONS.md).
+Updated 11 December 2026. Two tracks: the EOS-independent theory reference and the multi-EOS numerics. Open scientific questions are tracked in [THEORY_OPEN_QUESTIONS.md](THEORY_OPEN_QUESTIONS.md).
 
 ## Theory reference ([report/urca_physics_comparison.html](../report/urca_physics_comparison.html))
 
 Done: four-block matrix and [reference-state discussion](../report/urca_physics_comparison.html#nuclear-reference) for the six approaches, organized by nuclear reference, self-energy Σ, NN amplitude T/G and weak/collective response Γ_W and D_π. Kinematics, scope and audit status follow the main matrix. Earlier source checks closed for FM79 (β<sub>n</sub>, propagator, ρ exchange, branches), Voskresensky 2001 (Eqs. 24–29), Voskresenskiĭ & Senatorov 1986, and Yakovlev et al. 2001 (α<sub>n</sub>, β<sub>n</sub> conventions); FM79 evidence on β<sub>n</sub>/ρ overlap recorded.
 
 Next:
-1. **Subproject (research outlook): chiral-EFT currents and in-medium pions.** Survey charged-current weak rates with consistent chiral two-body currents, normal-ordered currents in neutron-rich matter, and cold-matter pion polarization / g′; audit sources with the same protocol as the main columns; decide whether the matched A/B/C comparison of Q1 can be built.
+1. **Subproject (research outlook): chiral-EFT currents and in-medium pions.**
+   - *Survey done (11 December 2026)*:
+     - No charged-current Urca calculation with matched two-body currents was found.
+     - Normal-ordered chiral currents exist only for symmetric matter.
+     - No chiral cold p-wave pion gap exists.
+     - Assessment: A is feasible, B needs a new derivation, and C is unavailable from chiral EFT. See the [subproject section](../report/urca_physics_comparison.html#subproject-pions).
+   - *Next*:
+     - Full audit of Hoferichter–Menéndez–Schwenk Sec. III.4 and Fore et al.
+     - Charged-current normal ordering with separate neutron and proton Fermi seas, as a derivation note.
+     - Close the open source checks in Sec. 5 of the master HTML.
 2. Audit the medium-modified Urca cooling parametrizations (Blaschke–Grigorian–Voskresensky 2004 and later) in the theory reference, as model inputs rather than results.
 3. Log the Sedrakian ε<sub>min</sub> sign question (printed closed form below Eq. 14) as a source-verification item.
 

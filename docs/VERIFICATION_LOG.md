@@ -2,6 +2,31 @@
 
 Record of primary-source checks behind the theory reference and of input checks for the numerical track. Earlier single-EOS DD2 regeneration records were removed with that pipeline (see git history before commit ba91fca).
 
+## In-medium pion and chiral-current survey — 11 December 2026
+
+Survey for roadmap theory item 1, covering arXiv and INSPIRE through December 2026. It is not exhaustive, and its level is abstract plus key passages, not the full audit protocol.
+
+- [Shternin et al.](https://arxiv.org/pdf/1807.06569), text extracted from the arXiv PDF:
+  - Sec. 2 sets aside intermediate-state diagrams as next order in the pair momentum.
+  - Sec. 3 names rescattering and two-body axial-vector-current emission as next-order diagrams beyond the soft-bremsstrahlung regime (their refs. 14 = Migdal et al. 1990, 17 = Hanhart, Phillips & Reddy 2001).
+- [Hoferichter, Menéndez & Schwenk](https://arxiv.org/html/2007.08529), Sec. III.4, read in the arXiv HTML:
+  - Normal ordering with respect to spin–isospin symmetric matter (Eq. 71).
+  - P = 0 adopted because the P dependence is small (after Eq. 73).
+  - δa(q²) and the pion-pole term δa^P(q²) given in Eqs. (74)–(76).
+  - Densities 0.09–0.11 fm⁻³, described as typical of the nuclear surface (Table 5).
+- [Shin et al.](https://arxiv.org/html/2306.05280): Sec. II.3.2 treats charged-current absorption. The conclusion was not read verbatim, so **whether two-body currents are neglected is still open**.
+- Abstracts read on arXiv:
+  - Akmal & Pandharipande (transition at 0.2 and 0.32 fm⁻³).
+  - Fore, Kaiser, Reddy & Warrington (s-wave, long-wavelength; π⁻ rises, π⁺ falls).
+  - Menéndez, Gazit & Schwenk (journal reference confirmed).
+  - Sobczyk, Jiang & Roggero.
+  - Zhou et al., arXiv:2609.34338 (exists; v4 of 8 December 2026; no journal reference).
+- Crossref confirms the DOIs, titles and authors of all new bibliography entries, and INSPIRE confirms the arXiv identifiers for Kaiser 2006 and Holt, Kaiser & Weise 2012.
+- Taken from the survey without our own reading of the full text:
+  - The g′ values of Sakai & Yako and Yasuda et al.
+  - The Klos et al. finite-q results.
+  - The statement that chiral neutron-matter Landau parameters have no isospin-exchange channel. This follows from isospin for pure neutron matter.
+
 ## Reference-state comparison — 3 December 2026
 
 - FM79 [ADS scan](https://adsabs.harvard.edu/pdf/1979ApJ...232..541F), Sec. II, printed p. 543 (PDF p. 3), specifies the assumed neutron and proton mass ratios. [Bottaro v2](https://arxiv.org/html/2406.18640v2), Sec. 2 and Figs. 5–7, distinguish Landau-mass phase-space formulas from the use of bare masses in the displayed comparisons.
