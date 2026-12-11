@@ -49,8 +49,8 @@
 </table>
 <p>We used <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>m</mi><mrow><mi>D</mi><mo>&#x0002C;</mo><mi>i</mi></mrow><mo>&#x0002A;</mo></msubsup><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt><mo>&#x0002B;</mo><msub><mi>V</mi><mi>i</mi></msub></mrow></math>. The inversion uses the degenerate limit with fields tabulated at 0.1 MeV. The trajectory solves beta equilibrium and charge neutrality with cold leptons. Between 0.16 and 1.125 fm⁻³, the electron-channel crossing occurs at 0.506482 fm⁻³ with cubic interpolation and 0.506543 fm⁻³ with linear interpolation. The muon-channel mismatch remains positive at all evaluated points (minimum 13.16 MeV). Row-by-row closure errors are recorded in the CSV.</p>
 <h2 id="reproducción">Reproduction</h2>
-<p>The <a href="data/bcp-beta.csv">CSV</a> uses cubic interpolation. The script requires NumPy, SciPy, and the original project (revision used: <code>282ccf1</code>) with its BCP extract. Run from this repository's root:</p>
-<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_bcp.py .. eos/data/bcp-beta.csv
+<p>The <a href="../../numerics/data/beta/bcp-beta.csv">CSV</a> uses cubic interpolation. The script requires NumPy, SciPy, and the BCP extract and loader in <code>numerics/</code> (originally revision <code>282ccf1</code> of the former separate project). Run from <code>lectures/</code>:</p>
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_bcp.py ../numerics/data/beta/bcp-beta.csv
 </code></pre>
   </main>
 </body>

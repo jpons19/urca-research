@@ -20,7 +20,7 @@ The material is intended for two sessions. The first explains how equations of s
 
 ## Reproduction
 
-The CSV files in `eos/data/` are the version-controlled trajectories. Each EOS profile identifies the CompOSE files and extraction procedure. Original ZIP archives may be stored in `external_eos/`.
+The version-controlled trajectories are the CSV files in [`../numerics/data/beta/`](../numerics/data/beta/), shared with the numerics tests. Each EOS profile identifies the CompOSE files and extraction procedure. Original ZIP archives may be stored in `external_eos/`.
 
 From `lectures/`, with NumPy, SciPy, and Matplotlib installed:
 
@@ -29,13 +29,13 @@ python3 tools/plot_trajectories.py
 python3 emisividades/compare_fm79.py
 ```
 
-The microscopic tests reuse the traces and parameters in the parent repository (`numerics/`), passed as `..`:
+The microscopic tests reuse the traces and parameters in `numerics/`:
 
 ```sh
-python3 emisividades/pruebas_interaccion.py ..
-python3 emisividades/propagador_amplitud.py ..
-python3 emisividades/reevaluar_beta.py ..
-python3 emisividades/resumen_estudio.py ..
+python3 emisividades/pruebas_interaccion.py
+python3 emisividades/propagador_amplitud.py
+python3 emisividades/reevaluar_beta.py
+python3 emisividades/resumen_estudio.py
 ```
 
 ## Overleaf synchronization

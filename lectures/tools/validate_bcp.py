@@ -8,6 +8,10 @@ import sys
 import numpy as np
 from scipy.optimize import brentq
 
+REPO = Path(__file__).resolve().parents[2]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
 COLUMNS = {
     "nB_fm-3": "nb", "Yp": "Yp", "Ye": "Ye", "Ymu": "Ym",
     "mDn_MeV": "mnD", "mDp_MeV": "mpD", "Vn_MeV": "Vn", "Vp_MeV": "Vp",
@@ -19,11 +23,9 @@ COLUMNS = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("urca_dd2_repo", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    sys.path.insert(0, str(args.urca_dd2_repo.resolve() / "numerics"))
-    from eos_inputs import DATA, HBARC, load_bcp
+    from numerics.eos_inputs import DATA, HBARC, load_bcp
 
     extract = DATA / "BCP_NLRMF_N_T0.npz"
     print(f"Extract SHA-256: {sha256(extract.read_bytes()).hexdigest()}")

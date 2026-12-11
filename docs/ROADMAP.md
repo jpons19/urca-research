@@ -15,7 +15,7 @@ For [Q2–Q3](THEORY_OPEN_QUESTIONS.md#q2--nuclear-interaction-and-weak-current-
 
 ## Numerical track ([NUMERICS.md](NUMERICS.md))
 
-Done: standardized cold npeμ states for PT(GRDF2-DD2), BCP(NLRMF-N) and BSk22; FM, Bottaro (with β<sub>n</sub> band), Shternin, adapted NWA, Sedrakian, Voskresensky MMU (first approximation) and sharp DU; TOV reference densities; 22 tests.
+Done: standardized cold npeμ states for PT(GRDF2-DD2), BCP(NLRMF-N) and BSk22; FM, Bottaro (with β<sub>n</sub> band), Shternin, adapted NWA, Sedrakian, Voskresensky MMU (first approximation) and sharp DU; TOV reference densities; 26 tests, including a check that the lecture trajectories match the numerics loaders.
 
 Next:
 1. Proton-branch MU (Yakovlev et al. 2001 rescaling) for FM/Bottaro/Shternin.

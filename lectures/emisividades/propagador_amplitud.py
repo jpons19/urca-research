@@ -7,7 +7,7 @@ import sys
 import numpy as np
 from scipy.stats import qmc
 
-from compare_fm79 import HERE, MODELS, kf, load_state
+from compare_fm79 import TRAJECTORIES, HERE, MODELS, kf, load_state
 
 
 def geometry(pn, pp, pl, samples):
@@ -117,11 +117,9 @@ def calculate(state, samples, matrices, meson, reference, ga):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("urca_dd2_repo", type=Path)
-    parser.add_argument("--trajectory-dir", type=Path, default=HERE.parent / "eos/data")
+    parser.add_argument("--trajectory-dir", type=Path, default=TRAJECTORIES)
     parser.add_argument("--output", type=Path, default=HERE / "propagador-amplitud.csv")
     args = parser.parse_args()
-    sys.path.insert(0, str(args.urca_dd2_repo.resolve()))
     from numerics import validation_bottaro_spin_isospin as audit
     from numerics.bottaro_angular import angular_ratio
     from numerics.prescriptions import GA, ME, MMU, bottaro_landau, bottaro_meson_couplings

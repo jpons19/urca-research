@@ -1,6 +1,7 @@
-"""Compare FM79 neutron-branch emissivities on versioned urca-eos trajectories."""
+"""Compare FM79 neutron-branch emissivities on the versioned beta-equilibrium trajectories."""
 import argparse
 from pathlib import Path
+import sys
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator
@@ -9,9 +10,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-HBARC = 197.3269804
-MN, MP = 939.565379, 938.272046
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+# The beta-equilibrium trajectories live with the numerics, so slides and tests share them.
+TRAJECTORIES = REPO / "numerics" / "data" / "beta"
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+from numerics.eos_inputs import HBARC  # noqa: E402
+from numerics.prescriptions import fm as numerics_fm  # noqa: E402
 MODELS = (
     ("BCP", "BCP(NLRMF-N)", "bcp-beta.csv", True, "#08725d", "-"),
     ("RG(SLy4)", "RG(SLy4)", "rg-sly4-beta.csv", False, "#883b76", "--"),
@@ -28,11 +34,8 @@ def kf(n, fraction):
 
 
 def fm(n, yp, ye, ymu, ln, lp):
-    """Match numerics.prescriptions.fm at 10^9 K, revision 282ccf1."""
-    kfn = kf(n, 1 - yp) / HBARC
-    alpha = 1.76 - 0.63 * (1.68 / kfn)**2
-    coefficient = 8.55e21 * (ln / MN)**3 * (lp / MP) * alpha * 0.68 / 1.68
-    return coefficient * kf(n, ye) / HBARC, coefficient * kf(n, ymu) / HBARC
+    """FM79 neutron branch at 10^9 K from numerics.prescriptions.fm (electron, muon)."""
+    return numerics_fm(dict(pn=kf(n, 1 - yp), pe=kf(n, ye), pm=kf(n, ymu), mLn=ln, mLp=lp))
 
 
 def load_state(path, relativistic):
@@ -57,7 +60,7 @@ def evaluate(interpolator, n):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--trajectory-dir", type=Path, default=HERE.parent / "eos/data")
+    parser.add_argument("--trajectory-dir", type=Path, default=TRAJECTORIES)
     parser.add_argument("--output-dir", type=Path, default=HERE)
     args = parser.parse_args()
     densities = np.arange(170, 1501) / 1000

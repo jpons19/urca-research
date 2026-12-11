@@ -59,8 +59,8 @@
 </table>
 <p>These are kinematic crossings of the table in the degenerate limit. The electron crossing is sensitive to interpolation, and the muon crossing lies close to the last node (1.5 fm⁻³). This evaluation does not establish whether either threshold is reached in a stable star.</p>
 <h2 id="reproducción">Reproduction</h2>
-<p>The <a href="data/rg-sly4-beta.csv">CSV trajectory</a> uses cubic interpolation and retains both crossing points. It requires the <a href="https://compose.obspm.fr/download/3D/Raduta/Neutrinos/Extended_version/eos.zip">CompOSE ZIP</a>, NumPy, SciPy, and the previous project's lepton routines (revision <code>282ccf1</code>).</p>
-<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_skyrme.py external_eos/rg.zip .. eos/data/rg-sly4-beta.csv
+<p>The <a href="../../numerics/data/beta/rg-sly4-beta.csv">CSV trajectory</a> uses cubic interpolation and retains both crossing points. It requires the <a href="https://compose.obspm.fr/download/3D/Raduta/Neutrinos/Extended_version/eos.zip">CompOSE ZIP</a>, NumPy, SciPy, and the lepton routines in <code>numerics/</code> (originally revision <code>282ccf1</code> of the former separate project).</p>
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_skyrme.py external_eos/rg.zip ../numerics/data/beta/rg-sly4-beta.csv
 </code></pre>
   </main>
 </body>

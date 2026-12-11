@@ -91,7 +91,7 @@ def plot_trajectories(data_dir, output_dir):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=ROOT / "eos/data")
+    parser.add_argument("--data-dir", type=Path, default=ROOT.parent / "numerics/data/beta")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "eos/figures")
     args = parser.parse_args()
     plot_trajectories(args.data_dir, args.output_dir)

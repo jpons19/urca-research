@@ -99,12 +99,13 @@ Both Bottaro curves keep the historical β<sub>n</sub> = 0.68, as in the paper. 
 * **BCP(NLRMF-N):** CompOSE EOS 350, lowest-temperature slice extracted with `tools/extract_compose_slice.py` into `numerics/data/BCP_NLRMF_N_T0.npz`.
 * **BSk22:** CompOSE EOS 256, homogeneous-core rows in `numerics/data/BSk22_core.npz`.
 * Original CompOSE tables are not redistributed; download them into `external_eos/` (gitignored) to regenerate extracts or the TOV cache `numerics/data/stars.json`.
+* **Shared β-equilibrium trajectories:** `numerics/data/beta/` holds the cold npeμ trajectories of six EOSs: these three plus SFHo, RG(SLy4) and LS220. The lecture scripts and slides read them. They are generated with `lectures/tools/validate_*.py` from the loaders above. `tests/test_trajectories.py` checks the DD2, BCP and BSk22 rows against `eos_inputs` and the lecture FM79 path against `prescriptions.fm`. Until December 2026 they lived in `lectures/eos/data/`.
 
 ## Reproduce
 
 ```bash
 python -m numerics.run_compare --points 120     # ~75 s; writes results/
-python -m unittest discover -s tests -v         # 22 tests; the TOV test needs external_eos/
+python -m unittest discover -s tests -v         # 26 tests; the TOV test needs external_eos/
 ```
 
 To regenerate inputs from CompOSE (gitignored `external_eos/`):
