@@ -46,7 +46,7 @@ Different approximations do not form a statistical error band.
 ## Hygiene
 
 - **Before editing,** check the current `main` and any uncommitted changes; do not overwrite remote changes.
-- **Keep commits focused** (theory or editorial versus numerical) on a topic branch, with readable messages.
+- **Work directly on `main`.** Do not create topic branches or pull requests unless asked to. Keep commits focused (theory or editorial versus numerical), with readable messages.
 - **No third-party originals in the repo:** no paper PDFs or original CompOSE archives unless redistribution rights are clear. Link them from [docs/REFERENCES.md](docs/REFERENCES.md) instead.
 - **Ask before deleting material** or restructuring irreversibly.
 - **After committing,** give the SHA, the changed files, what was verified and any open source checks.
