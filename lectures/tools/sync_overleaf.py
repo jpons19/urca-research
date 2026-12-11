@@ -52,7 +52,7 @@ def main():
         git(target, "clone", "--quiet", "--", remote, ".")
         head = git(target, "rev-parse", "HEAD").decode().strip()
         tracked = set(git(target, "ls-files", "-z").decode().strip("\0").split("\0"))
-        payload = {name: git(ROOT, "show", f"{source}:talk/{name}") for name in FILES}
+        payload = {name: git(ROOT, "show", f"{source}:lectures/talk/{name}") for name in FILES}
         changed = [name for name, content in payload.items()
                    if name not in tracked or (target / name).read_bytes() != content]
         removed = [name for name in REMOVED if name in tracked]

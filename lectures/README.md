@@ -1,4 +1,6 @@
-# urca-eos
+# Lectures and six-EOS studies
+
+This folder was the separate `urca-eos` repository until December 2026; its history is kept in this repository. Commands below run from `lectures/`.
 
 Open [index.html](index.html) in a browser to explore the EOS inventory, curves, and test results. The equations in the EOS profiles use MathML and can be viewed offline.
 
@@ -14,7 +16,7 @@ The material is intended for two sessions. The first explains how equations of s
 
 - `talk/urca-lecture1.tex` and `talk/urca-lecture2.tex`: Beamer slides, one file per lecture (40 and 29 pages, each with an appendix). They share `talk/urca-preamble.tex` (preamble) and `talk/urca-appendix.tex` (appendix and references).
 - `talk/lecture_notes.tex`: accompanying LaTeX lecture notes, including derivations and the origin of each model (39 pages).
-- [graduate-talk.html](graduate-talk.html): HTML notes for both lectures (in English), following the slide structure: Lecture 1 (Parts 0 and I) and Lecture 2 (Parts II and III), with appendices.
+- [graduate-talk.html](graduate-talk.html): HTML notes for both lectures (in English), following the slide structure: Part 1 (Ia and Ib) and Part 2 (IIa and IIb), with appendices.
 
 `python3 talk/make_figures.py` regenerates `talk/figures/` from the version-controlled CSVs and writes `talk/saturation-pgf.tex` (pgfplots figure of E/A). To compile in Overleaf (pdfLaTeX), upload the `.tex` files from `talk/` and the `figures/` directory. Select `urca-lecture1.tex`, `urca-lecture2.tex`, or `lecture_notes.tex` as the main document when compiling each part.
 
@@ -22,25 +24,25 @@ The material is intended for two sessions. The first explains how equations of s
 
 The CSV files in `eos/data/` are the version-controlled trajectories. Each EOS profile identifies the CompOSE files and extraction procedure. Original ZIP archives may be stored in `external_eos/`.
 
-From the repository root, with NumPy, SciPy, and Matplotlib installed:
+From `lectures/`, with NumPy, SciPy, and Matplotlib installed:
 
 ```sh
 python3 tools/plot_trajectories.py
 python3 emisividades/compare_fm79.py
 ```
 
-The microscopic tests reuse the traces and parameters from `urca-dd2-research` (revision `282ccf1`):
+The microscopic tests reuse the traces and parameters in the parent repository (`numerics/`), passed as `..`:
 
 ```sh
-python3 emisividades/pruebas_interaccion.py ../urca-dd2-research
-python3 emisividades/propagador_amplitud.py ../urca-dd2-research
-python3 emisividades/reevaluar_beta.py ../urca-dd2-research
-python3 emisividades/resumen_estudio.py ../urca-dd2-research
+python3 emisividades/pruebas_interaccion.py ..
+python3 emisividades/propagador_amplitud.py ..
+python3 emisividades/reevaluar_beta.py ..
+python3 emisividades/resumen_estudio.py ..
 ```
 
 ## Overleaf synchronization
 
-A configured local checkout of `urca-eos` can publish to the existing Overleaf project through Git. GitHub's `main` branch is the source. The command checks the three LaTeX files and six PDFs used by the project and stops if publishing would overwrite edits made in Overleaf.
+A configured local checkout can publish to the existing Overleaf project through Git. GitHub's `main` branch is the source. The command checks the three LaTeX files and six PDFs used by the project and stops if publishing would overwrite edits made in Overleaf.
 
 ```sh
 python3 tools/sync_overleaf.py          # preview

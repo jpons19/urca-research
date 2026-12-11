@@ -49,4 +49,5 @@ Maintain [docs/THEORY_OPEN_QUESTIONS.md](docs/THEORY_OPEN_QUESTIONS.md) alongsid
 - Source list: [docs/REFERENCES.md](docs/REFERENCES.md)
 - Numerical track (multi-EOS): [docs/NUMERICS.md](docs/NUMERICS.md), code in `numerics/`, outputs in `results/`
 - Source-verification record: [docs/VERIFICATION_LOG.md](docs/VERIFICATION_LOG.md)
+- Graduate lectures and six-EOS studies: [lectures/README.md](lectures/README.md). Before writing or revising notes, slides or papers, read [lectures/WRITING_STYLE.md](lectures/WRITING_STYLE.md). The lectures are teaching material, not part of the master theory HTML, and the theory-cleanliness rule above does not apply to them.
 - Current priorities: [docs/ROADMAP.md](docs/ROADMAP.md)

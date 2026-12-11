@@ -39,7 +39,7 @@
 </table>
 <p>The <a href="data/ls220-beta.csv">CSV</a> uses cubic interpolation and includes the crossing points. The combined figure truncates each LS220 channel at its direct-Urca threshold.</p>
 <h2 id="reproducción">Reproduction</h2>
-<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_skyrme.py external_eos/ls220.zip ../urca-dd2-research eos/data/ls220-beta.csv --model ls220
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_skyrme.py external_eos/ls220.zip .. eos/data/ls220-beta.csv --model ls220
 </code></pre>
   </main>
 </body>

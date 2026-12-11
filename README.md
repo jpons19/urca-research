@@ -33,6 +33,10 @@ python -m unittest discover -s tests -v         # 22 tests
 
 The original CompOSE tables are not redistributed; derived extracts are in `numerics/data/`, and `tools/` regenerates them from downloads placed in `external_eos/` (gitignored).
 
+## 3. Graduate lectures and six-EOS studies
+
+[`lectures/`](lectures/) holds the two-part graduate lectures on nuclear EOS construction and in-medium Urca rates (Beamer slides, LaTeX notes, HTML notes) and the six-EOS studies they draw on (EOS profiles, beta-equilibrium trajectories, FM79 and microscopic comparisons). It was the separate `urca-eos` repository until December 2026, and its history is kept. See [`lectures/README.md`](lectures/README.md); the LaTeX sources are published to Overleaf with `lectures/tools/sync_overleaf.py`.
+
 ## Layout
 
 | Path | Contents |
@@ -44,6 +48,7 @@ The original CompOSE tables are not redistributed; derived extracts are in `nume
 | `results/` | CSV per EOS and figures |
 | `tests/` | Regression, limit and convergence tests |
 | `tools/` | CompOSE extraction scripts |
+| `lectures/` | Graduate lectures, notes and six-EOS studies (former `urca-eos`) |
 
 ## Working rules
 
