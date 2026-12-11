@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 import sys
 
-from compare_fm79 import HERE, MODELS, kf, load_state
+from compare_fm79 import TRAJECTORIES, HERE, MODELS, kf, load_state
 
 
 def read_rows(directory, name):
@@ -14,14 +14,12 @@ def read_rows(directory, name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("urca_dd2_repo", type=Path)
     parser.add_argument("--directory", type=Path, default=HERE)
     args = parser.parse_args()
-    sys.path.insert(0, str(args.urca_dd2_repo.resolve()))
     from numerics.prescriptions import BETA, ME, bottaro_nontriangular
 
     directory = args.directory
-    trajectory_dir = directory.parent / "eos/data"
+    trajectory_dir = TRAJECTORIES
     states = {name: load_state(trajectory_dir / file, relativistic)
               for name, _, file, relativistic, _, _ in MODELS}
     fm_cols = {"BCP": "BCP", "RG(SLy4)": "RG", "LS220": "LS220", "SFHo": "SFHo", "DD2": "DD2", "BSk22": "BSk22"}

@@ -9,6 +9,10 @@ import numpy as np
 from scipy.interpolate import RegularGridInterpolator
 from scipy.optimize import brentq
 
+REPO = Path(__file__).resolve().parents[2]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
 CHECKSUMS = {
     "rg-sly4": "e0c431f7a2dc5dc98ae07c422583d32bbee5f86fc4807b727bbfcb30a279e7fe",
     "ls220": "1b141243a715a615acc2b1fc72b823fb818461622a03f574935bdffb06c587db",
@@ -73,11 +77,9 @@ def load_core(path, hbarc, model):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
-    parser.add_argument("urca_dd2_repo", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--model", choices=tuple(CHECKSUMS), default="rg-sly4")
     args = parser.parse_args()
-    sys.path.insert(0, str(args.urca_dd2_repo.resolve()))
     from numerics.eos_inputs import HBARC, kf, lepton_fractions, mue_from_charge
 
     mn, mp, data = load_core(args.archive, HBARC, args.model)

@@ -55,8 +55,8 @@
 <p>The A and B values are averages of the <strong>squared propagator</strong> for each direct diagram and show the sensitivity to a nearly on-shell virtual state. The ratio with and without <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> uses the fixed propagator. A combined emissivity calculation requires introducing both denominators, with their signs and momenta, into the direct, exchange, and interference terms <strong>before</strong> the angular average is taken. Nor does this test calculate an in-medium scattering matrix consistent with each EOS.</p>
 <p>The table at 0.38 fm⁻³ retains the example using the original three EOSs. The common comparison of all six EOSs is in the <a href="resumen.html">study summary</a>.</p>
 <h2 id="datos-y-reproducción">Data and reproduction</h2>
-<p>The <a href="pruebas-interaccion.csv">CSV</a> contains all 35 cases. The <a href="pruebas_interaccion.py">script</a> uses the angular traces and parabolic expressions from the previous repository, revision <code>282ccf1</code>. From the urca-eos repository root:</p>
-<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 emisividades/pruebas_interaccion.py ..
+<p>The <a href="pruebas-interaccion.csv">CSV</a> contains all 35 cases. The <a href="pruebas_interaccion.py">script</a> uses the angular traces and parabolic expressions in <code>numerics/</code> (originally revision <code>282ccf1</code> of the former separate project). From <code>lectures/</code>:</p>
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 emisividades/pruebas_interaccion.py
 </code></pre>
     <p><a href="propagador-amplitud.html">Virtual propagators within the amplitude and interference</a></p>
   </main>

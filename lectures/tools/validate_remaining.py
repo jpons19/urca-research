@@ -10,6 +10,10 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import brentq
 
+REPO = Path(__file__).resolve().parents[2]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
 CHECKSUM = {
     "sfho": "e72da328e7f51c2f499336baea394a6bdba1f639ac6db0fe6e01b48403d9e02a",
     "dd2": "163efbc9a59752c6d7e3e4257f34504c3df41af963c1d323384c8f2be2f02c3f",
@@ -127,10 +131,8 @@ def crossings(density, gap):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive_dir", type=Path)
-    parser.add_argument("urca_dd2_repo", type=Path)
-    parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "eos/data")
+    parser.add_argument("--out", type=Path, default=REPO / "numerics/data/beta")
     args = parser.parse_args()
-    sys.path.insert(0, str(args.urca_dd2_repo.resolve()))
     from numerics.eos_inputs import HBARC, RMFTable, kf
 
     prefix = "nB_fm-3,Yp,Ye,Ymu"

@@ -28,7 +28,7 @@ Supporting documents:
 ```bash
 python -m pip install -r requirements.txt
 python -m numerics.run_compare --points 120     # writes results/ (~75 s)
-python -m unittest discover -s tests -v         # 22 tests
+python -m unittest discover -s tests -v         # 26 tests
 ```
 
 The original CompOSE tables are not redistributed; derived extracts are in `numerics/data/`, and `tools/` regenerates them from downloads placed in `external_eos/` (gitignored).
@@ -44,7 +44,7 @@ The original CompOSE tables are not redistributed; derived extracts are in `nume
 | `report/urca_physics_comparison.html` | Master theory reference |
 | `docs/` | Open questions, references, verification log, roadmap, numerical documentation |
 | `numerics/` | EOS loaders, prescriptions, Sedrakian and MMU modules, TOV solver, scan runner, Bottaro spin–isospin validation |
-| `numerics/data/` | Derived EOS inputs and the TOV cache |
+| `numerics/data/` | Derived EOS inputs, the TOV cache, and in `beta/` the six cold β-equilibrium trajectories shared with the lectures |
 | `results/` | CSV per EOS and figures |
 | `tests/` | Regression, limit and convergence tests |
 | `tools/` | CompOSE extraction scripts |

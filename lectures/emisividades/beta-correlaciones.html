@@ -45,8 +45,8 @@
 <p>The original 0.68 remains a reference value. The simplified triangular approximation with OPE alone, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>68</mn><mspace width="0.167em" /><msup><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">m</mi></mrow><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math> and the operator from Eq. (14) gives approximately 0.48 at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>70</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> when both coefficients are inserted into Eq. (56). This does not reproduce the integral in Table 1. The ratios on this page refer to a different integral, with explicit angular dependence, exchange terms, and contact terms along the current trajectories. They have not been fitted to the historical number.</p>
 <p>The <a href="resumen.html">combined comparison</a> includes the ratios for all six EOSs at 0.30 fm⁻³.</p>
 <h2 id="datos-y-reproducción">Data and reproduction</h2>
-<p>The <a href="beta-correlaciones.csv">CSV</a> contains ratios for 210 combinations of EOS, density, channel, cutoff, and residual interaction. The <a href="reevaluar_beta.py">script</a> uses the traces from the previous project (revision <code>282ccf1</code>). From the urca-eos repository root:</p>
-<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 emisividades/reevaluar_beta.py ..
+<p>The <a href="beta-correlaciones.csv">CSV</a> contains ratios for 210 combinations of EOS, density, channel, cutoff, and residual interaction. The <a href="reevaluar_beta.py">script</a> uses the traces in <code>numerics/</code> (originally revision <code>282ccf1</code> of the former separate project). From <code>lectures/</code>:</p>
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 emisividades/reevaluar_beta.py
 </code></pre>
   </main>
 </body>

@@ -55,8 +55,8 @@
 <p>The table at 0.38 fm⁻³ retains the example with the original three EOSs. For all six EOSs at a common density, see the <a href="resumen.html">study summary</a>.</p>
 <h2 id="verificación-y-reproducción">Verification and reproduction</h2>
 <p>The fixed-denominator test reproduces the reference angular trace in all 35 cases to a relative tolerance of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>12</mn></mrow></msup></mrow></math>. The code also checks that the sum of the three contributions equals the squared total amplitude. The total ratio was checked using <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>13</mn></mrow></msup></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>15</mn></mrow></msup></mrow></math> Sobol samples and a second independent sequence of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>15</mn></mrow></msup></mrow></math> samples. The <a href="propagador-amplitud.csv">CSV</a> records both numerical variations. The maximum change was 0.37% with refinement and 0.10% with the second sequence.</p>
-<p>We use the spin and isospin algebra from the earlier project (revision <code>282ccf1</code>) and its interaction parameters. Run from the urca-eos repository root:</p>
-<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 emisividades/propagador_amplitud.py ..
+<p>We use the spin and isospin algebra and the interaction parameters in <code>numerics/</code> (originally revision <code>282ccf1</code> of the former separate project). Run from <code>lectures/</code>:</p>
+<pre><code class="language-sh">PYTHONDONTWRITEBYTECODE=1 python3 emisividades/propagador_amplitud.py
 </code></pre>
 <p><a href="beta-correlaciones.html">Reevaluation of β for short-range correlations</a></p>
   </main>

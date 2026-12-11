@@ -3,7 +3,7 @@
 Run from the repository root:  python3 talk/make_figures.py
 Writes vector PDFs (for Beamer) and PNGs (for the HTML notes) into talk/figures/.
 No figure here involves a new many-body calculation: the trajectories and the
-Born/propagator results are the committed outputs in eos/data and emisividades,
+Born/propagator results are the committed outputs in ../numerics/data/beta and emisividades,
 and the contact-ladder curves are the closed-form 1D result derived in the talk.
 """
 from pathlib import Path
@@ -40,7 +40,7 @@ def save(fig, name):
 
 
 def trajectory(file):
-    data = np.genfromtxt(ROOT / "eos" / "data" / file, delimiter=",", names=True)
+    data = np.genfromtxt(ROOT.parent / "numerics" / "data" / "beta" / file, delimiter=",", names=True)
     n = data["nB_fm3"]
     kf = np.cbrt(3*np.pi**2*n*np.array([1 - data["Yp"], data["Yp"]]))*HBARC  # MeV
     if "mLn_MeV" in data.dtype.names:
