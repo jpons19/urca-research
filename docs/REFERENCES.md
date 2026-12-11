@@ -16,9 +16,12 @@ The bibliography (authors, titles, venues, DOIs, arXiv identifiers) is kept once
 | [Suleiman, Oertel & Mancini 2023](../report/urca_physics_comparison.html#ref-som) | Thermal field theory with explicit phase-space integrations; a different validity regime. |
 | [Fischer et al. 2017](../report/urca_physics_comparison.html#ref-fischer) | Separates vertex dressing from pion-propagator effects in neutral-current bremsstrahlung; does not determine the extra charged-current MMU weak currents. |
 | [Yakovlev et al. 2001](../report/urca_physics_comparison.html#ref-ykgh) | Standard modified-Urca formulas and the α<sub>n</sub>, β<sub>n</sub> factors. |
-| [Hoferichter, Menéndez & Schwenk 2020](../report/urca_physics_comparison.html#ref-hms20) | Sec. III.4, Eqs. (71)–(76): δa(q²), δa<sup>P</sup>(q²) in symmetric matter at P = 0. |
+| [Hoferichter, Menéndez & Schwenk 2020](../report/urca_physics_comparison.html#ref-hms20) | Sec. III.D (III.4 in the arXiv HTML), Eqs. (70)–(79), Table V: two-body current, normal ordering (71), δa(q²) and δa<sup>P</sup>(q²) (75)–(76), couplings (77)–(79). |
 | [Akmal & Pandharipande 1997](../report/urca_physics_comparison.html#ref-ap97) | π⁰ condensation at 0.2 fm⁻³ (neutron matter) and 0.32 fm⁻³ (symmetric matter), from the abstract. |
-| [Shin et al. 2024](../report/urca_physics_comparison.html#ref-srhr24) | One-body currents. Whether the conclusion states that two-body currents are neglected is still to be checked (theory HTML, Sec. 5). |
+| [Shin et al. 2024](../report/urca_physics_comparison.html#ref-srhr24) | Charged-current absorption: Sec. II.C.2. Conclusion (Sec. IV): two-body currents and correlations beyond 1p1h RPA are neglected. |
+| [Klos et al. 2013](../report/urca_physics_comparison.html#ref-kmgs13) | Sec. II.C, Eqs. (8)–(13), Tables I–II: pion-exchange currents only, P = 0 justified by Table I, densities 0.10–0.12 fm⁻³. |
+| [Pastore, Schiavilla & Goity 2008](../report/urca_physics_comparison.html#ref-psg08) | Sec. III, Fig. 2: seagull and pion-in-flight currents; Sec. VI: current conservation. |
+| [Krebs 2020](../report/urca_physics_comparison.html#ref-kre20) | Sec. 5.2: one-pion-exchange vector current; section “External sources in chiral EFT”. |
 
 ## Data sources (numerical track)
 

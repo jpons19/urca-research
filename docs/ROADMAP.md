@@ -14,9 +14,9 @@ Next:
      - No chiral cold p-wave pion gap exists.
      - Assessment: A is feasible, B needs a new derivation, and C is unavailable from chiral EFT. See the [subproject section](../report/urca_physics_comparison.html#subproject-pions).
    - *Next*:
-     - Full audit of Hoferichter–Menéndez–Schwenk Sec. III.4 and Fore et al.
+     - Full audit of Fore et al.
      - Charged-current normal ordering with separate neutron and proton Fermi seas, as a derivation note.
-     - Close the open source checks in Sec. 5 of the master HTML.
+     - Derive the vacuum one-pion-exchange charged vector current (seagull plus pion-in-flight) in modified-Urca kinematics and compare it with Voskresenskiĭ & Senatorov's vector-current term.
 2. Audit the medium-modified Urca cooling parametrizations (Blaschke–Grigorian–Voskresensky 2004 and later) in the theory reference, as model inputs rather than results.
 3. Log the Sedrakian ε<sub>min</sub> sign question (printed closed form below Eq. 14) as a source-verification item.
 
