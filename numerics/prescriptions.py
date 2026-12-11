@@ -22,10 +22,9 @@ import numpy as np
 from scipy.integrate import quad
 
 from .bottaro_angular import angular_ratio
+from .eos_inputs import HBARC, ME, MMU
 
-HBARC = 197.3269804
 MN, MP = 939.565379, 938.272046
-ME, MMU = .51099895, 105.6583755
 GF = 1.1663787e-11; VUD = .974; GA = 1.275; G = GF * VUD
 MPI = 139.57; MRHO = 769.; BETA = .68; CRHO = 1.4; FPI = 1.
 T9 = 1.; T = .08617333262145; HALF_WIDTH = (T * T / 5.0) / 2.0

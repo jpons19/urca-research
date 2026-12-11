@@ -1,57 +1,33 @@
 # Urca neutrino emission in neutron stars: theory comparison and multi-EOS numerics
 
-Two deliberately separate research tracks, plus the graduate lectures built on them.
+Research prototype, not a validated cooling-microphysics library. No license has been selected yet.
 
-## 1. Theory reference (start here)
-
-[`report/urca_physics_comparison.html`](report/urca_physics_comparison.html) — a self-contained, EOS-independent comparison of the physical ingredients of the original papers: Friman & Maxwell (1979), Bottaro et al. (2024), Shternin et al. (2018), Alford et al. (2024), Sedrakian (2024) and Voskresensky (2001, with Voskresenskiĭ & Senatorov 1986). The [main matrix](report/urca_physics_comparison.html#matrix) compares four aspects of each calculation:
-
-1. Nuclear Hamiltonian or Lagrangian and reference state.
-2. Quasiparticle spectrum and self-energy Σ, including Landau and Dirac masses, mean fields, residues and widths.
-3. NN scattering amplitude T/G and correlations.
-4. Weak vertex Γ<sub>W</sub>, collective modes and dressed pion propagator D<sub>π</sub>.
-
-The [reference-state discussion](report/urca_physics_comparison.html#nuclear-reference) distinguishes the general formalism from the published implementation. Expandable paper notes, kinematic and audit summaries, the pion and chiral-current outlook, and the bibliography are included. Open the downloaded HTML in a browser to read it offline.
-
-Supporting documents:
-
-* [`docs/THEORY_OPEN_QUESTIONS.md`](docs/THEORY_OPEN_QUESTIONS.md) — open-issue register (Q1: unsoftened intermediate-state currents, Q2–Q3: consistency and overlap, Q4: β<sub>n</sub> = 0.68 and its overlap with ρ exchange).
-* [`docs/REFERENCES.md`](docs/REFERENCES.md) — references with DOIs and arXiv links.
-* [`docs/VERIFICATION_LOG.md`](docs/VERIFICATION_LOG.md) — record of primary-source checks.
-
-## 2. Numerical track: multi-EOS comparison
-
-[`docs/NUMERICS.md`](docs/NUMERICS.md) describes the method, consistency choices, results and caveats. The code in [`numerics/`](numerics/) evaluates FM79/NSCool, Bottaro (triangular and nontriangular), Shternin, an adapted Alford width approximation, Sedrakian's proton spectral width, Voskresensky's medium-modified Urca (first-approximation parametrization) and the sharp direct Urca rate on one standardized cold npeμ state per density, for three CompOSE EOSs: PT(GRDF2-DD2), BCP(NLRMF-N) and BSk22.
-
-![Emissivities at T = 1e9 K for three EOSs](results/urca_multi_eos_T9.png)
-
-```bash
-python -m pip install -r requirements.txt
-python -m numerics.run_compare --points 120     # writes results/ (~75 s)
-python -m unittest discover -s tests -v         # 26 tests
-```
-
-The original CompOSE tables are not redistributed; derived extracts are in `numerics/data/`, and `tools/` regenerates them from downloads placed in `external_eos/` (gitignored).
-
-## 3. Graduate lectures and six-EOS studies
-
-[`lectures/`](lectures/) holds the two-part graduate lectures on nuclear EOS construction and in-medium Urca rates (Beamer slides, LaTeX notes, HTML notes) and the six-EOS studies they draw on (EOS profiles, beta-equilibrium trajectories, FM79 and microscopic comparisons). It was the separate `urca-eos` repository until December 2026, and its history is kept. See [`lectures/README.md`](lectures/README.md); the LaTeX sources are published to Overleaf with `lectures/tools/sync_overleaf.py`.
-
-## Layout
+## Contents
 
 | Path | Contents |
 |---|---|
-| `report/urca_physics_comparison.html` | Master theory reference |
-| `docs/` | Open questions, references, verification log, roadmap, numerical documentation |
-| `numerics/` | EOS loaders, prescriptions, Sedrakian and MMU modules, TOV solver, scan runner, Bottaro spin–isospin validation |
-| `numerics/data/` | Derived EOS inputs, the TOV cache, and in `beta/` the six cold β-equilibrium trajectories shared with the lectures |
-| `results/` | CSV per EOS and figures |
+| [`report/urca_physics_comparison.html`](report/urca_physics_comparison.html) | Theory reference: EOS-independent comparison of Friman & Maxwell (1979), Bottaro et al. (2024), Shternin et al. (2018), Alford et al. (2024), Sedrakian (2024) and Voskresensky (2001). Self-contained; open it in a browser. |
+| [`docs/`](docs/) | [Open theory questions](docs/THEORY_OPEN_QUESTIONS.md), [references](docs/REFERENCES.md), [verification log](docs/VERIFICATION_LOG.md), [roadmap](docs/ROADMAP.md), [numerical method and results](docs/NUMERICS.md) |
+| [`numerics/`](numerics/) | EOS loaders, rate prescriptions, TOV solver, scan runner. `numerics/data/` holds the derived CompOSE extracts and, in `beta/`, the six cold β-equilibrium trajectories shared with the lectures |
+| `results/` | Rates per EOS (CSV) and figures from `numerics.run_compare` |
 | `tests/` | Regression, limit and convergence tests |
 | `tools/` | CompOSE extraction scripts |
-| `lectures/` | Graduate lectures, notes and six-EOS studies (former `urca-eos`) |
+| [`lectures/`](lectures/) | Graduate lectures (Beamer, LaTeX and HTML notes) and the six-EOS studies; see [`lectures/README.md`](lectures/README.md) |
+
+![Emissivities at T = 1e9 K for three EOSs](results/urca_multi_eos_T9.png)
+
+## Run
+
+```bash
+python -m pip install -r requirements.txt
+make results    # python -m numerics.run_compare --points 120; writes results/ (~75 s)
+make test       # python -m unittest discover -s tests -v
+```
+
+The original CompOSE tables are not redistributed. `tools/` regenerates the extracts from downloads placed in `external_eos/` (gitignored); see [docs/NUMERICS.md](docs/NUMERICS.md#reproduce).
 
 ## Working rules
 
-Read [`AGENTS.md`](AGENTS.md) (protocol for contributors and assistants) and [`CONTRIBUTING.md`](CONTRIBUTING.md). The theory HTML never contains EOS-specific numbers; the numerical track never presents adapted prescriptions as the original authors' results. This is a research prototype, not a validated cooling-microphysics library. No license has been selected yet.
+Read [AGENTS.md](AGENTS.md) before changing research material. In short, the theory HTML never contains EOS-specific numbers, and the numerical track never presents adapted prescriptions as the original authors' results.
 
 Repository: [jpons19/urca-research](https://github.com/jpons19/urca-research).

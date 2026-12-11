@@ -12,25 +12,15 @@ import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-# The beta-equilibrium trajectories live with the numerics, so slides and tests share them.
-TRAJECTORIES = REPO / "numerics" / "data" / "beta"
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
-from numerics.eos_inputs import HBARC  # noqa: E402
+from numerics.eos_inputs import BETA as TRAJECTORIES, HBARC, TRAJECTORIES as EOS, kf, read_beta  # noqa: E402,F401
 from numerics.prescriptions import fm as numerics_fm  # noqa: E402
-MODELS = (
-    ("BCP", "BCP(NLRMF-N)", "bcp-beta.csv", True, "#08725d", "-"),
-    ("RG(SLy4)", "RG(SLy4)", "rg-sly4-beta.csv", False, "#883b76", "--"),
-    ("LS220", "LS220", "ls220-beta.csv", False, "#a9570c", "-."),
-    ("SFHo", "SFHo", "sfho-beta.csv", True, "#2450a0", "-"),
-    ("DD2", "DD2", "dd2-beta.csv", True, "#347925", "--"),
-    ("BSk22", "BSk22", "bsk22-beta.csv", False, "#474e5b", ":"),
-)
 
-
-
-def kf(n, fraction):
-    return HBARC * np.cbrt(3 * np.pi**2 * n * fraction)
+# (short name used in CSV columns, label, file, relativistic, colour, line style)
+STYLES = ("-", "--", "-.", "-", "--", ":")
+MODELS = tuple(("BCP" if label.startswith("BCP") else label, label, file, rel, colour, style)
+               for (label, file, rel, colour), style in zip(EOS, STYLES, strict=True))
 
 
 def fm(n, yp, ye, ymu, ln, lp):
@@ -38,16 +28,12 @@ def fm(n, yp, ye, ymu, ln, lp):
     return numerics_fm(dict(pn=kf(n, 1 - yp), pe=kf(n, ye), pm=kf(n, ymu), mLn=ln, mLp=lp))
 
 
-def load_state(path, relativistic):
-    rows = np.genfromtxt(path, delimiter=",", names=True)
-    density = rows["nB_fm3"]
-    pn = np.array([kf(n, 1-y) for n, y in zip(density, rows["Yp"], strict=True)])
-    pp = np.array([kf(n, y) for n, y in zip(density, rows["Yp"], strict=True)])
-    masses = (np.hypot(pn, rows["mDn_MeV"]), np.hypot(pp, rows["mDp_MeV"])) if relativistic else (
-        rows["mLn_MeV"], rows["mLp_MeV"])
-    grid = np.column_stack([rows["Yp"], rows["Ye"], rows["Ymu"], *masses,
+def load_state(path, relativistic=None):
+    """Monotone interpolator of (Yp, Ye, Ymu, mLn, mLp, DU gaps) along a trajectory."""
+    rows, mln, mlp = read_beta(path)
+    grid = np.column_stack([rows["Yp"], rows["Ye"], rows["Ymu"], mln, mlp,
                             rows["delta_p_e_MeV"], rows["delta_p_mu_MeV"]])
-    return PchipInterpolator(density, grid, extrapolate=False)
+    return PchipInterpolator(rows["nB_fm3"], grid, extrapolate=False)
 
 
 def evaluate(interpolator, n):
