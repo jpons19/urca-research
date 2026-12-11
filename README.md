@@ -1,6 +1,6 @@
 # Urca neutrino emission in neutron stars: theory comparison and multi-EOS numerics
 
-Two deliberately separate tracks.
+Two deliberately separate research tracks, plus the graduate lectures built on them.
 
 ## 1. Theory reference (start here)
 
@@ -54,4 +54,4 @@ The original CompOSE tables are not redistributed; derived extracts are in `nume
 
 Read [`AGENTS.md`](AGENTS.md) (protocol for contributors and assistants) and [`CONTRIBUTING.md`](CONTRIBUTING.md). The theory HTML never contains EOS-specific numbers; the numerical track never presents adapted prescriptions as the original authors' results. This is a research prototype, not a validated cooling-microphysics library. No license has been selected yet.
 
-Repository: [jpons19/urca-dd2-research](https://github.com/jpons19/urca-dd2-research).
+Repository: [jpons19/urca-research](https://github.com/jpons19/urca-research).

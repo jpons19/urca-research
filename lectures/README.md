@@ -4,8 +4,6 @@ This folder was the separate `urca-eos` repository until December 2026; its hist
 
 Open [index.html](index.html) in a browser to explore the EOS inventory, curves, and test results. The equations in the EOS profiles use MathML and can be viewed offline.
 
-The [project handoff document](urca-eos-handoff.md) records the calculations, decisions, and outstanding tasks needed to resume work in a subsequent session.
-
 ## Writing scientific notes and papers
 
 Before writing or revising scientific notes, a paper, or a manuscript, read [WRITING_STYLE.md](WRITING_STYLE.md) and follow its guidelines on style, organization, rigor, and revision, while preserving the project's terminology and notation.
