@@ -558,10 +558,10 @@
     \toprule
     model & interaction & parameters fixed by & ab initio input & CompOSE micro \\ \midrule
     SLy4 & Skyrme, HF & doubly magic nuclei & WFF neutron matter & $m_L$, $U$ \\
-    BSk22 & gen.\ Skyrme, HFB & 2353 masses; $J=32$ & LS2 neutron matter (AV18 BHF) & $m_L$, $U$ \\
+    BSk22 & gen.\ Skyrme, HFB & 2353 masses; $J=32$ & LS2 neutron matter (AV18 + 3N, BHF) & $m_L$, $U$ \\
     LS220 & bulk functional & chosen saturation properties & none & $U$ ($m_L=m$) \\
     SFHo & NL-RMF & saturation, $^{208}$Pb, $^{90}$Zr, neutron-star $M(R)$ & none & $m_D$, $\Sigma^0$ \\
-    DD2 & DD-RMF & finite nuclei incl.\ neutron skin & none & scalar and vector self-energies \\
+    DD2 & DD-RMF & finite nuclei incl.\ neutron skin & none & $m_D$, $\Sigma^0$ (incl.\ $\Sigma_R$) \\
     BCP & NL-RMF & six saturation numbers, analytic & none & $m_D$, $\Sigma^0$ \\ \bottomrule
   \end{tabular}
   \vspace{.8em}
@@ -600,24 +600,24 @@
       {\scriptsize neutron branch $n+n\to n+p+\ell^-+\bar\nu_\ell$,\\ weak conversion before the collision}
     \end{column}
     \begin{column}{.58\textwidth}
-      \footnotesize
+      \footnotesize\setlength{\tabcolsep}{4pt}
       \begin{tabular}{@{}lll@{}}
         \toprule
         ingredient & enters & in a table? \\ \midrule
         $Y_q$, $k_{Fq}$, $\mu_q$ & phase space & yes \\
         $\eps_q(k)$ near $k_{Fq}$: $\mL$, $U_q$ & phase space & if micro file \\
-        $\eps_q(k)$ \textcolor{warm}{off the Fermi surface} & virtual line & model form \\
+        $\eps_q(k)$ \textcolor{warm}{off the Fermi surface} & virtual line & model only \\
         \textcolor{navy}{$T(\bm k',\bm k;\omega)$} & strong vertex & \textbf{no} \\
         weak vertex, 2-body currents & weak vertex & \textbf{no} \\ \bottomrule
       \end{tabular}\\[.6em]
-      $P(\mathcal E)$ alone fixes none of the microscopic inputs. CompOSE \emph{micro} fields depend on the table. DD2 supplies scalar and vector self-energies; $m_D$ and $m_L$ are reconstructed.
+      $\omega$: pair energy; ``model only'': the assumed functional form. A $P(\mathcal E)$ curve fixes none of these; a full table adds the composition, only the \emph{micro} file the spectrum. DD2 gives $\Sigma_S$, $\Sigma^0$: $m_D=m+\Sigma_S$, $m_L=\sqrt{k_F^2+m_D^2}$.
     \end{column}
   \end{columns}
-  \vspace{.6em}
+  \vspace{.2em}
   \begin{alertblock}{Check before use: $\mu_q\overset{?}{=}\eps_q(k_{Fq})$}
-    \small At $T=0$ the Fermi-surface energy of a consistent spectrum equals the chemical potential (Hugenholtz--van Hove). Test
+    \footnotesize At $T=0$ the Fermi-surface energy of a consistent spectrum equals the chemical potential (Hugenholtz--van Hove). Test
     $m_q+U_q+k_{Fq}^2/2m_{L,q}$ (Skyrme) or $\sqrt{k_{Fq}^2+m_{D,q}^2}+\Sigma^0_q$ (RMF) against the tabulated $\mu_q$.
-    Passes to $<0.01$\,MeV for SLy4, SFHo, DD2, BCP, and LS220 with kinetic mass $m_n$. \textbf{Fails for BSk22 protons: up to 33\,MeV.} Decide what to trust before using the spectrum in a rate.
+    Passes to $<0.01$\,MeV for SLy4, SFHo, DD2, BCP, and LS220 (one kinetic mass, $m_n$, for both species). \textbf{Fails for BSk22 protons: up to 33\,MeV.} Decide what to trust before using the spectrum in a rate.
   \end{alertblock}
 \end{frame}
 
@@ -633,11 +633,11 @@
       \[
         \bra{\bm k'}V\ket{\bm k}_A=\tilde V(\bm k'-\bm k)-P_\sigma P_\tau\,\tilde V(\bm k'+\bm k)
       \]
-      (local $V$). Direct samples $\bm q=\bm k'-\bm k$, exchange $\bm k'+\bm k$.
+      (local $V$). Direct samples the momentum transfer $\bm q=\bm k'-\bm k$, exchange $\bm k'+\bm k$.
       \begin{itemize}\footnotesize
         \item Skyrme: explicit products of $\bm k,\bm k'$ (zero-range + gradients).
         \item RMF: tree-level meson exchange from a Lagrangian.
-        \item $V(r,k)$ needs an ordering prescription.
+        \item Momentum-dependent $V(r,\bm k)$: $r$ and $\bm k$ do not commute, so $\bra{\bm k'}V\ket{\bm k}$ needs an ordering prescription.
       \end{itemize}
     \end{column}
     \begin{column}{.48\textwidth}
@@ -645,7 +645,7 @@
         \[
           \tilde V_\pi(\bm q)=-\frac{f^2}{m_\pi^2}\,\frac{(\bm\sigma_1\!\cdot\bm q)(\bm\sigma_2\!\cdot\bm q)}{q^2+m_\pi^2}\,\bm\tau_1\!\cdot\bm\tau_2
         \]
-        \vspace{-.8em}\centering $f^2/4\pi\simeq0.075$
+        \vspace{-.4em}\centering{\footnotesize $f$: pseudovector $\pi NN$ coupling, $f^2/4\pi\simeq0.075$}
       \end{exampleblock}
       \begin{alertblock}{Born of which $V$?}
         \footnotesize
@@ -664,7 +664,7 @@
   \begin{columns}[T]
     \begin{column}{.5\textwidth}
       \begin{block}{Born}
-        With $\langle x|k\rangle=e^{ikx}$:\quad $\bra{k'}g\delta(x)\ket{k}=\displaystyle\int\!\dd x\,e^{-ik'x}g\delta(x)e^{ikx}=g$
+        $x=x_a-x_b$; $k,k'$ relative momenta, $\langle x|k\rangle=e^{ikx}$:\\ $\bra{k'}g\delta(x)\ket{k}=\displaystyle\int\!\dd x\,e^{-ik'x}g\delta(x)e^{ikx}=g$
       \end{block}
       \begin{block}{Hartree--Fock}
         $n_b=\displaystyle\int_{-\kF}^{\kF}\frac{\dd k}{2\pi}=\frac{\kF}{\pi}$,\qquad
@@ -673,44 +673,43 @@
       \end{block}
     \end{column}
     \begin{column}{.47\textwidth}
+      \small\abovedisplayskip=0pt\belowdisplayskip=0pt HF spectrum:
       \[
         \eps_a(k)=\frac{k^2}{2m}+\frac{g\kF}{\pi}
       \]
-      \begin{itemize}\small
-        \item A constant shift: same $\mL=m$, same $\eps(k)-\eps(\kF)$.
-        \item \emph{Board question:} identical spinless fermions? Hartree $gn$ and Fock $-gn$ cancel. A contact force does not act between identical fermions in the same spin state.
-        \item The field is fixed by \emph{one} number, $g$; the kernel is $g$ at every transfer. The same in this model only.
+      \begin{itemize}\small\setlength{\itemsep}{.1em}
+        \item A constant shift: $\mL=m$, $\eps(k)-\eps(\kF)$ unchanged.
+        \item \emph{Board question:} identical spinless fermions? Hartree $gn$ and Fock $-gn$ cancel: a contact force does not act between identical fermions in one spin state.
+        \item The field is fixed by \emph{one} number, $g$, and the kernel is $g$ at every transfer: field and kernel coincide only in this model.
       \end{itemize}
     \end{column}
   \end{columns}
-  \vspace{.2em}
-  {\footnotesize We keep this model for the ladder in Part IIa.}
 \end{frame}
 
 \begin{frame}{Build the reference spectrum: two routes}
   \begin{columns}[T]
     \begin{column}{.49\textwidth}
       \textcolor{plum}{\textbf{Skyrme / potential}}
+      \abovedisplayskip=2pt\belowdisplayskip=2pt
       \[
         \eps_q(k)=m_q+U_q+\frac{k^2}{2m_{L,q}}
       \]
-      \vspace{-1em}
       \[
         \frac{1}{2m_{L,q}}=\frac{\partial\mathcal E}{\partial\tau_q},\qquad
         U_q=\frac{\partial\mathcal E}{\partial n_q}\Big|_{\tau}
       \]
-      \vspace{-.3em}\small Occupation derivative of the energy: includes \emph{rearrangement} from explicit $n^\alpha$ dependence. At fixed densities an exact parabola: $\mL=m^*$ at every $k$, not only at $k_F$.
+      \vspace{-.3em}\footnotesize Occupation derivative of the energy: includes \emph{rearrangement} from explicit $n^\alpha$ dependence. At fixed densities an exact parabola: $\mL=m^*$ at every $k$, not only at $k_F$. Rest mass $m_q$ included, to compare with RMF and $\mu_q$.
     \end{column}
     \begin{column}{.49\textwidth}
       \textcolor{navy}{\textbf{RMF}}
+      \abovedisplayskip=2pt\belowdisplayskip=2pt
       \[\vphantom{\frac{k^2}{2m_{L,q}}}
         \eps_q(k)=\sqrt{k^2+m_{D,q}^2}+\Sigma^0_q
       \]
-      \vspace{-1em}
       \[
         \begin{aligned}m_{D,q}&=m_q-g_\sigma\bar\sigma\\ \Sigma^0_q&=g_\omega\bar\omega_0+t_qg_\rho\bar\rho_{03}\ (+\Sigma_R)\end{aligned}
       \]
-      \small Dirac mass $m_D$ from the scalar field. Density-dependent vertices (DD2) add a vector rearrangement $\Sigma_R$.
+      \footnotesize Dirac mass $m_D$ from the scalar field. Density-dependent vertices (DD2: $g_i\to\Gamma_i(n)$) add a vector rearrangement $\Sigma_R$.
     \end{column}
   \end{columns}
   \vspace{.1em}
@@ -721,7 +720,7 @@
       \end{column}
       \begin{column}{.48\textwidth}
         {\small RMF, momentum-independent self-energies:}\\ $m_{L,q}=\sqrt{k_{Fq}^2+m_{D,q}^2}=E^*_{Fq}$\\
-        {\small Fermi energy without $\Sigma^0$: always $m_L>m_D$.}
+        {\footnotesize $E^*_F$: Fermi energy without the vector shift $\Sigma^0$, so $m_L>m_D$.}
       \end{column}
     \end{columns}
   \end{block}
@@ -736,10 +735,10 @@
       \small
       \begin{itemize}
         \item Near $k_{Fn}$ only the slope ($\mL$) matters for phase space.
-        \item Away from $k_{Fn}$ the parabola and the relativistic dispersion separate. A virtual nucleon samples exactly this region.
+        \item Away from $k_{Fn}$ the parabola and the relativistic dispersion separate. A virtual nucleon, with momentum $\bm k_n-\bm k_\ell$, samples this region.
         \item $\Sigma^0$ and $U$ drop out of $\eps_q(k)-\eps_q(k_{Fq})$ for the same species, but \emph{not} of $n\leftrightarrow p$ energy differences.
       \end{itemize}
-      {\scriptsize Tabulated RG(SLy4) and DD2 neutron self-energies on their cold $\beta$-equilibrium trajectories.}
+      {\scriptsize Tabulated neutron self-energies on the cold $\beta$-equilibrium trajectories: SLy4 from the CompOSE table of Raduta \& Gulminelli (RG(SLy4)), and DD2.\par}
     \end{column}
   \end{columns}
 \end{frame}
@@ -752,26 +751,26 @@
     \begin{column}{.38\textwidth}
       \small
       \begin{itemize}
-        \item LS220: momentum-independent field, kinetic mass = bare mass.
+        \item LS220: momentum-independent field, $m_L=m$.
         \item Skyrme: $m_L$ falls with $n$.
         \item RMF: $m_D$ falls, $k_F$ rises. $m_L$ first falls, then turns up once $k_F$ dominates (DD2, BCP: minimum near $0.5\fm^{-3}$).
-        \item FM79 rates scale as $(m_n^*)^3m_p^*$. At $0.30\fm^{-3}$: 1.00 (LS220) to 0.068 (SLy4), $\times15$; $\times4$ among the five with momentum-dependent fields.
+        \item FM79 rates scale as $(m_{L,n}/m)^3(m_{L,p}/m)$. At $0.30\fm^{-3}$: 1.00 (LS220) to 0.068 (SLy4), $\times15$; $\times4$ among the five with momentum-dependent fields.
       \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}{Mean field versus collision kernel}
-  \begin{columns}[c]
-    \begin{column}{.38\textwidth}
+\begin{frame}[t]{Mean field versus collision kernel}
+  \begin{columns}[T]
+    \begin{column}{.40\textwidth}
       \centering
-      \begin{tikzpicture}[scale=.9,every node/.style={font=\footnotesize}]
+      \begin{tikzpicture}[scale=.8,every node/.style={font=\footnotesize}]
         \draw[fermion] (0,0) -- (1,0); \draw[fermion] (1,0) -- (2,0);
         \node[strong] at (1,0) {};
         \draw[meson] (1,0) -- node[right]{$q=0$} (1,-1);
         \draw[thick] (1,-1.4) circle (.4);
-        \node at (1,-2.1) {Hartree: $\propto n_B$};
-        \begin{scope}[xshift=3.1cm]
+        \node[align=center] at (1,-2.3) {Hartree: $\propto n_B$ ($\omega$),\\ $n_s$ ($\sigma$)};
+        \begin{scope}[xshift=3.2cm]
           \draw[fermion] (0,0) node[left]{$\bm k$} -- (1,0); \draw[fermion] (1,0) -- (2,0) node[right]{$\bm k'$};
           \draw[fermion] (0,-1.6) -- (1,-1.6); \draw[fermion] (1,-1.6) -- (2,-1.6);
           \node[strong] at (1,0) {}; \node[strong] at (1,-1.6) {};
@@ -780,8 +779,8 @@
         \end{scope}
       \end{tikzpicture}
     \end{column}
-    \begin{column}{.6\textwidth}
-      \small Linear $\sigma$--$\omega$ model, constant couplings:
+    \begin{column}{.58\textwidth}
+      \small\abovedisplayskip=2pt\belowdisplayskip=2pt Linear $\sigma$--$\omega$ model, constant couplings:
       \[
         m_\sigma^2\bar\sigma=g_\sigma n_s,\quad m_\omega^2\bar\omega_0=g_\omega n_B\ \Rightarrow\ \Sigma^0_\omega=\frac{g_\omega^2}{m_\omega^2}n_B
       \]
@@ -789,11 +788,13 @@
       \[
         V_{\sigma+\omega}(q)=-\frac{g_\sigma^2}{q^2+m_\sigma^2}+\frac{g_\omega^2}{q^2+m_\omega^2}
       \]
-      In this model $V_\omega(0)\,n_B$ is the uniform vector Hartree shift. A collision samples \emph{finite} $q$, with exchange at $\bm k'+\bm k$.
+      The uniform field uses only $q=0$: $\Sigma^0=V_\omega(0)\,n_B$, $m_D-m=V_\sigma(0)\,n_s$. A collision samples \emph{finite} $q$, with exchange at $\bm k'+\bm k$.\\[.2em]
+      \textbf{The field fixes only $g_\sigma^2/m_\sigma^2$, $g_\omega^2/m_\omega^2$; the kernel at finite $q$ also needs $m_\sigma$, $m_\omega$.}
     \end{column}
   \end{columns}
+  \vspace{-.3em}
   \begin{alertblock}{Why a tabulated spectrum underdetermines the kernel}
-    \small In Hartree--Fock the field is a diagonal average of $\bra{\bm k\bm k'}V\ket{\bm k\bm k'}_A$ over the Fermi sea. Terms with zero average still scatter: the Skyrme spin--orbit $W_0$ term and the OPE tensor vanish in uniform, spin-saturated HF, yet act at finite angle. RMF is Hartree only: fitted couplings absorb exchange and correlations.
+    \footnotesize In Hartree--Fock the field is a diagonal average of $\bra{\bm k\bm k'}V\ket{\bm k\bm k'}_A$ over the Fermi sea. Terms with zero average still scatter: the Skyrme spin--orbit $W_0$ term and the tensor part of one-pion exchange vanish in uniform, spin-saturated HF, yet act at finite angle. RMF is Hartree only: fitted couplings absorb exchange and correlations.
   \end{alertblock}
 \end{frame}
 
@@ -820,38 +821,24 @@
           \item odd $L$: $b_-$ in $(0,0)$, $b_+$ in $(1,1)$
           \item $W_0$ at finite angle
         \end{itemize}
-        All 10 parameters.
+        Plus $t_0,x_0,t_3,x_3,\alpha$: all 10 parameters.
       \end{block}
     \end{column}
   \end{columns}
-  \begin{alertblock}{3 of 10 directions are invisible in any table}
+  \begin{alertblock}{3 of 10 directions are invisible in any uniform-matter table}
     \small Two combinations of $a_\pm,b_\pm$ and $W_0$ change the kernel, not the spectrum. SLy4 fixes them with finite nuclei (gradient, surface, spin--orbit), which a uniform-matter table does not contain.\\[.2em]
-    RMF: the field fixes $g_\sigma^2/m_\sigma^2$; the kernel also needs the range $1/m_\sigma$ (DD2: 546\,MeV, from nuclear surfaces).
+    RMF: the field fixes $g_\sigma^2/m_\sigma^2$ and $g_\omega^2/m_\omega^2$; the kernel also needs the ranges. $m_\omega$, $m_\rho$ are physical; only $m_\sigma$ is fitted (DD2: 546\,MeV, from nuclear surfaces).
   \end{alertblock}
 \end{frame}
 
 \begin{frame}{Part 1 in one slide}
-  \begin{columns}[T]
-    \begin{column}{.55\textwidth}
-      \begin{itemize}\small
-        \item An EDF is fitted together with its own method (HF, Hartree): using its force in another calculation changes the method without refitting.
-        \item Our six EOSs: Skyrme (SLy4, BSk22), bulk (LS220), nonlinear RMF (SFHo, BCP), density-dependent RMF (DD2), with very different fitting strategies.
-        \item A rate needs the spectrum (phase space, virtual line) \emph{and} the collision kernel. A table gives the first near $k_F$ only.
-        \item A Hartree--Fock field sums diagonal matrix elements over occupied states. Finite-angle scattering probes other matrix elements.
-      \end{itemize}
-    \end{column}
-    \begin{column}{.42\textwidth}
-      \begin{exampleblock}{Check yourself}
-        \small
-        \begin{enumerate}
-          \item Which data fixed $U_0$ in UIX, and why is that a many-body datum?
-          \item Why does the linear $\sigma$--$\omega$ model predict $K\simeq550$\,MeV?
-          \item Why can SLy4 and DD2 have similar $E/A$ but different $m_L$?
-          \item In the 1D contact model, why do field and kernel coincide?
-        \end{enumerate}
-      \end{exampleblock}
-    \end{column}
-  \end{columns}
+  \begin{itemize}\setlength{\itemsep}{.5em}
+    \item \textbf{First order in a bare $V$ fails}: hard core and near-bound states ($k_F|a_{nn}|\approx25$--$30$). The kernel must be $G$ or a soft or effective interaction.
+    \item \textbf{An EDF is fitted together with its own method} (HF, Hartree): using its force in another calculation changes the method without refitting.
+    \item \textbf{A rate needs the spectrum and the collision kernel.} A table gives the spectrum near $k_F$ only. Check $\mu_q=\eps_q(k_{Fq})$ before use: BSk22 protons fail by up to 33\,MeV.
+    \item \textbf{The masses alone matter}: $(m_{L,n}/m)^3(m_{L,p}/m)$ spans $\times15$ among the six EOSs, $\times4$ among the five with momentum-dependent fields.
+    \item \textbf{A table cannot fix the kernel.} HF and Hartree fields sum $q=0$, diagonal matrix elements; collisions probe finite $q$ and angle. A uniform-matter table fixes 7 of the 10 Skyrme parameters, and only $g^2/m^2$ in RMF.
+  \end{itemize}
 \end{frame}
 
 \input{urca-appendix}

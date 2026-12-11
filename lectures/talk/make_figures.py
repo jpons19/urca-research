@@ -51,17 +51,20 @@ def trajectory(file):
 
 
 def landau_masses():
-    fig, ax = plt.subplots(figsize=(6.4, 3.6), layout="constrained")
+    """Landau masses in units of the bare mass of each species, labelled as in the slides."""
+    short = {"BCP(NLRMF-N)": "BCP", "RG(SLy4)": "SLy4"}
+    fig, ax = plt.subplots(figsize=(4.6, 3.4), layout="constrained")
     for label, file, _, colour in EOS:
         n, _, _, (mn, mp) = trajectory(file)
-        ax.plot(n, mn, "-", color=colour, lw=1.8, label=label)
-        ax.plot(n, mp, "--", color=colour, lw=1.5)
+        ax.plot(n, mn/939.565, "-", color=colour, lw=1.8, label=short.get(label, label))
+        ax.plot(n, mp/938.272, "--", color=colour, lw=1.5)
     ax.set_xlabel(r"baryon density $n_B$ (fm$^{-3}$)")
-    ax.set_ylabel(r"Landau mass $m_L$ (MeV)")
-    first = ax.legend(ncol=2, fontsize=8.5, loc="upper right")
+    ax.set_ylabel(r"$m_{L,q}/m_q$")
+    ax.set_ylim(.1, 1.3)
+    first = ax.legend(ncol=3, fontsize=9, loc="upper right", handlelength=1.4, columnspacing=.8)
     ax.add_artist(first)
     ax.legend([Line2D([], [], color="k"), Line2D([], [], color="k", ls="--")],
-              ["neutrons", "protons"], fontsize=8.5, loc="lower left")
+              ["neutrons", "protons"], fontsize=9, loc="lower left", handlelength=1.4)
     save(fig, "landau-masses")
 
 
@@ -85,8 +88,8 @@ def du_mismatch():
 
 def spectra(n0=0.30):
     """epsilon_n(k) - mu_n at a common density for one Skyrme and one RMF table."""
-    fig, ax = plt.subplots(figsize=(6.0, 3.6), layout="constrained")
-    for label, file, kind, colour in (("RG(SLy4)", "rg-sly4-beta.csv", "sky", "#883b76"),
+    fig, ax = plt.subplots(figsize=(4.4, 3.3), layout="constrained")
+    for label, file, kind, colour in (("SLy4", "rg-sly4-beta.csv", "sky", "#883b76"),
                                       ("DD2", "dd2-beta.csv", "rmf", "#347925")):
         n, data, kf, mL = trajectory(file)
         kF = np.interp(n0, n, kf[0])
@@ -95,7 +98,7 @@ def spectra(n0=0.30):
             m = np.interp(n0, n, data["mLn_MeV"])
             de = (k**2 - kF**2)/(2*m)
             ax.plot(k/kF, de, color=colour, lw=2,
-                    label=fr"{label}: $m_L={m:.0f}$ MeV (parabola)")
+                    label=fr"{label}: $m_L={m:.0f}$ MeV")
         else:
             mD = np.interp(n0, n, data["mDn_MeV"])
             de = np.sqrt(k**2 + mD**2) - np.sqrt(kF**2 + mD**2)
@@ -103,11 +106,11 @@ def spectra(n0=0.30):
                     label=fr"{label}: $m_D={mD:.0f}$, $m_L={np.hypot(kF, mD):.0f}$ MeV")
     m = 939.565
     ax.plot(k/kF, np.sqrt(k**2 + m**2) - np.sqrt(kF**2 + m**2), "k--", lw=1.2,
-            label="free neutron (same $k_{Fn}$)")
+            label="free neutron")
     ax.axvline(1, color="k", lw=.7)
-    ax.set_xlabel(r"$k/k_{Fn}$  at $n_B=0.30$ fm$^{-3}$ on each trajectory")
-    ax.set_ylabel(r"$\varepsilon_n(k)-\varepsilon_n(k_{Fn})$ (MeV)")
-    ax.legend(fontsize=8.5, loc="upper left")
+    ax.set_xlabel(r"$k/k_{Fn}$ at $n_B=0.30$ fm$^{-3}$")
+    ax.set_ylabel(r"$\varepsilon_n(k)-\varepsilon_n(k_{Fn})$ (MeV)", fontsize=10)
+    ax.legend(fontsize=9.5, loc="upper left", handlelength=1.5)
     save(fig, "spectra")
 
 
