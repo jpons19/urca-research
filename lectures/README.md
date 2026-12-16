@@ -10,6 +10,7 @@ Open [index.html](index.html) in a browser for the EOS inventory, figures and st
 - **Notes:** `talk/lecture_notes.tex` (LaTeX, with derivations) and [graduate-talk.html](graduate-talk.html) (HTML, following the slide structure).
 - **EOS profiles:** `eos/*.html`, one per EOS. The β-equilibrium trajectories are in [`../numerics/data/beta/`](../numerics/data/beta/), shared with the numerics tests.
 - **Emissivity studies:** `emisividades/`, which reuses the FM79, Bottaro and spin–isospin code in `numerics/`.
+- **Worked example:** `toy-model/toy_model_notes.tex` (LaTeX) with `toy-model/toy_model.py`. It is a consistent toy calculation in which one σ–ω–ρ–π Lagrangian gives the EOS (σωρ Hartree plus the one-pion Fock term), the β-equilibrium composition, the quasiparticle spectra and the modified-Urca amplitude. Its numbers are illustrations, not predictions; the notes list the caveats.
 
 ## Reproduce
 
@@ -22,6 +23,7 @@ python3 emisividades/pruebas_interaccion.py
 python3 emisividades/propagador_amplitud.py  # ~45 s
 python3 emisividades/reevaluar_beta.py       # ~95 s
 python3 emisividades/resumen_estudio.py
+(cd toy-model && python3 toy_model.py --check && python3 toy_model.py)  # ~4 min; tables and figures of the worked example
 ```
 
 `tools/validate_*.py` regenerate the trajectories from CompOSE archives placed in `external_eos/`; each EOS profile gives the exact command and file hashes.
