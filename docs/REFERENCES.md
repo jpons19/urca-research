@@ -23,6 +23,7 @@ The bibliography (authors, titles, venues, DOIs, arXiv identifiers) is kept once
 | [Pastore, Schiavilla & Goity 2008](../report/urca_physics_comparison.html#ref-psg08) | Sec. III, Fig. 2: seagull and pion-in-flight currents; Sec. VI: current conservation. |
 | [Krebs 2020](../report/urca_physics_comparison.html#ref-kre20) | Sec. 5.2: one-pion-exchange vector current; section “External sources in chiral EFT”. |
 | [Goriely, Chamel & Pearson 2010](../report/urca_physics_comparison.html#ref-gcp10) | BSk19–21. Sec. II.A: time-odd terms dropped (G<sub>1</sub> = G<sub>1</sub>′ = 0). Sec. IV, Table IV: Landau parameters, G<sub>0</sub>′ = 0.95; Eqs. (18)–(25): Landau relations, Pauli sum rules, stability conditions. Eq. (10): n/p effective-mass splitting. Appendix B: neutron-matter Landau parameters. |
+| [Wakasa, Ichimura & Sakai 2005](../report/urca_physics_comparison.html#ref-wis05) | Eqs. (5)–(6): π + ρ + g′ interaction, g′ in units of f<sub>πNN</sub>²/m<sub>π</sub>²; common set g′<sub>NN</sub> = 0.6–0.7, g′<sub>NΔ</sub> = 0.2–0.4. |
 
 ## Data sources (numerical track)
 
