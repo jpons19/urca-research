@@ -2,6 +2,18 @@
 
 Record of primary-source checks behind the theory reference and of input checks for the numerical track. Earlier single-EOS DD2 regeneration records were removed with that pipeline (see git history before commit ba91fca).
 
+## Goriely, Chamel & Pearson (2010) — 17 December 2026
+
+[arXiv:1009.3840](https://arxiv.org/abs/1009.3840) (v1, the only version), Phys. Rev. C 82, 035804, read in the arXiv LaTeX source (not stored in the repository). Equation numbers were counted from the source and not checked against the journal PDF.
+
+- Table IV: BSk19/20/21 at saturation give M<sub>s</sub>*/M = 0.80, M<sub>v</sub>*/M = 0.61/0.65/0.71, F<sub>0</sub>′ = 0.96/0.96/0.97, G<sub>0</sub> = −0.016/0.25/0.56, G<sub>0</sub>′ = 0.95 for all three, G<sub>1</sub> = G<sub>1</sub>′ = 0; BSk18 had G<sub>0</sub>′ = 0.46.
+- Sec. IV: G<sub>0</sub>′ compared with ≈ 1.2 from BHF (Zuo, Shen & Lombardo 2003, Argonne v18 plus three-body force) and the empirical 1.0 ± 0.1 of Borzov, Tolokonnikov & Fayans (1984, Gamow–Teller and M1 modes).
+- Sec. II.A: dropping the J² and J<sub>q</sub>² terms requires, by gauge invariance, dropping the time-odd s·T terms (C<sub>0</sub><sup>T</sup> = C<sub>1</sub><sup>T</sup> = 0); this is why G<sub>1</sub> = G<sub>1</sub>′ = 0 and G<sub>0</sub>, G<sub>0</sub>′ differ from BSk18.
+- Eqs. (18a–c), (19): K<sub>v</sub>, M<sub>s</sub>*/M, J and M<sub>s</sub>*/M<sub>v</sub>* in terms of F<sub>0</sub>, F<sub>1</sub>, F<sub>0</sub>′, F<sub>1</sub>′. Eq. (20): Pauli sum rules, cited to Friman & Dhar, Phys. Lett. B 85, 1 (1979) (key `frim79`, not FM79); Skyrme forces violate them. Eqs. (21a–b): stability F<sub>ℓ</sub>, F<sub>ℓ</sub>′, G<sub>ℓ</sub>, G<sub>ℓ</sub>′ > −(2ℓ+1); Eqs. (22)–(25): spin, spin–isospin, density and isospin asymmetry coefficients. BSk18 has a spin–isospin instability at 0.62 fm⁻³.
+- Eq. (10): M/M<sub>q</sub>* = (2ρ<sub>q</sub>/ρ)(M/M<sub>s</sub>*) + (1 − 2ρ<sub>q</sub>/ρ)(M/M<sub>v</sub>*), so M<sub>n</sub>* > M<sub>p</sub>* in neutron-rich matter when M<sub>v</sub>* < M<sub>s</sub>*.
+- Appendix B: Landau parameters in pure neutron matter.
+- Open: the conversion between G<sub>0</sub>′ (density-of-states normalization) and the Landau–Migdal g′ of Gamow–Teller analyses was not checked.
+
 ## Sec. 5 source checks closed — 11 December 2026
 
 Read in the arXiv LaTeX sources (not stored in the repository). Equation and table numbers were recomputed from the sources; for Hoferichter, Menéndez & Schwenk they match the 109 numbered equations of the arXiv PDF.

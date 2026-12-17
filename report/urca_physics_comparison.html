@@ -46,7 +46,7 @@ ol.bib li{margin:7px 0}ol.bib li:target,details:target{outline:2px solid #e0a23b
 </head>
 <body>
 <h1>Urca emissivities: comparative physics matrix</h1>
-<p class="muted">General theoretical reference · Working version 6 · 11 December 2026 · Independent of any equation of state or numerical implementation</p>
+<p class="muted">General theoretical reference · Working version 7 · 17 December 2026 · Independent of any equation of state or numerical implementation</p>
 <nav class="nav" aria-label="Internal navigation"><a href="#matrix">1 · Matrix</a><a href="#details">2 · Detailed explanations</a><span class="navsub"><a href="#nuclear-reference">Nuclear reference</a><a href="#fm">FM79</a><a href="#bottaro">Bottaro</a><a href="#virtual-lines">Virtual nucleons</a><a href="#shternin">Shternin</a><a href="#alford">Alford</a><a href="#sedrakian">Sedrakian</a><a href="#voskresensky">Voskresensky</a><a href="#subproject-pions">Pion subproject</a></span><a href="#outstanding">3 · Open questions</a><a href="#bibliography">4 · Bibliography</a><a href="#source-checks">5 · Source checks</a><a href="#sources">6 · Policy</a></nav>
 <p>This self-contained comparison concerns the <b>theoretical treatments in the original publications</b>, not particular cooling codes, equations of state, or numerical experiments. “Not included” means that a mechanism lies outside the calculation as formulated, not that it is physically negligible. The audit status of each column is given in the last row of the matrix; quantitative collective-pion validation remains open.</p>
 <h2 id="matrix">1. Physics ingredients at a glance</h2>
@@ -333,7 +333,11 @@ ol.bib li{margin:7px 0}ol.bib li:target,details:target{outline:2px solid #e0a23b
   <li>The calculation is s-wave and long-wavelength. It does not give the p-wave gap ω̃<sup>2</sup>(k ≈ p<sub>Fn</sub>) of medium-modified Urca.</li>
   </ul></li>
 <li><b>Microscopic many-body theory.</b> Akmal &amp; Pandharipande <a href="#ref-ap97">[22]</a> find a variational neutral-pion-condensation transition with Argonne v18 and Urbana IX. It occurs at 0.2 fm<sup>−3</sup> in neutron matter, even without the three-nucleon force, and at 0.32 fm<sup>−3</sup> in symmetric matter. Ab initio spin responses of neutron matter exist only in the long-wavelength limit.</li>
-<li><b>g′.</b> Chiral Fermi-liquid theory gives the spin–isospin Landau parameter in <em>symmetric</em> matter (Kaiser <a href="#ref-kai06">[23]</a>; Holt, Kaiser &amp; Weise <a href="#ref-hkw12">[24]</a>, including the leading three-nucleon force). The neutron-matter Landau parameters contain no isospin-exchange channel. Empirical values g′ ≈ 0.6–0.7 come from Gamow–Teller resonances (Sakai &amp; Yako <a href="#ref-sy04">[25]</a>; Yasuda et al. <a href="#ref-yas18">[26]</a>), with g′<sub>NΔ</sub> much less certain.</li>
+<li><b>g′.</b> Chiral Fermi-liquid theory gives the spin–isospin Landau parameter in <em>symmetric</em> matter (Kaiser <a href="#ref-kai06">[23]</a>; Holt, Kaiser &amp; Weise <a href="#ref-hkw12">[24]</a>, including the leading three-nucleon force). The neutron-matter Landau parameters contain no isospin-exchange channel. Empirical values g′ ≈ 0.6–0.7 come from Gamow–Teller resonances (Sakai &amp; Yako <a href="#ref-sy04">[25]</a>; Yasuda et al. <a href="#ref-yas18">[26]</a>), with g′<sub>NΔ</sub> much less certain.
+  <ul>
+  <li><b>From a fitted energy functional.</b> The Skyrme forces BSk19–BSk21 give G<sub>0</sub>′ = 0.95 at saturation, which the authors compare with about 1.2 from Brueckner–Hartree–Fock and with an empirical 1.0 ± 0.1 from Gamow–Teller and M1 data (Goriely, Chamel &amp; Pearson <a href="#ref-gcp10">[31]</a>, Sec. IV, Table IV). Two cautions apply. First, the spin parameters depend on a modelling choice: dropping the J² terms requires dropping the corresponding time-odd terms, which sets G<sub>1</sub> = G<sub>1</sub>′ = 0 and changes G<sub>0</sub> and G<sub>0</sub>′ (Sec. II.A); their predecessor force BSk18 had G<sub>0</sub>′ = 0.46. Mass fits therefore constrain G<sub>0</sub>′ only weakly. Second, G<sub>0</sub>′ there is normalized by the quasiparticle density of states, whereas the Gamow–Teller g′ values above are in the Landau–Migdal normalization of pion-exchange work; the conversion between the two has not been checked here (<a href="#source-checks">Sec. 5</a>).</li>
+  <li><b>Stability.</b> The same paper lists the Landau stability conditions F<sub>ℓ</sub>, F<sub>ℓ</sub>′, G<sub>ℓ</sub>, G<sub>ℓ</sub>′ &gt; −(2ℓ+1) (Eqs. 21a–b); G<sub>0</sub>′ &gt; −1 excludes a spin–isospin instability of uniform matter (Eq. 23). <i>Inference:</i> this is an ℓ = 0 instability at zero momentum transfer, distinct from the p-wave pion condensation at k ≈ p<sub>Fn</sub> that the pion gap ω̃² describes.</li>
+  </ul></li>
 <li><b>Separate neutral and charged gaps.</b> The neutral and charged pion gaps in β equilibrium, with μ<sub>π</sub> = μ<sub>e</sub>, are treated separately only in the Landau–Migdal phenomenology (<a href="#ref-vs86">[11]</a> and the earlier pion-condensation literature). No chiral or ab initio counterpart was found.</li>
 </ul>
 <h3>Can the A/B/C comparison be built from existing chiral ingredients?</h3>
@@ -423,11 +427,15 @@ ol.bib li{margin:7px 0}ol.bib li:target,details:target{outline:2px solid #e0a23b
 <li id="ref-zhou26">B. X. Zhou, J. B. Wei, Z. H. Li, G. F. Burgio and H.-J. Schulze, “Neutron star cooling with medium-modified Urca rates,” preprint (2026). <a href="https://arxiv.org/abs/2609.34338">arXiv:2609.34338</a>. Brueckner-based modified-Urca rates in cooling simulations.</li>
 <li id="ref-psg08">S. Pastore, R. Schiavilla and J. L. Goity, “Electromagnetic two-body currents of one- and two-pion range,” <i>Phys. Rev. C</i> <b>78</b>, 064002 (2008). <a href="https://doi.org/10.1103/PhysRevC.78.064002">doi:10.1103/PhysRevC.78.064002</a> · <a href="https://arxiv.org/abs/0810.1941">arXiv:0810.1941</a>. Seagull and pion-in-flight currents at NLO (Sec. III) and current conservation (Sec. VI).</li>
 <li id="ref-kre20">H. Krebs, “Nuclear currents in chiral effective field theory,” <i>Eur. Phys. J. A</i> <b>56</b>, 234 (2020). <a href="https://doi.org/10.1140/epja/s10050-020-00230-9">doi:10.1140/epja/s10050-020-00230-9</a> · <a href="https://arxiv.org/abs/2008.00974">arXiv:2008.00974</a>. Review; one-pion-exchange vector current (Sec. 5.2) and external-source construction.</li>
+<li id="ref-gcp10">S. Goriely, N. Chamel and J. M. Pearson, “Further explorations of Skyrme–Hartree–Fock–Bogoliubov mass formulas. XII: Stiffness and stability of neutron-star matter,” <i>Phys. Rev. C</i> <b>82</b>, 035804 (2010). <a href="https://doi.org/10.1103/PhysRevC.82.035804">doi:10.1103/PhysRevC.82.035804</a> · <a href="https://arxiv.org/abs/1009.3840">arXiv:1009.3840</a>. Skyrme functionals BSk19–BSk21: Landau parameters including G<sub>0</sub>′ (Sec. IV, Table IV), stability conditions (Eqs. 21–25), neutron–proton effective-mass splitting (Eq. 10).</li>
 </ol>
 
 <h2 id="source-checks">5. Source checks</h2>
 <h3>Open</h3>
-<p>None at present. New items are added here as further papers or ingredients are audited.</p>
+<ol>
+<li>Goriely, Chamel &amp; Pearson <a href="#ref-gcp10">[31]</a>: check the conversion between the Landau parameter G<sub>0</sub>′ (normalized by the quasiparticle density of states) and the Landau–Migdal g′ quoted from Gamow–Teller analyses ([25], [26]) before comparing the values. Equation numbers for [31] were counted from the arXiv LaTeX source and not checked against the journal version.</li>
+</ol>
+<p>New items are added here as further papers or ingredients are audited.</p>
 <h3>Closed (11 December 2026, against the arXiv LaTeX sources)</h3>
 <ol>
 <li><b>Shin et al. <a href="#ref-srhr24">[27]</a></b> (arXiv v1, the only version): the conclusion (Sec. IV, last paragraph) states that the calculation “neglects two-body currents” and correlations beyond one-particle–one-hole RPA. See <a href="#subproject-pions">Survey 1</a>.</li>
@@ -456,7 +464,7 @@ ol.bib li{margin:7px 0}ol.bib li:target,details:target{outline:2px solid #e0a23b
 <h2 id="sources">6. Editorial and verification policy</h2>
 <p class="note">Every quantitative coefficient or claim about an original paper should have a source-specific equation, page or figure citation. This document deliberately contains <b>no EOS-specific choices, numerical scans, fitted model comparisons, or implementation details</b>. FM79's correlation table (Table 1, p. 552) is reproduced in the FM79 section after direct inspection of the scan on 27 November 2026.</p>
 <p><b>Development policy:</b> Update the comparison matrix and the matching detailed section together, one paper and one physical ingredient at a time. Preserve uncertain or provisional assessments until the original source has been checked. The complete comparison remains accessible offline, without scripts or external libraries.</p>
-<div class="footer">Revised 11 December 2026 (version 6). The comparison follows the nuclear reference state, single-particle propagation, NN scattering and weak/collective response. Prior source-check findings are recorded above.</div>
+<div class="footer">Revised 17 December 2026 (version 7). The comparison follows the nuclear reference state, single-particle propagation, NN scattering and weak/collective response. Prior source-check findings are recorded above.</div>
 <script>
 (function(){
   function openTarget(){

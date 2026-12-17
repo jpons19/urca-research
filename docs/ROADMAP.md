@@ -31,6 +31,7 @@ Next:
 2. MMU refinements: separate π⁰/π± gaps (μ<sub>π</sub> = μ<sub>e</sub>), condensate branch, EOS-consistent pion polarization (links to the subproject).
 3. Superfluid reduction factors; finite-temperature (non-degenerate) DU kernel near threshold; the full Alford finite-T response.
 4. A third RMF with intermediate L or a microscopic (BHF/APR-type) EOS for a Shternin-consistent comparison.
+5. Cross-check the BSk22 proton effective mass from the CompOSE table against the functional's isoscalar and isovector masses, M/M<sub>q</sub>* = (2ρ<sub>q</sub>/ρ)M/M<sub>s</sub>* + (1 − 2ρ<sub>q</sub>/ρ)M/M<sub>v</sub>* (Goriely, Chamel & Pearson 2010, Eq. 10). Needs the BSk22 parameters from the 2013 paper and a check that BSk22 keeps the same functional form; relevant to the known proton-dispersion mismatch.
 
 ## Definition of done for a numerical change
 
