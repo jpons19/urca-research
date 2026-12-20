@@ -43,7 +43,7 @@ Dynamical-scalarization practices.
 
 - Observation first ("fails for c ≥ 4 in our runs"), interpretation labelled ("possibly spectral bias").
 - Report what was not run (slow tests, full scans) as explicitly as what was.
-- Enter the result in the project's status document and, for validations, in `docs/VERIFICATION_LOG.md`.
+- Enter the result in the project's status document and, for validations, in the verification log (G6).
 
 ## Definition of done
 

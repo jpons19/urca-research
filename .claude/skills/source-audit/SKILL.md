@@ -15,7 +15,7 @@ Merged from the urca-research, PINNs, conformal-gravity, neutron-star-cooling an
 
 ## 2. Reading levels
 
-Every entry in `docs/REFERENCES.md` carries one level:
+Every entry in the project's bibliography (`docs/REFERENCES.md`, or the place its `AGENTS.md` names) carries one level:
 
 | Level | Meaning | Allowed use |
 |---|---|---|
@@ -23,7 +23,7 @@ Every entry in `docs/REFERENCES.md` carries one level:
 | `section` | The cited section/equation/table read in the primary source | Claims about that part |
 | `full` | Read in full | Claims about scope, assumptions, conclusions |
 
-Upgrading a level requires rereading the primary source, logged in `docs/VERIFICATION_LOG.md`.
+Upgrading a level requires rereading the primary source, logged in the verification log.
 
 ## 3. Before editing a scientific claim
 
@@ -39,7 +39,7 @@ Upgrading a level requires rereading the primary source, logged in `docs/VERIFIC
 
 ## 4. Logging
 
-Append a dated entry to `docs/VERIFICATION_LOG.md`:
+Append a dated entry to the verification log (`docs/VERIFICATION_LOG.md`, or the place the project's `AGENTS.md` names):
 
 ```
 ## <topic> — <date>

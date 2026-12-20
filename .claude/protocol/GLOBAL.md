@@ -1,4 +1,4 @@
-<!-- Generated from jpons19/research-protocol @ c2ea3fb by sync.sh. Do not edit here. -->
+<!-- Generated from jpons19/research-protocol @ 5355b88 by sync.sh. Do not edit here. -->
 
 # Global working protocol (all research repositories)
 
@@ -27,7 +27,7 @@ Use the `source-audit` skill for any literature work. In short:
 3. Mark the reading level of every source: `metadata` (existence checked), `section` (the cited part read),
    `full` (read in full). Never upgrade a level without rereading.
 4. Do not attribute later conventions or corrections to an original paper.
-5. No third-party PDFs in repositories; link them from `docs/REFERENCES.md`. Data tables (e.g. CompOSE EOS)
+5. No third-party PDFs in repositories; link them from the project's bibliography (G6). Data tables (e.g. CompOSE EOS)
    may be committed with their provider README and notices, bytes unmodified.
 
 ## G3. Numerics and reproducibility
@@ -57,8 +57,9 @@ Use the `numerical-experiment` skill when setting up or reporting runs. In short
 3. Commit each finished, tested step with a focused message (code, results, or docs/theory; do not mix).
 4. Push to the branch you are on after the tests pass, unless the project says otherwise.
 5. After committing, report: SHA, branch, changed files, what was verified, open checks.
-6. Do not commit: large binaries (checkpoints, NPZ/HDF5 outputs, EOS tables), credentials, personal
-   documents, `.venv`, caches. Figures and small CSVs are fine.
+6. Do not commit: large binaries (checkpoints, NPZ/HDF5 outputs, large downloaded tables such as the LS180
+   HDF5), credentials, personal documents, `.venv`, caches. Figures, small CSVs and provider EOS tables
+   kept under G2.5 are fine.
 7. Ask before deleting material or restructuring irreversibly. Removed material must remain recoverable from
    git history, and the commit says where (`see <sha>`).
 
@@ -73,6 +74,9 @@ Use the `numerical-experiment` skill when setting up or reporting runs. In short
 | Status document | The single record of progress (named in `AGENTS.md`; Markdown or self-contained HTML). |
 | `docs/VERIFICATION_LOG.md` | Dated record of source checks and code/result validations. |
 | `docs/REFERENCES.md` | Bibliography with identifiers and reading level. |
+
+The last two are created when first needed. A project that already keeps them elsewhere (a `.bib` file, a
+validation document, a section of the status document) names that place in its `AGENTS.md` instead.
 
 Do not keep the same content in two places: update the status document and link to it. Dated session notes,
 if any, go in the status document's log, not in loose files.
