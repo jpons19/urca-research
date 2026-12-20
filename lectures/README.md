@@ -2,7 +2,7 @@
 
 Two graduate lectures on nuclear EOS construction and in-medium Urca rates, with the six-EOS studies they draw on. This folder was the separate `urca-eos` repository until December 2026, and its history is kept. Commands below run from `lectures/`.
 
-Open [index.html](index.html) in a browser for the EOS inventory, figures and study results. Before writing or revising notes, slides or papers, read [WRITING_STYLE.md](WRITING_STYLE.md).
+Open [index.html](index.html) in a browser for the EOS inventory, figures and study results. Before writing or revising notes, slides or papers, use the `scientific-writing` skill ([../.claude/skills/scientific-writing/SKILL.md](../.claude/skills/scientific-writing/SKILL.md)).
 
 ## Contents
 

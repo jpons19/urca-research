@@ -1,4 +1,8 @@
-# Scientific manuscript writing and revision guidelines
+---
+name: scientific-writing
+description: Style and revision rules for physics papers, lecture notes, slides, reports and notebook text (PRD / JCP register). Use before writing or revising any manuscript or scientific prose in these projects.
+---
+
 
 You are assisting with the writing and critical revision of a scientific research paper. Follow the guidelines below to maintain a consistent academic style, coherent narrative, and high level of technical precision.
 
