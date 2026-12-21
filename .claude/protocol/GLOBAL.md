@@ -1,4 +1,4 @@
-<!-- Generated from jpons19/research-protocol @ 5355b88 by sync.sh. Do not edit here. -->
+<!-- Generated from jpons19/research-protocol @ 987faff by sync.sh. Do not edit here. -->
 
 # Global working protocol (all research repositories)
 
@@ -40,6 +40,9 @@ Use the `numerical-experiment` skill when setting up or reporting runs. In short
 4. Reference outputs (CSV, figures) that documents cite are regenerated only on purpose: run into a scratch
    directory, inspect, then replace selected files and say so in the commit.
 5. Every project has a quick configuration that runs on the Intel iMac CPU in minutes. No GPU-only paths.
+6. Before running a test suite or any job expected to take more than about one minute of wall-clock time,
+   say what will run and its estimated duration (from a previous timing or a smaller configuration), then
+   ask for permission and wait for it. A command that unexpectedly runs past a minute is not rerun without asking.
 
 ## G4. Environment
 
