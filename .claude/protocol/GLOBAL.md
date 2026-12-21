@@ -1,4 +1,4 @@
-<!-- Generated from jpons19/research-protocol @ 987faff by sync.sh. Do not edit here. -->
+<!-- Generated from jpons19/research-protocol @ 1cf4a3f by sync.sh. Do not edit here. -->
 
 # Global working protocol (all research repositories)
 
@@ -43,6 +43,10 @@ Use the `numerical-experiment` skill when setting up or reporting runs. In short
 6. Before running a test suite or any job expected to take more than about one minute of wall-clock time,
    say what will run and its estimated duration (from a previous timing or a smaller configuration), then
    ask for permission and wait for it. A command that unexpectedly runs past a minute is not rerun without asking.
+7. Memory: the iMac has 8 GB shared with the desktop, and a job that swaps can freeze the whole machine
+   (collapse, 2026-12-21: one analysis script reached 12.5 GB). Before a run, estimate its peak memory and state
+   it with the G3.6 estimate; above 2 GB ask first, above 4 GB restructure the job (stream, chunk) instead of
+   running it. Run long or unattended jobs under `memcap.sh` and record peak memory with the wall-clock time.
 
 ## G4. Environment
 
