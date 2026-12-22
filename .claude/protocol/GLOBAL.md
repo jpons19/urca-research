@@ -1,4 +1,4 @@
-<!-- Generated from jpons19/research-protocol @ 1cf4a3f by sync.sh. Do not edit here. -->
+<!-- Generated from jpons19/research-protocol @ 0056aaf by sync.sh. Do not edit here. -->
 
 # Global working protocol (all research repositories)
 
@@ -47,6 +47,9 @@ Use the `numerical-experiment` skill when setting up or reporting runs. In short
    (collapse, 2026-12-21: one analysis script reached 12.5 GB). Before a run, estimate its peak memory and state
    it with the G3.6 estimate; above 2 GB ask first, above 4 GB restructure the job (stream, chunk) instead of
    running it. Run long or unattended jobs under `memcap.sh` and record peak memory with the wall-clock time.
+8. Reuse before running: before starting any model, simulation or training run, check the saved results. If the
+   exact case is missing but a similar one exists, use the closest one, say how it differs from what was asked,
+   and let the owner decide whether the difference justifies a new run. Do not start runs nobody asked for.
 
 ## G4. Environment
 

@@ -11,10 +11,12 @@ Dynamical-scalarization practices.
 ## Before running
 
 1. State what the run is meant to test and which quantity decides it.
-2. Name the reference: exact solution, analytic limit, GR counterpart, published result, or an independent
+2. Look for saved results that already answer it, exactly or closely enough (G3.8): outputs, status document,
+   figures. If a close case exists, report it with its difference from the request and ask before running.
+3. Name the reference: exact solution, analytic limit, GR counterpart, published result, or an independent
    solver at stated resolution with a convergence check.
-3. Check a cheap configuration first (`make quick` or `--quick`) on the iMac CPU.
-4. For long jobs: estimate cost, make the driver resumable, write to a directory that cannot mix
+4. Check a cheap configuration first (`make quick` or `--quick`) on the iMac CPU.
+5. For long jobs: estimate cost, make the driver resumable, write to a directory that cannot mix
    configurations (one directory per configuration), and do not start duplicate jobs.
 
 ## Memory (8 GB iMac, G3.7)
